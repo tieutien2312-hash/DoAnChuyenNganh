@@ -1,0 +1,24 @@
+@model DAChuyenNganh.Models.ViewModels.ChiTietNhaCungCapViewModel
+@{
+    ViewData["Title"] = "Thông tin nhà cung cấp";
+}
+<div class="page-heading">
+    <div><p class="eyebrow">ĐỐI TÁC</p><h1>@Model.NhaCungCap.TenNhaCungCap</h1></div>
+    <a asp-action="ChinhSua" asp-route-id="@Model.NhaCungCap.Id" class="btn btn-outline-primary">Chỉnh sửa</a>
+</div>
+<div class="row g-3 mb-3">
+    <div class="col-md-4"><div class="metric-card"><span>Đơn đặt hàng</span><strong>@Model.SoDonDatHang</strong></div></div>
+    <div class="col-md-4"><div class="metric-card"><span>Hóa đơn</span><strong>@Model.SoHoaDon</strong></div></div>
+    <div class="col-md-4"><div class="metric-card"><span>Tổng công nợ phát sinh</span><strong>@Model.TongCongNo.ToString("N0") ₫</strong></div></div>
+</div>
+<section class="content-card">
+    <dl class="row mb-0">
+        <dt class="col-sm-3">Mã nhà cung cấp</dt><dd class="col-sm-9">@Model.NhaCungCap.MaNhaCungCap</dd>
+        <dt class="col-sm-3">Người liên hệ</dt><dd class="col-sm-9">@Model.NhaCungCap.NguoiLienHe</dd>
+        <dt class="col-sm-3">Số điện thoại</dt><dd class="col-sm-9">@Model.NhaCungCap.SoDienThoai</dd>
+        <dt class="col-sm-3">Email</dt><dd class="col-sm-9">@Model.NhaCungCap.Email</dd>
+        <dt class="col-sm-3">Mã số thuế</dt><dd class="col-sm-9">@Model.NhaCungCap.MaSoThue</dd>
+        <dt class="col-sm-3">Địa chỉ</dt><dd class="col-sm-9">@Model.NhaCungCap.DiaChi</dd>
+    </dl>
+    <a asp-action="DanhSach" class="btn btn-light mt-3">Quay lại</a>
+</section>

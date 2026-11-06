@@ -1,0 +1,8 @@
+@model DAChuyenNganh.Models.ViewModels.NhaCungCapFormViewModel
+@{
+    ViewData["Title"] = "Chỉnh sửa nhà cung cấp";
+    ViewData["TenHanhDong"] = "ChinhSua";
+}
+<div class="page-heading"><div><p class="eyebrow">ĐỐI TÁC</p><h1>Chỉnh sửa nhà cung cấp</h1></div></div>
+<partial name="_BieuMau" model="Model" />
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

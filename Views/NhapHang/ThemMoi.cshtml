@@ -1,0 +1,52 @@
+@model DAChuyenNganh.Models.ViewModels.PhieuNhapFormViewModel
+@{
+    ViewData["Title"] = "Ghi nhận nhập hàng";
+}
+<div class="page-heading"><div><p class="eyebrow">KHO VẬN</p><h1>Tiếp nhận vật tư</h1><p class="text-secondary mb-0">Đơn @Model.SoDonDatHang</p></div></div>
+<form asp-action="ThemMoi" method="post">
+    <input asp-for="DonDatHangId" type="hidden" />
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+    <section class="content-card">
+        <div class="mb-3 col-md-4">
+            <label asp-for="NgayNhap" class="form-label">Ngày nhập</label>
+            <input asp-for="NgayNhap" asp-format="{0:yyyy-MM-dd}" type="date" class="form-control" />
+            <span asp-validation-for="NgayNhap" class="text-danger"></span>
+        </div>
+        <div asp-validation-for="ChiTiet" class="text-danger mb-2"></div>
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead><tr><th>Vật tư</th><th class="text-end">Đặt mua</th><th class="text-end">Đã nhận trước</th><th>Nhận đợt này</th><th>Hỏng</th><th>Tình trạng</th></tr></thead>
+                <tbody>
+                @for (var chiSo = 0; chiSo < Model.ChiTiet.Count; chiSo++)
+                {
+                    <tr>
+                        <td>
+                            @Model.ChiTiet[chiSo].TenVatTu
+                            <input type="hidden" name="ChiTiet[@chiSo].ChiTietDonDatHangId" value="@Model.ChiTiet[chiSo].ChiTietDonDatHangId" />
+                            <input type="hidden" name="ChiTiet[@chiSo].TenVatTu" value="@Model.ChiTiet[chiSo].TenVatTu" />
+                        </td>
+                        <td class="text-end">
+                            @Model.ChiTiet[chiSo].SoLuongDat.ToString("N3")
+                            <input type="hidden" name="ChiTiet[@chiSo].SoLuongDat" value="@Model.ChiTiet[chiSo].SoLuongDat" />
+                        </td>
+                        <td class="text-end">
+                            @Model.ChiTiet[chiSo].SoLuongDaNhan.ToString("N3")
+                            <input type="hidden" name="ChiTiet[@chiSo].SoLuongDaNhan" value="@Model.ChiTiet[chiSo].SoLuongDaNhan" />
+                        </td>
+                        <td>
+                            <input name="ChiTiet[@chiSo].SoLuongThucNhan" value="@Model.ChiTiet[chiSo].SoLuongThucNhan" type="number" min="0" step="0.001" max="@(Model.ChiTiet[chiSo].SoLuongDat - Model.ChiTiet[chiSo].SoLuongDaNhan)" class="form-control" />
+                        </td>
+                        <td><input name="ChiTiet[@chiSo].SoLuongHong" value="@Model.ChiTiet[chiSo].SoLuongHong" type="number" min="0" step="0.001" class="form-control" /></td>
+                        <td><input name="ChiTiet[@chiSo].TinhTrang" value="@Model.ChiTiet[chiSo].TinhTrang" maxlength="300" class="form-control" placeholder="Đạt, hỏng..." /></td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+        <div class="d-flex gap-2 mt-3">
+            <button type="submit" class="btn btn-primary">Lưu phiếu nhập</button>
+            <a asp-controller="DonDatHang" asp-action="ChiTiet" asp-route-id="@Model.DonDatHangId" class="btn btn-light">Hủy</a>
+        </div>
+    </section>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

@@ -1,0 +1,33 @@
+@model DAChuyenNganh.Models.ViewModels.DangNhapViewModel
+@{
+    ViewData["Title"] = "Đăng nhập";
+    Layout = "_Layout";
+}
+
+<div class="login-panel">
+    <p class="eyebrow">HỆ THỐNG QUẢN LÝ THU MUA</p>
+    <h1 class="h3 mb-4">Đăng nhập</h1>
+    <form asp-action="DangNhap" method="post">
+        <input asp-for="ReturnUrl" type="hidden" />
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+        <div class="mb-3">
+            <label asp-for="Email" class="form-label">Email</label>
+            <input asp-for="Email" class="form-control" autocomplete="username" autofocus />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="MatKhau" class="form-label">Mật khẩu</label>
+            <input asp-for="MatKhau" class="form-control" autocomplete="current-password" />
+            <span asp-validation-for="MatKhau" class="text-danger"></span>
+        </div>
+        <div class="form-check mb-4">
+            <input asp-for="GhiNhoDangNhap" class="form-check-input" />
+            <label asp-for="GhiNhoDangNhap" class="form-check-label"></label>
+        </div>
+        <button type="submit" class="btn btn-primary w-100">Đăng nhập</button>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

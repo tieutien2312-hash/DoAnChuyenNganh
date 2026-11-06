@@ -1,0 +1,25 @@
+@model DAChuyenNganh.Models.ViewModels.ChiTietPhieuNhapViewModel
+@{
+    ViewData["Title"] = "Chi tiết phiếu nhập";
+}
+<div class="page-heading"><div><p class="eyebrow">KHO VẬN</p><h1>@Model.PhieuNhap.SoPhieuNhap</h1></div></div>
+<section class="content-card">
+    <p>Đơn đặt hàng: <a asp-controller="DonDatHang" asp-action="ChiTiet" asp-route-id="@Model.PhieuNhap.DonDatHangId">@Model.PhieuNhap.DonDatHang?.SoDonDatHang</a></p>
+    <p>Ngày nhập: @Model.PhieuNhap.NgayNhap.ToLocalTime().ToString("dd/MM/yyyy")</p>
+    <div class="table-responsive">
+        <table class="table align-middle mb-0">
+            <thead><tr><th>Vật tư</th><th class="text-end">Thực nhận</th><th class="text-end">Hỏng</th><th>Tình trạng</th></tr></thead>
+            <tbody>
+            @foreach (var dong in Model.PhieuNhap.ChiTiet)
+            {
+                <tr>
+                    <td>@dong.ChiTietDonDatHang?.VatTu?.TenVatTu</td>
+                    <td class="text-end">@dong.SoLuongThucNhan.ToString("N3")</td>
+                    <td class="text-end">@dong.SoLuongHong.ToString("N3")</td>
+                    <td>@dong.TinhTrang</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</section>

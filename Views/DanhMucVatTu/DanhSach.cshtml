@@ -1,0 +1,60 @@
+@model DAChuyenNganh.Models.ViewModels.DanhMucVatTuViewModel
+@{
+    ViewData["Title"] = "Nhóm vật tư";
+}
+<div class="page-heading"><div><p class="eyebrow">DỮ LIỆU DANH MỤC</p><h1>Nhóm vật tư</h1></div></div>
+@if (TempData["ThongBao"] is string thongBao)
+{
+    <div class="alert alert-success" role="status">@thongBao</div>
+}
+<div class="row g-3">
+    <div class="col-lg-4">
+        <section class="content-card">
+            <h2 class="h5 mb-3">Thêm nhóm vật tư</h2>
+            <form asp-action="ThemMoi" method="post">
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+                <div class="mb-3">
+                    <label asp-for="MaDanhMuc" class="form-label">Mã danh mục</label>
+                    <input asp-for="MaDanhMuc" class="form-control" />
+                    <span asp-validation-for="MaDanhMuc" class="text-danger"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="TenDanhMuc" class="form-label">Tên danh mục</label>
+                    <input asp-for="TenDanhMuc" class="form-control" />
+                    <span asp-validation-for="TenDanhMuc" class="text-danger"></span>
+                </div>
+                <button type="submit" class="btn btn-primary">Lưu danh mục</button>
+                <a asp-controller="VatTu" asp-action="DanhSach" class="btn btn-light">Quay lại</a>
+            </form>
+        </section>
+    </div>
+    <div class="col-lg-8">
+        <section class="content-card">
+            <div class="table-responsive">
+                <table class="table align-middle mb-0">
+                    <thead><tr><th>Mã</th><th>Tên nhóm</th><th>Trạng thái</th><th></th></tr></thead>
+                    <tbody>
+                    @foreach (var danhMuc in Model.DanhMuc)
+                    {
+                        <tr>
+                            <td>@danhMuc.MaDanhMuc</td>
+                            <td>@danhMuc.TenDanhMuc</td>
+                            <td>@(danhMuc.DangHoatDong ? "Đang hoạt động" : "Ngừng hoạt động")</td>
+                            <td class="text-end">
+                                @if (danhMuc.DangHoatDong)
+                                {
+                                    <form asp-action="NgungHoatDong" asp-route-id="@danhMuc.Id" method="post"
+                                          onsubmit="return confirm('Ngừng hoạt động danh mục này?');">
+                                        <button type="submit" class="btn btn-sm btn-outline-danger">Ngừng</button>
+                                    </form>
+                                }
+                            </td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

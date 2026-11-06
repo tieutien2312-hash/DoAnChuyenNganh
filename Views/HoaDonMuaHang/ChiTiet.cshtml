@@ -1,0 +1,79 @@
+@model DAChuyenNganh.Models.ViewModels.ChiTietHoaDonViewModel
+@{
+    ViewData["Title"] = "Chi tiết hóa đơn";
+    var tenTrangThai = Model.HoaDon.TrangThai switch
+    {
+        "ChoDoiChieu" => "Chờ đối chiếu",
+        "KhongHopLe" => "Đối chiếu chưa đạt",
+        "HopLe" => "Đã đối chiếu hợp lệ",
+        _ => Model.HoaDon.TrangThai
+    };
+}
+<div class="page-heading">
+    <div><p class="eyebrow">KẾ TOÁN</p><h1>Hóa đơn @Model.HoaDon.SoHoaDon</h1></div>
+    <span class="badge text-bg-light fs-6">@tenTrangThai</span>
+</div>
+@if (TempData["ThongBao"] is string thongBao)
+{
+    <div class="alert alert-success" role="status">@thongBao</div>
+}
+@if (TempData["Loi"] is string loi)
+{
+    <div class="alert alert-danger" role="alert">@loi</div>
+}
+<section class="content-card mb-3">
+    <dl class="row mb-0">
+        <dt class="col-sm-3">Nhà cung cấp</dt><dd class="col-sm-9">@Model.HoaDon.NhaCungCap?.TenNhaCungCap</dd>
+        <dt class="col-sm-3">Đơn đặt hàng</dt><dd class="col-sm-9"><a asp-controller="DonDatHang" asp-action="ChiTiet" asp-route-id="@Model.HoaDon.DonDatHangId">@Model.HoaDon.DonDatHang?.SoDonDatHang</a></dd>
+        <dt class="col-sm-3">Ngày hóa đơn</dt><dd class="col-sm-9">@Model.HoaDon.NgayHoaDon.ToString("dd/MM/yyyy")</dd>
+        <dt class="col-sm-3">Hạn thanh toán</dt><dd class="col-sm-9">@Model.HoaDon.HanThanhToan.ToString("dd/MM/yyyy")</dd>
+    </dl>
+</section>
+<section class="content-card mb-3">
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead><tr><th>Vật tư</th><th class="text-end">Số lượng</th><th class="text-end">Đơn giá</th><th class="text-end">Thành tiền</th></tr></thead>
+            <tbody>
+            @foreach (var dong in Model.HoaDon.ChiTiet)
+            {
+                <tr>
+                    <td>@dong.ChiTietDonDatHang?.VatTu?.TenVatTu</td>
+                    <td class="text-end">@dong.SoLuong.ToString("N3")</td>
+                    <td class="text-end">@dong.DonGia.ToString("N0") ₫</td>
+                    <td class="text-end">@((dong.SoLuong * dong.DonGia).ToString("N0")) ₫</td>
+                </tr>
+            }
+            </tbody>
+            <tfoot><tr><th colspan="3" class="text-end">Tổng hóa đơn</th><th class="text-end">@Model.HoaDon.TongTien.ToString("N0") ₫</th></tr></tfoot>
+        </table>
+    </div>
+</section>
+<section class="content-card">
+    <h2 class="h5">Lịch sử đối chiếu</h2>
+    @if (Model.KetQuaDoiChieu.Count == 0)
+    {
+        <p class="text-secondary">Hóa đơn chưa được đối chiếu.</p>
+    }
+    else
+    {
+        <ul class="list-group list-group-flush mb-3">
+        @foreach (var ketQua in Model.KetQuaDoiChieu)
+        {
+            <li class="list-group-item px-0">
+                <strong>@(ketQua.HopLe ? "Đạt" : "Không đạt")</strong>
+                <span class="text-secondary">— @ketQua.ThoiDiem.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</span>
+                <div>@ketQua.GhiChu</div>
+            </li>
+        }
+        </ul>
+    }
+    <div class="d-flex gap-2">
+        @if (Model.HoaDon.TrangThai != "HopLe")
+        {
+            <form asp-controller="DoiChieuChungTu" asp-action="DoiChieu" asp-route-id="@Model.HoaDon.Id" method="post">
+                <button type="submit" class="btn btn-primary">Đối chiếu 3 bên</button>
+            </form>
+        }
+        <a asp-action="DanhSach" class="btn btn-light">Quay lại</a>
+    </div>
+</section>

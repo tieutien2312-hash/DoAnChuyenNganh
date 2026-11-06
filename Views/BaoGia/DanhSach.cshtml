@@ -1,0 +1,69 @@
+@model DAChuyenNganh.Models.ViewModels.SoSanhBaoGiaViewModel
+@{
+    ViewData["Title"] = "So sánh báo giá";
+}
+<div class="page-heading">
+    <div><p class="eyebrow">LỰA CHỌN NHÀ CUNG CẤP</p><h1>So sánh báo giá</h1><p class="text-secondary mb-0">@Model.YeuCauMua.SoYeuCau · @Model.YeuCauMua.BoPhan?.TenBoPhan</p></div>
+    @if (Model.YeuCauMua.TrangThai == "DaPheDuyet")
+    {
+        <a asp-action="ThemMoi" asp-route-yeuCauMuaId="@Model.YeuCauMua.Id" class="btn btn-primary">Ghi nhận báo giá</a>
+        @if (Model.BaoGia.Any(x => x.BaoGia.DuocChon) && !Model.DaCoDonDatHang)
+        {
+            <a asp-controller="DonDatHang" asp-action="ThemMoi" asp-route-yeuCauMuaId="@Model.YeuCauMua.Id" class="btn btn-outline-primary">Lập đơn đặt hàng</a>
+        }
+    }
+</div>
+@if (TempData["ThongBao"] is string thongBao)
+{
+    <div class="alert alert-success" role="status">@thongBao</div>
+}
+<section class="content-card">
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead><tr><th>Số báo giá / nhà cung cấp</th><th>Ngày báo giá</th><th>Giao hàng</th><th>Chi tiết và đơn giá</th><th class="text-end">Tổng cộng</th><th>Lựa chọn</th></tr></thead>
+            <tbody>
+            @if (Model.BaoGia.Count == 0)
+            {
+                <tr><td colspan="6" class="py-4 text-center text-secondary">Chưa có báo giá.</td></tr>
+            }
+            @foreach (var muc in Model.BaoGia)
+            {
+                <tr>
+                    <td>
+                        <strong>@muc.BaoGia.SoBaoGia</strong>
+                        <div>@muc.BaoGia.NhaCungCap?.TenNhaCungCap</div>
+                        @if (muc.BaoGia.DuocChon)
+                        {
+                            <span class="badge text-bg-success mt-1">Đã chọn</span>
+                        }
+                    </td>
+                    <td>@muc.BaoGia.NgayBaoGia.ToString("dd/MM/yyyy")</td>
+                    <td>@(muc.BaoGia.ThoiGianGiaoHangNgay.HasValue ? $"{muc.BaoGia.ThoiGianGiaoHangNgay} ngày" : "—")</td>
+                    <td>
+                        @foreach (var dong in muc.BaoGia.ChiTiet)
+                        {
+                            <div>@dong.VatTu?.TenVatTu: @dong.DonGia.ToString("N0") ₫ × @dong.SoLuong.ToString("N3")</div>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(muc.BaoGia.LyDoLuaChon))
+                        {
+                            <div class="small text-secondary mt-1">Lý do: @muc.BaoGia.LyDoLuaChon</div>
+                        }
+                    </td>
+                    <td class="text-end fw-semibold">@muc.TongTien.ToString("N0") ₫</td>
+                    <td style="min-width: 220px">
+                        @if (!muc.BaoGia.DuocChon && Model.YeuCauMua.TrangThai == "DaPheDuyet")
+                        {
+                            <form asp-action="LuaChon" method="post">
+                                <input type="hidden" name="BaoGiaId" value="@muc.BaoGia.Id" />
+                                <input name="LyDoLuaChon" required maxlength="500" class="form-control form-control-sm mb-2" placeholder="Lý do lựa chọn" />
+                                <button type="submit" class="btn btn-sm btn-outline-primary">Chọn nhà cung cấp</button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+    <a asp-controller="YeuCauMua" asp-action="ChiTiet" asp-route-id="@Model.YeuCauMua.Id" class="btn btn-light">Quay lại yêu cầu</a>
+</section>

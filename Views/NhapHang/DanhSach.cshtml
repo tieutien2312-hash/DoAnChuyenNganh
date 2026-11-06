@@ -1,0 +1,31 @@
+@model DAChuyenNganh.Models.ViewModels.DanhSachPhieuNhapViewModel
+@{
+    ViewData["Title"] = "Tiếp nhận vật tư";
+}
+<div class="page-heading"><div><p class="eyebrow">KHO VẬN</p><h1>Phiếu nhập hàng</h1></div></div>
+@if (TempData["ThongBao"] is string thongBao)
+{
+    <div class="alert alert-success" role="status">@thongBao</div>
+}
+<section class="content-card">
+    <div class="table-responsive">
+        <table class="table align-middle mb-0">
+            <thead><tr><th>Số phiếu</th><th>Đơn đặt hàng</th><th>Ngày nhập</th><th></th></tr></thead>
+            <tbody>
+            @if (Model.PhieuNhap.Count == 0)
+            {
+                <tr><td colspan="4" class="py-4 text-center text-secondary">Chưa có phiếu nhập.</td></tr>
+            }
+            @foreach (var phieu in Model.PhieuNhap)
+            {
+                <tr>
+                    <td class="fw-semibold">@phieu.SoPhieuNhap</td>
+                    <td>@phieu.DonDatHang?.SoDonDatHang</td>
+                    <td>@phieu.NgayNhap.ToLocalTime().ToString("dd/MM/yyyy")</td>
+                    <td class="text-end"><a asp-action="ChiTiet" asp-route-id="@phieu.Id" class="btn btn-sm btn-outline-primary">Chi tiết</a></td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</section>
