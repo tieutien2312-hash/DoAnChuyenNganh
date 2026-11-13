@@ -1,3 +1,10 @@
+@using System.Security.Claims
+@using DAChuyenNganh.Data
+@{
+    var trangDangNhap = ViewData["TrangDangNhap"] is true;
+    var vaiTro = User.FindAll(ClaimTypes.Role)
+        .Select(claim => VaiTroHeThong.TenHienThi.GetValueOrDefault(claim.Value, claim.Value));
+}
 <!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -8,7 +15,7 @@
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/DAChuyenNganh.styles.css" asp-append-version="true" />
 </head>
-<body>
+<body class="@(trangDangNhap ? "login-page" : null)">
     <div class="app-shell">
         <aside class="sidebar">
             <a class="brand" asp-controller="TrangChu" asp-action="DanhSach">
@@ -17,8 +24,7 @@
             </a>
             @if (User.Identity?.IsAuthenticated == true)
             {
-                <div class="nav-caption">Không gian làm việc</div>
-                <nav class="side-nav">
+                <nav class="side-nav" aria-label="Chức năng thu mua">
                     <a asp-controller="TrangChu" asp-action="DanhSach"><span>◫</span> Tổng quan</a>
                     @if (User.IsInRole(DAChuyenNganh.Data.VaiTroHeThong.QuanTriVien) ||
                          User.IsInRole(DAChuyenNganh.Data.VaiTroHeThong.NhanVienThuMua))
@@ -90,12 +96,15 @@
         </aside>
         <div class="main-shell">
             <header class="topbar">
-                <div class="topbar-title">Hệ thống thông tin quản lý</div>
+                <div class="topbar-title">Thu mua vật tư khách sạn</div>
                 @if (User.Identity?.IsAuthenticated == true)
                 {
                     <div class="user-menu">
                         <span class="user-avatar">@(User.Identity.Name?.Substring(0, 1).ToUpperInvariant() ?? "U")</span>
-                        <span class="user-email">@User.Identity.Name</span>
+                        <div class="user-details">
+                            <span class="user-email">@User.Identity.Name</span>
+                            <span class="user-role">@string.Join(", ", vaiTro)</span>
+                        </div>
                         <form asp-controller="TaiKhoan" asp-action="DangXuat" method="post">
                             <button class="btn btn-sm btn-outline-secondary" type="submit">Đăng xuất</button>
                         </form>

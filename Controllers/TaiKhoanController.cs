@@ -113,12 +113,14 @@ public class TaiKhoanController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> TaoTaiKhoan(TaoTaiKhoanViewModel moHinh)
     {
-        if (!VaiTroHeThong.TenHienThi.ContainsKey(moHinh.VaiTro))
+        if (!string.IsNullOrWhiteSpace(moHinh.VaiTro) &&
+            !VaiTroHeThong.TenHienThi.ContainsKey(moHinh.VaiTro))
         {
             ModelState.AddModelError(nameof(moHinh.VaiTro), "Vai trò không hợp lệ.");
         }
 
-        if (await _quanLyNguoiDung.FindByEmailAsync(moHinh.Email) is not null)
+        var email = moHinh.Email?.Trim();
+        if (!string.IsNullOrWhiteSpace(email) && await _quanLyNguoiDung.FindByEmailAsync(email) is not null)
         {
             ModelState.AddModelError(nameof(moHinh.Email), "Email đã được sử dụng.");
         }
@@ -132,8 +134,8 @@ public class TaiKhoanController : Controller
         var nguoiDung = new NguoiDung
         {
             HoTen = moHinh.HoTen.Trim(),
-            Email = moHinh.Email.Trim(),
-            UserName = moHinh.Email.Trim(),
+            Email = email,
+            UserName = email,
             EmailConfirmed = true
         };
         var ketQuaTao = await _quanLyNguoiDung.CreateAsync(nguoiDung, moHinh.MatKhau);

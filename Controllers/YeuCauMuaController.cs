@@ -37,7 +37,8 @@ public class YeuCauMuaController : Controller
     [HttpGet]
     public async Task<IActionResult> ThemMoi()
     {
-        return View(await NapDanhSachLuaChonAsync(new YeuCauMuaFormViewModel()));
+        var moHinh = new YeuCauMuaFormViewModel { NgayCanHang = DateTime.Today.AddDays(7) };
+        return View(await NapDanhSachLuaChonAsync(moHinh));
     }
 
     [HttpPost]
@@ -61,7 +62,7 @@ public class YeuCauMuaController : Controller
         {
             SoYeuCau = $"YC-{DateTime.UtcNow:yyyyMMddHHmmss}-{Guid.NewGuid():N}"[..25],
             NgayTao = DateTime.UtcNow,
-            NgayCanHang = moHinh.NgayCanHang.Date,
+            NgayCanHang = moHinh.NgayCanHang.GetValueOrDefault().Date,
             BoPhanId = moHinh.BoPhanId,
             NguoiTaoId = nguoiDungId,
             TrangThai = "Nhap",
@@ -147,7 +148,7 @@ public class YeuCauMuaController : Controller
         await using var giaoDich = await _coSoDuLieu.Database.BeginTransactionAsync();
         _coSoDuLieu.ChiTietYeuCauMua.RemoveRange(yeuCau.ChiTiet);
         yeuCau.BoPhanId = moHinh.BoPhanId;
-        yeuCau.NgayCanHang = moHinh.NgayCanHang.Date;
+        yeuCau.NgayCanHang = moHinh.NgayCanHang.GetValueOrDefault().Date;
         yeuCau.GhiChu = moHinh.GhiChu?.Trim();
         yeuCau.ChiTiet = moHinh.ChiTiet.Select(x => new ChiTietYeuCauMua
         {
@@ -292,7 +293,7 @@ public class YeuCauMuaController : Controller
 
     private async Task KiemTraYeuCauAsync(YeuCauMuaFormViewModel moHinh)
     {
-        if (moHinh.NgayCanHang.Date < DateTime.Today)
+        if (moHinh.NgayCanHang is DateTime ngayCanHang && ngayCanHang.Date < DateTime.Today)
         {
             ModelState.AddModelError(nameof(moHinh.NgayCanHang), "Ngày cần hàng không được ở quá khứ.");
         }
@@ -322,6 +323,11 @@ public class YeuCauMuaController : Controller
 
     private async Task<YeuCauMuaFormViewModel> NapDanhSachLuaChonAsync(YeuCauMuaFormViewModel moHinh)
     {
+        if (moHinh.ChiTiet.Count == 0)
+        {
+            moHinh.ChiTiet.Add(new ChiTietYeuCauMuaInputViewModel());
+        }
+
         moHinh.BoPhan = await _coSoDuLieu.BoPhan.AsNoTracking()
             .Where(x => x.DangHoatDong).OrderBy(x => x.TenBoPhan)
             .Select(x => new SelectListItem(x.TenBoPhan, x.Id.ToString())).ToListAsync();

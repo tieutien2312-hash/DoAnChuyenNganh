@@ -78,3 +78,13 @@ Identity được cấu hình với mật khẩu tối thiểu 10 ký tự, có 
 Migration hiện có: `KhoiTao`, `ThemPhienBanYeuCau`, `RangBuocLuaChonBaoGia`, `ThemChiMucPhieuNhap`, `HoanThienChungTuHoaDon`, `ThemChiMucThanhToan`. Không có tài khoản mẫu hoặc dữ liệu nghiệp vụ mẫu được nhúng trong mã nguồn. Cần chạy `dotnet ef database update`, cấu hình tài khoản quản trị đầu tiên, rồi kiểm thử theo từng vai trò trên database của môi trường triển khai; các giao dịch production chưa được thực hiện trong môi trường phát triển này.
 
 Kiểm chứng trong workspace: `dotnet build` thành công không cảnh báo; sáu migration đã áp dụng vào LocalDB mới và EF Core xác nhận không còn thay đổi model chưa migration. Smoke test đăng nhập đúng/sai, dashboard, báo cáo và các trang nghiệp vụ bằng tài khoản quản trị tạm thời đã qua; tài khoản thử đã được xóa sau kiểm tra. Workspace ban đầu không có test project, vì vậy các kịch bản giao dịch đầy đủ và kiểm thử đồng thời (đặc biệt nhập nhiều đợt, đối chiếu lệch, thanh toán vượt số dư) vẫn cần chạy trong môi trường kiểm thử có dữ liệu.
+
+## Kịch bản demo tuần 5
+
+Chạy `dotnet run` và mở địa chỉ hiện trong terminal. Dùng ba tài khoản đã được cấp vai trò Quản trị viên, Nhân viên bộ phận và Người phê duyệt. Admin chuẩn bị bộ phận Buồng phòng, nhóm Đồ vải khách sạn và vật tư Khăn tắm cotton.
+
+1. Nhập sai mật khẩu để xem thông báo lỗi. Đăng nhập bằng quản trị viên và mở trang **Tài khoản** để xem vai trò của người dùng.
+2. Mở cửa sổ riêng và đăng nhập bằng nhân viên bộ phận. Truy cập `/TaiKhoan/QuanLy` để thấy thông báo từ chối truy cập.
+3. Vào **Yêu cầu mua → Lập yêu cầu**, chọn Buồng phòng và Khăn tắm cotton. Thử để thiếu ngày cần hàng hoặc nhập số lượng 0, sau đó nhập dữ liệu hợp lệ và lưu bản nháp.
+4. Mở lại yêu cầu trong danh sách, kiểm tra chi tiết rồi bấm **Gửi phê duyệt**. Đăng nhập bằng người phê duyệt, vào **Phê duyệt yêu cầu** và duyệt phiếu.
+5. Mở lại chi tiết bằng tài khoản nhân viên để xem trạng thái **Đã phê duyệt**. Đăng xuất rồi mở lại trang nội bộ để kiểm tra hệ thống yêu cầu đăng nhập.

@@ -13,13 +13,13 @@ public class YeuCauMuaFormViewModel
 
     [Required(ErrorMessage = "Vui lòng chọn ngày cần hàng.")]
     [DataType(DataType.Date)]
-    public DateTime NgayCanHang { get; set; } = DateTime.Today.AddDays(7);
+    public DateTime? NgayCanHang { get; set; }
 
-    [StringLength(500)]
+    [StringLength(500, ErrorMessage = "Ghi chú tối đa 500 ký tự.")]
     public string? GhiChu { get; set; }
 
     [MinLength(1, ErrorMessage = "Yêu cầu cần có ít nhất một vật tư.")]
-    public List<ChiTietYeuCauMuaInputViewModel> ChiTiet { get; set; } = [new()];
+    public List<ChiTietYeuCauMuaInputViewModel> ChiTiet { get; set; } = [];
 
     public List<SelectListItem> BoPhan { get; set; } = [];
     public List<SelectListItem> VatTu { get; set; } = [];
@@ -30,7 +30,7 @@ public class ChiTietYeuCauMuaInputViewModel
     [Range(1, int.MaxValue, ErrorMessage = "Vui lòng chọn vật tư.")]
     public int VatTuId { get; set; }
 
-    [Range(typeof(decimal), "0.001", "999999999", ErrorMessage = "Số lượng phải lớn hơn 0.")]
+    [Range(typeof(decimal), "0.001", "999999999", ErrorMessage = "Số lượng phải từ 0,001 đến 999.999.999.")]
     public decimal SoLuong { get; set; }
 }
 
