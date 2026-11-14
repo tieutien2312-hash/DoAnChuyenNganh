@@ -68,7 +68,7 @@
         </ul>
     }
     <div class="d-flex gap-2">
-        @if (Model.HoaDon.TrangThai != "HopLe")
+        @if (User.IsInRole(DAChuyenNganh.Data.VaiTroHeThong.KeToan) && Model.HoaDon.TrangThai != "HopLe")
         {
             <form asp-controller="DoiChieuChungTu" asp-action="DoiChieu" asp-route-id="@Model.HoaDon.Id" method="post">
                 <button type="submit" class="btn btn-primary">Đối chiếu 3 bên</button>

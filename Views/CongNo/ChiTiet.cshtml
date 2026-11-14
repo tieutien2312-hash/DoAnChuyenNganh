@@ -4,8 +4,7 @@
 }
 <div class="page-heading">
     <div><p class="eyebrow">KẾ TOÁN</p><h1>Công nợ hóa đơn @Model.CongNo.HoaDonMuaHang?.SoHoaDon</h1></div>
-    @if (User.IsInRole(DAChuyenNganh.Data.VaiTroHeThong.KeToan) ||
-         User.IsInRole(DAChuyenNganh.Data.VaiTroHeThong.QuanTriVien))
+    @if (User.IsInRole(DAChuyenNganh.Data.VaiTroHeThong.KeToan))
     {
         @if (Model.ConNo > 0)
         {

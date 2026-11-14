@@ -27,6 +27,7 @@ public class HoaDonMuaHangController : Controller
         return View(new DanhSachHoaDonViewModel { HoaDon = hoaDon });
     }
 
+    [Authorize(Roles = VaiTroHeThong.KeToan)]
     [HttpGet]
     public async Task<IActionResult> ThemMoi(int donDatHangId)
     {
@@ -34,6 +35,7 @@ public class HoaDonMuaHangController : Controller
         return moHinh is null ? NotFound() : View(moHinh);
     }
 
+    [Authorize(Roles = VaiTroHeThong.KeToan)]
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> ThemMoi(HoaDonFormViewModel moHinh)

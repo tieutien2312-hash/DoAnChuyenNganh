@@ -13,7 +13,7 @@
 <section class="content-card">
     <div class="table-responsive">
         <table class="table align-middle mb-0">
-            <thead><tr><th>Họ tên</th><th>Email</th><th>Vai trò</th><th>Trạng thái</th></tr></thead>
+            <thead><tr><th>Họ tên</th><th>Email</th><th>Vai trò</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
             <tbody>
             @foreach (var muc in Model.NguoiDung)
             {
@@ -22,6 +22,7 @@
                     <td>@muc.NguoiDung.Email</td>
                     <td>@string.Join(", ", muc.VaiTro)</td>
                     <td>@(muc.NguoiDung.DangHoatDong ? "Đang hoạt động" : "Đã khóa")</td>
+                    <td><a asp-action="CapNhat" asp-route-id="@muc.NguoiDung.Id" class="btn btn-sm btn-outline-primary">Chỉnh sửa</a></td>
                 </tr>
             }
             </tbody>

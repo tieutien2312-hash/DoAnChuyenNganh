@@ -4,7 +4,10 @@
 }
 <div class="page-heading">
     <div><p class="eyebrow">ĐỐI TÁC</p><h1>@Model.NhaCungCap.TenNhaCungCap</h1></div>
-    <a asp-action="ChinhSua" asp-route-id="@Model.NhaCungCap.Id" class="btn btn-outline-primary">Chỉnh sửa</a>
+    @if (User.IsInRole(DAChuyenNganh.Data.VaiTroHeThong.NhanVienThuMua))
+    {
+        <a asp-action="ChinhSua" asp-route-id="@Model.NhaCungCap.Id" class="btn btn-outline-primary">Chỉnh sửa</a>
+    }
 </div>
 <div class="row g-3 mb-3">
     <div class="col-md-4"><div class="metric-card"><span>Đơn đặt hàng</span><strong>@Model.SoDonDatHang</strong></div></div>

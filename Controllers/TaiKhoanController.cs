@@ -1,3 +1,4 @@
+using System.Data;
 using DAChuyenNganh.Data;
 using DAChuyenNganh.Models.Entities;
 using DAChuyenNganh.Models.ViewModels;
@@ -12,13 +13,16 @@ public class TaiKhoanController : Controller
 {
     private readonly SignInManager<NguoiDung> _quanLyDangNhap;
     private readonly UserManager<NguoiDung> _quanLyNguoiDung;
+    private readonly QuanLyThuMuaDbContext _coSoDuLieu;
 
     public TaiKhoanController(
         SignInManager<NguoiDung> quanLyDangNhap,
-        UserManager<NguoiDung> quanLyNguoiDung)
+        UserManager<NguoiDung> quanLyNguoiDung,
+        QuanLyThuMuaDbContext coSoDuLieu)
     {
         _quanLyDangNhap = quanLyDangNhap;
         _quanLyNguoiDung = quanLyNguoiDung;
+        _coSoDuLieu = coSoDuLieu;
     }
 
     [AllowAnonymous]
@@ -165,6 +169,136 @@ public class TaiKhoanController : Controller
         }
 
         TempData["ThongBao"] = "Đã tạo tài khoản và gán vai trò.";
+        return RedirectToAction(nameof(QuanLy));
+    }
+
+    [Authorize(Roles = VaiTroHeThong.QuanTriVien)]
+    [HttpGet]
+    public async Task<IActionResult> CapNhat(string? id)
+    {
+        if (string.IsNullOrWhiteSpace(id))
+        {
+            return NotFound();
+        }
+
+        var nguoiDung = await _quanLyNguoiDung.FindByIdAsync(id);
+        if (nguoiDung is null)
+        {
+            return NotFound();
+        }
+
+        return View(new CapNhatTaiKhoanViewModel
+        {
+            HoTen = nguoiDung.HoTen,
+            Email = nguoiDung.Email ?? string.Empty,
+            VaiTro = (await _quanLyNguoiDung.GetRolesAsync(nguoiDung)).ToArray(),
+            DangHoatDong = nguoiDung.DangHoatDong,
+            PhienBan = nguoiDung.ConcurrencyStamp ?? string.Empty
+        });
+    }
+
+    [Authorize(Roles = VaiTroHeThong.QuanTriVien)]
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> CapNhat(string? id, CapNhatTaiKhoanViewModel moHinh)
+    {
+        if (string.IsNullOrWhiteSpace(id))
+        {
+            return NotFound();
+        }
+
+        if (moHinh.VaiTro.Any(vaiTro => string.IsNullOrEmpty(vaiTro) ||
+                                        !VaiTroHeThong.TenHienThi.ContainsKey(vaiTro)))
+        {
+            ModelState.AddModelError(nameof(moHinh.VaiTro), "Vai trò không hợp lệ.");
+        }
+
+        if (!ModelState.IsValid)
+        {
+            return View(moHinh);
+        }
+
+        await using var giaoDich = await _coSoDuLieu.Database.BeginTransactionAsync(IsolationLevel.Serializable);
+        var nguoiDung = await _quanLyNguoiDung.FindByIdAsync(id);
+        if (nguoiDung is null)
+        {
+            return NotFound();
+        }
+
+        if (nguoiDung.ConcurrencyStamp != moHinh.PhienBan)
+        {
+            ModelState.AddModelError(string.Empty, "Tài khoản vừa được cập nhật. Hãy mở lại biểu mẫu.");
+            return View(moHinh);
+        }
+
+        var vaiTroCu = await _quanLyNguoiDung.GetRolesAsync(nguoiDung);
+        var vaiTroMoi = moHinh.VaiTro.ToHashSet(StringComparer.Ordinal);
+        if (!moHinh.DangHoatDong || !vaiTroMoi.Contains(VaiTroHeThong.QuanTriVien))
+        {
+            if (id == _quanLyNguoiDung.GetUserId(User))
+            {
+                ModelState.AddModelError(string.Empty, "Bạn không thể khóa hoặc bỏ quyền quản trị của chính mình.");
+                return View(moHinh);
+            }
+
+            if (nguoiDung.DangHoatDong && vaiTroCu.Contains(VaiTroHeThong.QuanTriVien) &&
+                !(await _quanLyNguoiDung.GetUsersInRoleAsync(VaiTroHeThong.QuanTriVien))
+                    .Any(taiKhoan => taiKhoan.Id != id && taiKhoan.DangHoatDong))
+            {
+                ModelState.AddModelError(string.Empty, "Hệ thống cần ít nhất một quản trị viên đang hoạt động.");
+                return View(moHinh);
+            }
+        }
+
+        var email = moHinh.Email.Trim();
+        var taiKhoanTrungEmail = await _quanLyNguoiDung.FindByEmailAsync(email);
+        if (taiKhoanTrungEmail is not null && taiKhoanTrungEmail.Id != id)
+        {
+            ModelState.AddModelError(nameof(moHinh.Email), "Email đã được sử dụng.");
+            return View(moHinh);
+        }
+
+        var canKetThucPhien = nguoiDung.DangHoatDong != moHinh.DangHoatDong ||
+                              nguoiDung.Email != email || !vaiTroMoi.SetEquals(vaiTroCu);
+        nguoiDung.HoTen = moHinh.HoTen.Trim();
+        if (nguoiDung.UserName == nguoiDung.Email)
+        {
+            nguoiDung.UserName = email;
+        }
+        nguoiDung.Email = email;
+        nguoiDung.DangHoatDong = moHinh.DangHoatDong;
+
+        var ketQua = canKetThucPhien
+            ? await _quanLyNguoiDung.UpdateSecurityStampAsync(nguoiDung)
+            : await _quanLyNguoiDung.UpdateAsync(nguoiDung);
+
+        var vaiTroBo = vaiTroCu.Except(vaiTroMoi).ToArray();
+        if (ketQua.Succeeded && vaiTroBo.Length > 0)
+        {
+            ketQua = await _quanLyNguoiDung.RemoveFromRolesAsync(nguoiDung, vaiTroBo);
+        }
+
+        var vaiTroThem = vaiTroMoi.Except(vaiTroCu).ToArray();
+        if (ketQua.Succeeded && vaiTroThem.Length > 0)
+        {
+            ketQua = await _quanLyNguoiDung.AddToRolesAsync(nguoiDung, vaiTroThem);
+        }
+
+        if (!ketQua.Succeeded)
+        {
+            foreach (var loi in ketQua.Errors)
+            {
+                ModelState.AddModelError(string.Empty, loi.Description);
+            }
+            return View(moHinh);
+        }
+
+        await giaoDich.CommitAsync();
+        if (canKetThucPhien && id == _quanLyNguoiDung.GetUserId(User))
+        {
+            await _quanLyDangNhap.RefreshSignInAsync(nguoiDung);
+        }
+        TempData["ThongBao"] = "Đã cập nhật tài khoản.";
         return RedirectToAction(nameof(QuanLy));
     }
 

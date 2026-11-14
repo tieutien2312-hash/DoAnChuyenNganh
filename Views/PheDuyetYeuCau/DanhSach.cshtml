@@ -28,15 +28,18 @@
                     <td>@yeuCau.NgayCanHang.ToString("dd/MM/yyyy")</td>
                     <td>@yeuCau.GhiChu</td>
                     <td class="text-nowrap">
-                        <form asp-action="PheDuyet" asp-route-id="@yeuCau.Id" method="post" class="d-inline"
-                              onsubmit="return confirm('Phê duyệt yêu cầu này?');">
-                            <button type="submit" class="btn btn-sm btn-success">Phê duyệt</button>
-                        </form>
-                        <form asp-action="TuChoi" method="post" class="d-flex gap-1 mt-2">
-                            <input type="hidden" name="Id" value="@yeuCau.Id" />
-                            <input name="LyDo" class="form-control form-control-sm" required maxlength="500" placeholder="Lý do từ chối" />
-                            <button type="submit" class="btn btn-sm btn-outline-danger">Từ chối</button>
-                        </form>
+                        @if (User.IsInRole(DAChuyenNganh.Data.VaiTroHeThong.NguoiPheDuyet))
+                        {
+                            <form asp-action="PheDuyet" asp-route-id="@yeuCau.Id" method="post" class="d-inline"
+                                  onsubmit="return confirm('Phê duyệt yêu cầu này?');">
+                                <button type="submit" class="btn btn-sm btn-success">Phê duyệt</button>
+                            </form>
+                            <form asp-action="TuChoi" method="post" class="d-flex gap-1 mt-2">
+                                <input type="hidden" name="Id" value="@yeuCau.Id" />
+                                <input name="LyDo" class="form-control form-control-sm" required maxlength="500" placeholder="Lý do từ chối" />
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Từ chối</button>
+                            </form>
+                        }
                     </td>
                 </tr>
             }

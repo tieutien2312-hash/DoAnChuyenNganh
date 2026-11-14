@@ -11,6 +11,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - Quản lý thu mua</title>
+    <script src="~/js/theme.js" asp-append-version="true"></script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/DAChuyenNganh.styles.css" asp-append-version="true" />
@@ -72,12 +73,11 @@
                         <a asp-controller="CongNo" asp-action="DanhSach"><span>◷</span> Công nợ phải trả</a>
                         <a asp-controller="ThanhToan" asp-action="DanhSach"><span>₫</span> Thanh toán</a>
                     }
-                    @if (User.IsInRole(DAChuyenNganh.Data.VaiTroHeThong.QuanLyKhachSan))
+                    @if (!User.IsInRole(DAChuyenNganh.Data.VaiTroHeThong.QuanTriVien) && !User.IsInRole(DAChuyenNganh.Data.VaiTroHeThong.KeToan) && User.IsInRole(DAChuyenNganh.Data.VaiTroHeThong.QuanLyKhachSan))
                     {
                         <a asp-controller="CongNo" asp-action="DanhSach"><span>◷</span> Công nợ phải trả</a>
                     }
                     @if (User.IsInRole(DAChuyenNganh.Data.VaiTroHeThong.QuanTriVien) ||
-                         User.IsInRole(DAChuyenNganh.Data.VaiTroHeThong.KeToan) ||
                          User.IsInRole(DAChuyenNganh.Data.VaiTroHeThong.QuanLyKhachSan))
                     {
                         <a asp-controller="BaoCao" asp-action="DanhSach"><span>▥</span> Báo cáo</a>
@@ -97,9 +97,14 @@
         <div class="main-shell">
             <header class="topbar">
                 <div class="topbar-title">Thu mua vật tư khách sạn</div>
-                @if (User.Identity?.IsAuthenticated == true)
-                {
-                    <div class="user-menu">
+                <div class="user-menu">
+                    <button type="button" class="btn btn-sm btn-outline-secondary theme-toggle"
+                            id="theme-toggle" aria-label="Chế độ tối" aria-pressed="false" hidden>
+                        <span class="theme-to-dark" aria-hidden="true">☾ Nền tối</span>
+                        <span class="theme-to-light" aria-hidden="true">☀ Nền sáng</span>
+                    </button>
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
                         <span class="user-avatar">@(User.Identity.Name?.Substring(0, 1).ToUpperInvariant() ?? "U")</span>
                         <div class="user-details">
                             <span class="user-email">@User.Identity.Name</span>
@@ -108,12 +113,12 @@
                         <form asp-controller="TaiKhoan" asp-action="DangXuat" method="post">
                             <button class="btn btn-sm btn-outline-secondary" type="submit">Đăng xuất</button>
                         </form>
-                    </div>
-                }
-                else
-                {
-                    <a asp-controller="TaiKhoan" asp-action="DangNhap" class="btn btn-sm btn-primary">Đăng nhập</a>
-                }
+                    }
+                    else if (!trangDangNhap)
+                    {
+                        <a asp-controller="TaiKhoan" asp-action="DangNhap" class="btn btn-sm btn-primary">Đăng nhập</a>
+                    }
+                </div>
             </header>
             <main class="main-content">
                 @RenderBody()

@@ -28,6 +28,7 @@ public class PheDuyetDonHangController : Controller
         return View(new DanhSachDonDatHangViewModel { DonDatHang = donDatHang });
     }
 
+    [Authorize(Roles = VaiTroHeThong.NguoiPheDuyet)]
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> PheDuyet(int id)
@@ -73,6 +74,7 @@ public class PheDuyetDonHangController : Controller
         return RedirectToAction(nameof(DanhSach));
     }
 
+    [Authorize(Roles = VaiTroHeThong.NguoiPheDuyet)]
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> TuChoi(TuChoiDonDatHangViewModel moHinh)

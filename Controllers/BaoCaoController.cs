@@ -1,11 +1,12 @@
 using DAChuyenNganh.Models.ViewModels;
+using DAChuyenNganh.Data;
 using DAChuyenNganh.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace DAChuyenNganh.Controllers;
 
-[Authorize(Roles = "QuanTriVien,KeToan,QuanLyKhachSan")]
+[Authorize(Roles = "QuanTriVien,QuanLyKhachSan")]
 public class BaoCaoController : Controller
 {
     private readonly BaoCaoService _baoCaoService;

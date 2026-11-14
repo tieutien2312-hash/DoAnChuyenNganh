@@ -29,6 +29,7 @@ public class DoiChieuChungTuController : Controller
         return View(new DanhSachHoaDonViewModel { HoaDon = hoaDon });
     }
 
+    [Authorize(Roles = VaiTroHeThong.KeToan)]
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> DoiChieu(int id)

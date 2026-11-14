@@ -27,6 +27,7 @@ public class PheDuyetYeuCauController : Controller
         return View(new DanhSachYeuCauMuaViewModel { YeuCauMua = yeuCau });
     }
 
+    [Authorize(Roles = VaiTroHeThong.NguoiPheDuyet)]
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> PheDuyet(int id)
@@ -72,6 +73,7 @@ public class PheDuyetYeuCauController : Controller
         return RedirectToAction(nameof(DanhSach));
     }
 
+    [Authorize(Roles = VaiTroHeThong.NguoiPheDuyet)]
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> TuChoi(TuChoiYeuCauViewModel moHinh)

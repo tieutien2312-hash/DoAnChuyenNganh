@@ -8,18 +8,26 @@
         <p class="eyebrow">QUẢN LÝ THU MUA</p>
         <h1>Tổng quan hoạt động</h1>
     </div>
+    @if (Model.YeuCauGanDay is not null)
+    {
+        <a asp-controller="YeuCauMua" asp-action="ThemMoi" class="btn btn-primary">Lập yêu cầu</a>
+    }
 </div>
 <div class="row g-3 mb-4">
-    <div class="col-sm-6 col-xl-3">
-        <div class="metric-card"><span>Vật tư đang hoạt động</span><strong>@Model.SoVatTu</strong></div>
-    </div>
-    <div class="col-sm-6 col-xl-3">
-        <div class="metric-card"><span>Nhà cung cấp</span><strong>@Model.SoNhaCungCap</strong></div>
-    </div>
-    <div class="col-sm-6 col-xl-3">
-        <div class="metric-card"><span>Yêu cầu chờ duyệt</span><strong>@Model.SoYeuCauChoDuyet</strong></div>
-    </div>
-    <div class="col-sm-6 col-xl-3">
-        <div class="metric-card"><span>Hóa đơn chờ đối chiếu</span><strong>@Model.SoHoaDonChoDoiChieu</strong></div>
-    </div>
+    @foreach (var (nhan, soLuong) in Model.ChiSo)
+    {
+        <div class="col-sm-6 col-xl-3">
+            <div class="metric-card"><span>@nhan</span><strong>@soLuong</strong></div>
+        </div>
+    }
 </div>
+@if (Model.YeuCauGanDay is { } yeuCauGanDay)
+{
+    <section class="content-card">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+            <h2 class="h5 mb-0">Yêu cầu gần đây của tôi</h2>
+            <a asp-controller="YeuCauMua" asp-action="DanhSach" class="btn btn-sm btn-outline-primary">Xem tất cả yêu cầu</a>
+        </div>
+        <partial name="~/Views/YeuCauMua/_BangYeuCau.cshtml" model="yeuCauGanDay" />
+    </section>
+}

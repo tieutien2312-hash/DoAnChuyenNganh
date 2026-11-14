@@ -28,6 +28,7 @@ public class NhapHangController : Controller
         return View(new DanhSachPhieuNhapViewModel { PhieuNhap = phieuNhap });
     }
 
+    [Authorize(Roles = VaiTroHeThong.NhanVienKho)]
     [HttpGet]
     public async Task<IActionResult> ThemMoi(int donDatHangId)
     {
@@ -40,6 +41,7 @@ public class NhapHangController : Controller
         return View(moHinh);
     }
 
+    [Authorize(Roles = VaiTroHeThong.NhanVienKho)]
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> ThemMoi(PhieuNhapFormViewModel moHinh)

@@ -1,6 +1,7 @@
 using DAChuyenNganh.Data;
 using DAChuyenNganh.Models.Entities;
 using DAChuyenNganh.Services;
+using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
@@ -31,6 +32,19 @@ builder.Services.ConfigureApplicationCookie(options =>
     options.AccessDeniedPath = "/TaiKhoan/TuChoi";
     options.Cookie.HttpOnly = true;
     options.Cookie.SameSite = SameSiteMode.Lax;
+    options.Events.OnValidatePrincipal = async context =>
+    {
+        var quanLyDangNhap = context.HttpContext.RequestServices.GetRequiredService<SignInManager<NguoiDung>>();
+        var nguoiDung = await quanLyDangNhap.ValidateSecurityStampAsync(context.Principal);
+        if (nguoiDung is not { DangHoatDong: true })
+        {
+            context.RejectPrincipal();
+            await context.HttpContext.SignOutAsync(IdentityConstants.ApplicationScheme);
+            return;
+        }
+
+        await SecurityStampValidator.ValidatePrincipalAsync(context);
+    };
 });
 
 var app = builder.Build();

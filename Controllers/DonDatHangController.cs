@@ -25,13 +25,13 @@ public class DonDatHangController : Controller
     [HttpGet]
     public async Task<IActionResult> DanhSach()
     {
-        var donDatHang = await _coSoDuLieu.DonDatHang.AsNoTracking()
+        var donDatHang = await DonDatHangDuocXem().AsNoTracking()
             .Include(x => x.NhaCungCap).Include(x => x.YeuCauMua)
             .OrderByDescending(x => x.NgayLap).ToListAsync();
         return View(new DanhSachDonDatHangViewModel { DonDatHang = donDatHang });
     }
 
-    [Authorize(Roles = "QuanTriVien,NhanVienThuMua")]
+    [Authorize(Roles = VaiTroHeThong.NhanVienThuMua)]
     [HttpGet]
     public async Task<IActionResult> ThemMoi(int yeuCauMuaId)
     {
@@ -51,7 +51,7 @@ public class DonDatHangController : Controller
         return View(await NapBaoGiaDaChonAsync(moHinh));
     }
 
-    [Authorize(Roles = "QuanTriVien,NhanVienThuMua")]
+    [Authorize(Roles = VaiTroHeThong.NhanVienThuMua)]
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> ThemMoi(DonDatHangFormViewModel moHinh)
@@ -151,7 +151,7 @@ public class DonDatHangController : Controller
     [HttpGet]
     public async Task<IActionResult> ChiTiet(int id)
     {
-        var donDatHang = await _coSoDuLieu.DonDatHang.AsNoTracking()
+        var donDatHang = await DonDatHangDuocXem().AsNoTracking()
             .Include(x => x.NhaCungCap).Include(x => x.YeuCauMua)
             .Include(x => x.ChiTiet).ThenInclude(x => x.VatTu)
             .SingleOrDefaultAsync(x => x.Id == id);
@@ -171,6 +171,19 @@ public class DonDatHangController : Controller
             SoLuongDaNhan = soLuongDaNhanTheoDong.Values.Sum(),
             SoLuongDaNhanTheoDong = soLuongDaNhanTheoDong
         });
+    }
+
+    private IQueryable<DonDatHang> DonDatHangDuocXem()
+    {
+        if (User.IsInRole(VaiTroHeThong.QuanTriVien) ||
+            User.IsInRole(VaiTroHeThong.NhanVienThuMua) ||
+            User.IsInRole(VaiTroHeThong.NguoiPheDuyet))
+        {
+            return _coSoDuLieu.DonDatHang;
+        }
+
+        return _coSoDuLieu.DonDatHang.Where(don => don.TrangThai == "DaPheDuyet" ||
+            don.TrangThai == "DaGiaoMotPhan" || don.TrangThai == "DaGiaoDu");
     }
 
     private async Task<DonDatHangFormViewModel> NapBaoGiaDaChonAsync(DonDatHangFormViewModel moHinh)

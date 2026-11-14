@@ -42,9 +42,11 @@ public class NhaCungCapController : Controller
         });
     }
 
+    [Authorize(Roles = VaiTroHeThong.NhanVienThuMua)]
     [HttpGet]
     public IActionResult ThemMoi() => View(new NhaCungCapFormViewModel());
 
+    [Authorize(Roles = VaiTroHeThong.NhanVienThuMua)]
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> ThemMoi(NhaCungCapFormViewModel moHinh)
@@ -70,6 +72,7 @@ public class NhaCungCapController : Controller
         return RedirectToAction(nameof(DanhSach));
     }
 
+    [Authorize(Roles = VaiTroHeThong.NhanVienThuMua)]
     [HttpGet]
     public async Task<IActionResult> ChinhSua(int id)
     {
@@ -93,6 +96,7 @@ public class NhaCungCapController : Controller
         });
     }
 
+    [Authorize(Roles = VaiTroHeThong.NhanVienThuMua)]
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> ChinhSua(int id, NhaCungCapFormViewModel moHinh)
@@ -148,6 +152,7 @@ public class NhaCungCapController : Controller
         return View(moHinh);
     }
 
+    [Authorize(Roles = VaiTroHeThong.NhanVienThuMua)]
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> NgungHoatDong(int id)

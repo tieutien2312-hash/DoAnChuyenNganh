@@ -28,15 +28,18 @@
                     <td>@don.NgayLap.ToLocalTime().ToString("dd/MM/yyyy")</td>
                     <td class="text-end">@don.TongTien.ToString("N0") ₫</td>
                     <td style="min-width: 220px">
-                        <form asp-action="PheDuyet" asp-route-id="@don.Id" method="post" class="d-inline"
-                              onsubmit="return confirm('Phê duyệt đơn hàng này?');">
-                            <button type="submit" class="btn btn-sm btn-success">Phê duyệt</button>
-                        </form>
-                        <form asp-action="TuChoi" method="post" class="d-flex gap-1 mt-2">
-                            <input type="hidden" name="Id" value="@don.Id" />
-                            <input name="LyDo" class="form-control form-control-sm" required maxlength="500" placeholder="Lý do từ chối" />
-                            <button type="submit" class="btn btn-sm btn-outline-danger">Từ chối</button>
-                        </form>
+                        @if (User.IsInRole(DAChuyenNganh.Data.VaiTroHeThong.NguoiPheDuyet))
+                        {
+                            <form asp-action="PheDuyet" asp-route-id="@don.Id" method="post" class="d-inline"
+                                  onsubmit="return confirm('Phê duyệt đơn hàng này?');">
+                                <button type="submit" class="btn btn-sm btn-success">Phê duyệt</button>
+                            </form>
+                            <form asp-action="TuChoi" method="post" class="d-flex gap-1 mt-2">
+                                <input type="hidden" name="Id" value="@don.Id" />
+                                <input name="LyDo" class="form-control form-control-sm" required maxlength="500" placeholder="Lý do từ chối" />
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Từ chối</button>
+                            </form>
+                        }
                     </td>
                 </tr>
             }

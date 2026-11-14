@@ -10,7 +10,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace DAChuyenNganh.Controllers;
 
-[Authorize(Roles = "QuanTriVien,NhanVienThuMua")]
+[Authorize(Roles = VaiTroHeThong.NhanVienThuMua)]
 public class BaoGiaController : Controller
 {
     private readonly QuanLyThuMuaDbContext _coSoDuLieu;
@@ -25,7 +25,7 @@ public class BaoGiaController : Controller
     {
         var yeuCau = await _coSoDuLieu.YeuCauMua.AsNoTracking()
             .Include(x => x.BoPhan)
-            .SingleOrDefaultAsync(x => x.Id == yeuCauMuaId);
+            .SingleOrDefaultAsync(x => x.Id == yeuCauMuaId && x.TrangThai == "DaPheDuyet");
         if (yeuCau is null)
         {
             return NotFound();

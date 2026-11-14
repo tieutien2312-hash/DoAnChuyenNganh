@@ -32,6 +32,7 @@ public class ThanhToanController : Controller
         return View(giaoDich);
     }
 
+    [Authorize(Roles = VaiTroHeThong.KeToan)]
     [HttpGet]
     public async Task<IActionResult> GhiNhan(int congNoPhaiTraId)
     {
@@ -52,6 +53,7 @@ public class ThanhToanController : Controller
         return View(moHinh);
     }
 
+    [Authorize(Roles = VaiTroHeThong.KeToan)]
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> GhiNhan(GhiNhanThanhToanViewModel moHinh)

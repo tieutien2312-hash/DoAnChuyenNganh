@@ -4,42 +4,15 @@
 }
 <div class="page-heading">
     <div><p class="eyebrow">QUY TRÌNH MUA HÀNG</p><h1>Yêu cầu mua vật tư</h1></div>
-    <a asp-action="ThemMoi" class="btn btn-primary">Lập yêu cầu</a>
+    @if (User.IsInRole(DAChuyenNganh.Data.VaiTroHeThong.NhanVienBoPhan))
+    {
+        <a asp-action="ThemMoi" class="btn btn-primary">Lập yêu cầu</a>
+    }
 </div>
 @if (TempData["ThongBao"] is string thongBao)
 {
     <div class="alert alert-success" role="status">@thongBao</div>
 }
 <section class="content-card">
-    <div class="table-responsive">
-        <table class="table align-middle mb-0">
-            <thead><tr><th>Số yêu cầu</th><th>Ngày lập</th><th>Ngày cần</th><th>Bộ phận</th><th>Trạng thái</th><th></th></tr></thead>
-            <tbody>
-            @if (Model.YeuCauMua.Count == 0)
-            {
-                <tr><td colspan="6" class="py-4 text-center text-secondary">Chưa có yêu cầu mua.</td></tr>
-            }
-            @foreach (var yeuCau in Model.YeuCauMua)
-            {
-                var tenTrangThai = yeuCau.TrangThai switch
-                {
-                    "Nhap" => "Bản nháp",
-                    "ChoPheDuyet" => "Chờ phê duyệt",
-                    "DaPheDuyet" => "Đã phê duyệt",
-                    "TuChoi" => "Từ chối",
-                    "DaHuy" => "Đã hủy",
-                    _ => yeuCau.TrangThai
-                };
-                <tr>
-                    <td class="fw-semibold">@yeuCau.SoYeuCau</td>
-                    <td>@yeuCau.NgayTao.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td>
-                    <td>@yeuCau.NgayCanHang.ToString("dd/MM/yyyy")</td>
-                    <td>@yeuCau.BoPhan?.TenBoPhan</td>
-                    <td><span class="badge text-bg-light">@tenTrangThai</span></td>
-                    <td class="text-end"><a asp-action="ChiTiet" asp-route-id="@yeuCau.Id" class="btn btn-sm btn-outline-primary">Chi tiết</a></td>
-                </tr>
-            }
-            </tbody>
-        </table>
-    </div>
+    <partial name="_BangYeuCau" model="Model" />
 </section>

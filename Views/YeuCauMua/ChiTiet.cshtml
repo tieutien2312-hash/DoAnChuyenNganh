@@ -73,13 +73,11 @@
                 <button type="submit" class="btn btn-outline-danger">Hủy yêu cầu</button>
             </form>
         }
-        @if (User.IsInRole(DAChuyenNganh.Data.VaiTroHeThong.NguoiPheDuyet) ||
-             User.IsInRole(DAChuyenNganh.Data.VaiTroHeThong.QuanTriVien))
+        @if (User.IsInRole(DAChuyenNganh.Data.VaiTroHeThong.NguoiPheDuyet))
         {
             <a asp-controller="PheDuyetYeuCau" asp-action="DanhSach" class="btn btn-outline-primary">Danh sách chờ duyệt</a>
         }
-        @if (User.IsInRole(DAChuyenNganh.Data.VaiTroHeThong.NhanVienThuMua) ||
-             User.IsInRole(DAChuyenNganh.Data.VaiTroHeThong.QuanTriVien))
+        @if (User.IsInRole(DAChuyenNganh.Data.VaiTroHeThong.NhanVienThuMua))
         {
             @if (Model.YeuCauMua.TrangThai == "DaPheDuyet")
             {

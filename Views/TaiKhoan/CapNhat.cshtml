@@ -1,0 +1,48 @@
+@using DAChuyenNganh.Data
+@model DAChuyenNganh.Models.ViewModels.CapNhatTaiKhoanViewModel
+@{
+    ViewData["Title"] = "Chỉnh sửa tài khoản";
+}
+<div class="page-heading">
+    <h1>Chỉnh sửa tài khoản</h1>
+</div>
+<div class="content-card">
+    <form asp-action="CapNhat" asp-route-id="@ViewContext.RouteData.Values["id"]" method="post" class="row g-3">
+        <input asp-for="PhienBan" type="hidden" />
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+        <div class="col-md-6">
+            <label asp-for="HoTen" class="form-label">Họ và tên</label>
+            <input asp-for="HoTen" class="form-control" autocomplete="name" />
+            <span asp-validation-for="HoTen" class="text-danger"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="Email" class="form-label">Email đăng nhập</label>
+            <input asp-for="Email" class="form-control" autocomplete="email" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+        <fieldset class="col-md-6">
+            <legend class="form-label fs-6">Vai trò</legend>
+            @foreach (var vaiTro in VaiTroHeThong.TenHienThi)
+            {
+                <label class="form-check">
+                    <input class="form-check-input" type="checkbox" name="VaiTro"
+                           value="@vaiTro.Key" checked="@Model.VaiTro.Contains(vaiTro.Key)" />
+                    <span class="form-check-label">@vaiTro.Value</span>
+                </label>
+            }
+            <span asp-validation-for="VaiTro" class="text-danger"></span>
+        </fieldset>
+        <div class="col-md-6">
+            <label asp-for="DangHoatDong" class="form-label">Trạng thái</label>
+            <select asp-for="DangHoatDong" class="form-select">
+                <option value="true">Đang hoạt động</option>
+                <option value="false">Đã khóa</option>
+            </select>
+        </div>
+        <div class="col-12 d-flex gap-2">
+            <button type="submit" class="btn btn-primary">Lưu thay đổi</button>
+            <a asp-action="QuanLy" class="btn btn-light">Hủy</a>
+        </div>
+    </form>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

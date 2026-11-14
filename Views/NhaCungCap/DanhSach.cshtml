@@ -4,7 +4,10 @@
 }
 <div class="page-heading">
     <div><p class="eyebrow">ĐỐI TÁC</p><h1>Danh sách nhà cung cấp</h1></div>
-    <a asp-action="ThemMoi" class="btn btn-primary">Thêm nhà cung cấp</a>
+    @if (User.IsInRole(DAChuyenNganh.Data.VaiTroHeThong.NhanVienThuMua))
+    {
+        <a asp-action="ThemMoi" class="btn btn-primary">Thêm nhà cung cấp</a>
+    }
 </div>
 @if (TempData["ThongBao"] is string thongBao)
 {
@@ -37,11 +40,14 @@
                     <td>@nhaCungCap.SoDienThoai<br /><small class="text-secondary">@nhaCungCap.Email</small></td>
                     <td>@nhaCungCap.MaSoThue</td>
                     <td class="text-end text-nowrap">
-                        <a asp-action="ChinhSua" asp-route-id="@nhaCungCap.Id" class="btn btn-sm btn-outline-primary">Sửa</a>
-                        <form asp-action="NgungHoatDong" asp-route-id="@nhaCungCap.Id" method="post" class="d-inline"
-                              onsubmit="return confirm('Ngừng sử dụng nhà cung cấp này?');">
-                            <button type="submit" class="btn btn-sm btn-outline-danger">Ngừng</button>
-                        </form>
+                        @if (User.IsInRole(DAChuyenNganh.Data.VaiTroHeThong.NhanVienThuMua))
+                        {
+                            <a asp-action="ChinhSua" asp-route-id="@nhaCungCap.Id" class="btn btn-sm btn-outline-primary">Sửa</a>
+                            <form asp-action="NgungHoatDong" asp-route-id="@nhaCungCap.Id" method="post" class="d-inline"
+                                  onsubmit="return confirm('Ngừng sử dụng nhà cung cấp này?');">
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Ngừng</button>
+                            </form>
+                        }
                     </td>
                 </tr>
             }

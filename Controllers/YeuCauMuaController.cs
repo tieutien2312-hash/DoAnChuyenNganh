@@ -22,18 +22,13 @@ public class YeuCauMuaController : Controller
     [HttpGet]
     public async Task<IActionResult> DanhSach()
     {
-        var truyVan = _coSoDuLieu.YeuCauMua.AsNoTracking().Include(x => x.BoPhan)
+        var truyVan = YeuCauDuocXem().AsNoTracking().Include(x => x.BoPhan)
             .OrderByDescending(x => x.NgayTao);
-        if (!CoQuyenXemTatCa())
-        {
-            var nguoiDungId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-            truyVan = (IOrderedQueryable<YeuCauMua>)truyVan.Where(x => x.NguoiTaoId == nguoiDungId)
-                .OrderByDescending(x => x.NgayTao);
-        }
 
         return View(new DanhSachYeuCauMuaViewModel { YeuCauMua = await truyVan.ToListAsync() });
     }
 
+    [Authorize(Roles = VaiTroHeThong.NhanVienBoPhan)]
     [HttpGet]
     public async Task<IActionResult> ThemMoi()
     {
@@ -41,6 +36,7 @@ public class YeuCauMuaController : Controller
         return View(await NapDanhSachLuaChonAsync(moHinh));
     }
 
+    [Authorize(Roles = VaiTroHeThong.NhanVienBoPhan)]
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> ThemMoi(YeuCauMuaFormViewModel moHinh)
@@ -87,6 +83,7 @@ public class YeuCauMuaController : Controller
         return RedirectToAction(nameof(ChiTiet), new { id = yeuCau.Id });
     }
 
+    [Authorize(Roles = VaiTroHeThong.NhanVienBoPhan)]
     [HttpGet]
     public async Task<IActionResult> ChinhSua(int id)
     {
@@ -115,6 +112,7 @@ public class YeuCauMuaController : Controller
         return View("ThemMoi", await NapDanhSachLuaChonAsync(moHinh));
     }
 
+    [Authorize(Roles = VaiTroHeThong.NhanVienBoPhan)]
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> ChinhSua(int id, YeuCauMuaFormViewModel moHinh)
@@ -180,7 +178,7 @@ public class YeuCauMuaController : Controller
     [HttpGet]
     public async Task<IActionResult> ChiTiet(int id)
     {
-        var yeuCau = await _coSoDuLieu.YeuCauMua.AsNoTracking()
+        var yeuCau = await YeuCauDuocXem().AsNoTracking()
             .Include(x => x.BoPhan).Include(x => x.ChiTiet).ThenInclude(x => x.VatTu)
             .SingleOrDefaultAsync(x => x.Id == id);
         if (yeuCau is null)
@@ -188,24 +186,20 @@ public class YeuCauMuaController : Controller
             return NotFound();
         }
 
-        if (!CoQuyenXemTatCa() && yeuCau.NguoiTaoId != User.FindFirstValue(ClaimTypes.NameIdentifier))
-        {
-            return Forbid();
-        }
-
+        var duocSuaYeuCau = User.IsInRole(VaiTroHeThong.NhanVienBoPhan) &&
+                            yeuCau.NguoiTaoId == User.FindFirstValue(ClaimTypes.NameIdentifier);
         var lichSu = await _coSoDuLieu.LichSuPheDuyetYeuCau.AsNoTracking()
             .Where(x => x.YeuCauMuaId == id).OrderBy(x => x.ThoiDiem).ToListAsync();
         return View(new ChiTietYeuCauMuaViewModel
         {
             YeuCauMua = yeuCau,
             LichSu = lichSu,
-            DuocGuiDuyet = yeuCau.TrangThai == "Nhap" &&
-                           yeuCau.NguoiTaoId == User.FindFirstValue(ClaimTypes.NameIdentifier),
-            DuocHuy = (yeuCau.TrangThai is "Nhap" or "ChoPheDuyet") &&
-                      yeuCau.NguoiTaoId == User.FindFirstValue(ClaimTypes.NameIdentifier)
+            DuocGuiDuyet = duocSuaYeuCau && yeuCau.TrangThai == "Nhap",
+            DuocHuy = duocSuaYeuCau && (yeuCau.TrangThai is "Nhap" or "ChoPheDuyet")
         });
     }
 
+    [Authorize(Roles = VaiTroHeThong.NhanVienBoPhan)]
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> GuiDuyet(int id)
@@ -246,6 +240,7 @@ public class YeuCauMuaController : Controller
         return RedirectToAction(nameof(ChiTiet), new { id });
     }
 
+    [Authorize(Roles = VaiTroHeThong.NhanVienBoPhan)]
     [HttpPost]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Huy(int id)
@@ -286,10 +281,23 @@ public class YeuCauMuaController : Controller
         return RedirectToAction(nameof(ChiTiet), new { id });
     }
 
-    private bool CoQuyenXemTatCa() =>
-        User.IsInRole(VaiTroHeThong.QuanTriVien) ||
-        User.IsInRole(VaiTroHeThong.NguoiPheDuyet) ||
-        User.IsInRole(VaiTroHeThong.NhanVienThuMua);
+    private IQueryable<YeuCauMua> YeuCauDuocXem()
+    {
+        if (User.IsInRole(VaiTroHeThong.QuanTriVien))
+        {
+            return _coSoDuLieu.YeuCauMua;
+        }
+
+        var laNhanVienBoPhan = User.IsInRole(VaiTroHeThong.NhanVienBoPhan);
+        var laNguoiPheDuyet = User.IsInRole(VaiTroHeThong.NguoiPheDuyet);
+        var laNhanVienThuMua = User.IsInRole(VaiTroHeThong.NhanVienThuMua);
+        var nguoiDungId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+
+        return _coSoDuLieu.YeuCauMua.Where(x =>
+            (laNhanVienBoPhan && x.NguoiTaoId == nguoiDungId) ||
+            (laNguoiPheDuyet && (x.TrangThai == "ChoPheDuyet" || x.TrangThai == "TuChoi")) ||
+            ((laNguoiPheDuyet || laNhanVienThuMua) && x.TrangThai == "DaPheDuyet"));
+    }
 
     private async Task KiemTraYeuCauAsync(YeuCauMuaFormViewModel moHinh)
     {

@@ -4,8 +4,7 @@
 }
 <div class="page-heading">
     <div><p class="eyebrow">KẾ TOÁN</p><h1>Công nợ phải trả</h1></div>
-    @if (User.IsInRole(DAChuyenNganh.Data.VaiTroHeThong.KeToan) ||
-         User.IsInRole(DAChuyenNganh.Data.VaiTroHeThong.QuanTriVien))
+    @if (User.IsInRole(DAChuyenNganh.Data.VaiTroHeThong.KeToan))
     {
         <a asp-controller="ThanhToan" asp-action="DanhSach" class="btn btn-outline-primary">Lịch sử thanh toán</a>
     }
