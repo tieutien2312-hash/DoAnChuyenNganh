@@ -25,6 +25,8 @@ appsettings.Local.json
 secrets.json
 .local/
 TestResults/
+__pycache__/
+*.pyc
 
 # OS files
 .DS_Store

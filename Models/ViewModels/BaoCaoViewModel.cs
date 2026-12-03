@@ -28,6 +28,8 @@ public class BaoCaoTheoThangViewModel
 
 public class BaoCaoTheoNhaCungCapViewModel
 {
+    public int NhaCungCapId { get; set; }
+    public string MaNhaCungCap { get; set; } = string.Empty;
     public string TenNhaCungCap { get; set; } = string.Empty;
     public decimal TongTien { get; set; }
 }

@@ -1,0 +1,135 @@
+{
+  "ThoiDiemUtc": "2026-12-03T23:20:04.4109848+00:00",
+  "CoSoDuLieu": "ThuMua_KiemThu_Auto_ab6f76d9b4fe47f88c15b414cf1c5c2f",
+  "PhuongPhap": "BaoCaoService so v\u1EDBi SQL thu\u1EA7n v\u00E0 c\u00E1c b\u1ED9 k\u1EBFt qu\u1EA3 theo th\u00E1ng/nh\u00E0 cung c\u1EA5p",
+  "KetQua": [
+    {
+      "TuNgay": "2024-01-01",
+      "DenNgay": "2024-01-31",
+      "UngDung": {
+        "SoYeuCau": 4,
+        "SoDonDatHang": 4,
+        "SoPhieuNhap": 4,
+        "SoHoaDonChuaDoiChieu": 5,
+        "TongChiPhi": 800000.00,
+        "TongThanhToanTrongKy": 200000.00,
+        "TongCongNo": 6100000.00,
+        "TongDaThanhToan": 2700000.00,
+        "TongConNo": 3400000.00,
+        "CongNoQuaHan": 1800000.00
+      },
+      "SQL": {
+        "SoYeuCau": 4,
+        "SoDonDatHang": 4,
+        "SoPhieuNhap": 4,
+        "SoHoaDonChuaDoiChieu": 5,
+        "TongChiPhi": 800000.00,
+        "TongThanhToanTrongKy": 200000.00,
+        "TongCongNo": 6100000.00,
+        "TongDaThanhToan": 2700000.00,
+        "TongConNo": 3400000.00,
+        "CongNoQuaHan": 1800000.00
+      },
+      "SoNhomChiPhi": 1,
+      "SoNhomThanhToan": 1,
+      "SoNhaCungCap": 2,
+      "KetQua": "\u0110\u1EA1t"
+    },
+    {
+      "TuNgay": "2024-02-01",
+      "DenNgay": "2024-02-29",
+      "UngDung": {
+        "SoYeuCau": 2,
+        "SoDonDatHang": 2,
+        "SoPhieuNhap": 2,
+        "SoHoaDonChuaDoiChieu": 5,
+        "TongChiPhi": 800000.00,
+        "TongThanhToanTrongKy": 200000.00,
+        "TongCongNo": 6100000.00,
+        "TongDaThanhToan": 2700000.00,
+        "TongConNo": 3400000.00,
+        "CongNoQuaHan": 1800000.00
+      },
+      "SQL": {
+        "SoYeuCau": 2,
+        "SoDonDatHang": 2,
+        "SoPhieuNhap": 2,
+        "SoHoaDonChuaDoiChieu": 5,
+        "TongChiPhi": 800000.00,
+        "TongThanhToanTrongKy": 200000.00,
+        "TongCongNo": 6100000.00,
+        "TongDaThanhToan": 2700000.00,
+        "TongConNo": 3400000.00,
+        "CongNoQuaHan": 1800000.00
+      },
+      "SoNhomChiPhi": 1,
+      "SoNhomThanhToan": 1,
+      "SoNhaCungCap": 1,
+      "KetQua": "\u0110\u1EA1t"
+    },
+    {
+      "TuNgay": "2024-09-01",
+      "DenNgay": "2024-09-30",
+      "UngDung": {
+        "SoYeuCau": 0,
+        "SoDonDatHang": 0,
+        "SoPhieuNhap": 0,
+        "SoHoaDonChuaDoiChieu": 5,
+        "TongChiPhi": 0,
+        "TongThanhToanTrongKy": 0,
+        "TongCongNo": 6100000.00,
+        "TongDaThanhToan": 2700000.00,
+        "TongConNo": 3400000.00,
+        "CongNoQuaHan": 1800000.00
+      },
+      "SQL": {
+        "SoYeuCau": 0,
+        "SoDonDatHang": 0,
+        "SoPhieuNhap": 0,
+        "SoHoaDonChuaDoiChieu": 5,
+        "TongChiPhi": 0.00,
+        "TongThanhToanTrongKy": 0.00,
+        "TongCongNo": 6100000.00,
+        "TongDaThanhToan": 2700000.00,
+        "TongConNo": 3400000.00,
+        "CongNoQuaHan": 1800000.00
+      },
+      "SoNhomChiPhi": 0,
+      "SoNhomThanhToan": 0,
+      "SoNhaCungCap": 0,
+      "KetQua": "\u0110\u1EA1t"
+    },
+    {
+      "TuNgay": "2024-01-01",
+      "DenNgay": "2024-12-31",
+      "UngDung": {
+        "SoYeuCau": 7,
+        "SoDonDatHang": 7,
+        "SoPhieuNhap": 7,
+        "SoHoaDonChuaDoiChieu": 5,
+        "TongChiPhi": 2700000.00,
+        "TongThanhToanTrongKy": 500000.00,
+        "TongCongNo": 6100000.00,
+        "TongDaThanhToan": 2700000.00,
+        "TongConNo": 3400000.00,
+        "CongNoQuaHan": 1800000.00
+      },
+      "SQL": {
+        "SoYeuCau": 7,
+        "SoDonDatHang": 7,
+        "SoPhieuNhap": 7,
+        "SoHoaDonChuaDoiChieu": 5,
+        "TongChiPhi": 2700000.00,
+        "TongThanhToanTrongKy": 500000.00,
+        "TongCongNo": 6100000.00,
+        "TongDaThanhToan": 2700000.00,
+        "TongConNo": 3400000.00,
+        "CongNoQuaHan": 1800000.00
+      },
+      "SoNhomChiPhi": 3,
+      "SoNhomThanhToan": 3,
+      "SoNhaCungCap": 2,
+      "KetQua": "\u0110\u1EA1t"
+    }
+  ]
+}

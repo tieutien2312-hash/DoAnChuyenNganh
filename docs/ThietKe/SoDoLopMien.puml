@@ -1,0 +1,236 @@
+@startuml
+hide methods
+skinparam classAttributeIconSize 0
+skinparam monochrome true
+left to right direction
+class BaoGia {
+  +Id : int <<PK>>
+  +SoBaoGia : nvarchar
+  +YeuCauMuaId : int <<FK>>
+  +NhaCungCapId : int <<FK>>
+  +NgayBaoGia : datetime2
+  +NgayHetHan : datetime2?
+  +ThoiGianGiaoHangNgay : int?
+  +LyDoLuaChon : nvarchar?
+  +DuocChon : bit
+}
+class BoPhan {
+  +Id : int <<PK>>
+  +MaBoPhan : nvarchar
+  +TenBoPhan : nvarchar
+  +DangHoatDong : bit
+}
+class ChiTietBaoGia {
+  +Id : int <<PK>>
+  +BaoGiaId : int <<FK>>
+  +VatTuId : int <<FK>>
+  +SoLuong : decimal
+  +DonGia : decimal
+}
+class ChiTietDonDatHang {
+  +Id : int <<PK>>
+  +DonDatHangId : int <<FK>>
+  +VatTuId : int <<FK>>
+  +SoLuong : decimal
+  +DonGia : decimal
+}
+class ChiTietHoaDonMuaHang {
+  +Id : int <<PK>>
+  +HoaDonMuaHangId : int <<FK>>
+  +ChiTietDonDatHangId : int <<FK>>
+  +SoLuong : decimal
+  +DonGia : decimal
+}
+class ChiTietPhieuNhap {
+  +Id : int <<PK>>
+  +PhieuNhapHangId : int <<FK>>
+  +ChiTietDonDatHangId : int <<FK>>
+  +SoLuongThucNhan : decimal
+  +SoLuongHong : decimal
+  +TinhTrang : nvarchar?
+}
+class ChiTietYeuCauMua {
+  +Id : int <<PK>>
+  +YeuCauMuaId : int <<FK>>
+  +VatTuId : int <<FK>>
+  +SoLuong : decimal
+  +GhiChu : nvarchar?
+}
+class CongNoPhaiTra {
+  +Id : int <<PK>>
+  +HoaDonMuaHangId : int <<FK>>
+  +NhaCungCapId : int <<FK>>
+  +TongTienPhaiTra : decimal
+  +HanThanhToan : datetime2
+  +RowVersion : timestamp
+}
+class DanhMucVatTu {
+  +Id : int <<PK>>
+  +MaDanhMuc : nvarchar
+  +TenDanhMuc : nvarchar
+  +DangHoatDong : bit
+}
+class DonDatHang {
+  +Id : int <<PK>>
+  +SoDonDatHang : nvarchar
+  +YeuCauMuaId : int <<FK>>
+  +NhaCungCapId : int <<FK>>
+  +BaoGiaId : int? <<FK>>
+  +NgayLap : datetime2
+  +TrangThai : nvarchar
+  +TongTien : decimal
+  +NguoiTaoId : nvarchar
+  +RowVersion : timestamp
+}
+class GiaoDichThanhToan {
+  +Id : int <<PK>>
+  +CongNoPhaiTraId : int <<FK>>
+  +SoTien : decimal
+  +NgayThanhToan : datetime2
+  +PhuongThuc : nvarchar
+  +MaGiaoDich : nvarchar?
+  +NguoiGhiNhanId : nvarchar
+  +GhiChu : nvarchar?
+}
+class HoaDonMuaHang {
+  +Id : int <<PK>>
+  +SoHoaDon : nvarchar
+  +DonDatHangId : int <<FK>>
+  +NhaCungCapId : int <<FK>>
+  +NgayHoaDon : datetime2
+  +HanThanhToan : datetime2
+  +TongTien : decimal
+  +TrangThai : nvarchar
+  +RowVersion : timestamp
+}
+class KetQuaDoiChieu {
+  +Id : int <<PK>>
+  +HoaDonMuaHangId : int <<FK>>
+  +ThoiDiem : datetime2
+  +HopLe : bit
+  +ChenhLechSoLuong : decimal
+  +ChenhLechDonGia : decimal
+  +GhiChu : nvarchar?
+  +NguoiPheDuyetNgoaiLeId : nvarchar?
+}
+class LichSuPheDuyetDonHang {
+  +Id : int <<PK>>
+  +DonDatHangId : int <<FK>>
+  +NguoiThucHienId : nvarchar
+  +HanhDong : nvarchar
+  +LyDo : nvarchar?
+  +ThoiDiem : datetime2
+}
+class LichSuPheDuyetYeuCau {
+  +Id : int <<PK>>
+  +YeuCauMuaId : int <<FK>>
+  +NguoiThucHienId : nvarchar
+  +HanhDong : nvarchar
+  +LyDo : nvarchar?
+  +ThoiDiem : datetime2
+}
+class LichSuThaoTac {
+  +Id : bigint <<PK>>
+  +NguoiDungId : nvarchar
+  +NghiepVu : nvarchar
+  +HanhDong : nvarchar
+  +MaChungTu : nvarchar?
+  +ChiTiet : nvarchar?
+  +ThoiDiem : datetime2
+}
+class NhaCungCap {
+  +Id : int <<PK>>
+  +MaNhaCungCap : nvarchar
+  +TenNhaCungCap : nvarchar
+  +DiaChi : nvarchar?
+  +SoDienThoai : nvarchar?
+  +Email : nvarchar?
+  +MaSoThue : nvarchar?
+  +NguoiLienHe : nvarchar?
+  +DangHoatDong : bit
+}
+class PhieuNhapHang {
+  +Id : int <<PK>>
+  +SoPhieuNhap : nvarchar
+  +DonDatHangId : int <<FK>>
+  +NgayNhap : datetime2
+  +NguoiNhanId : nvarchar
+  +GhiChu : nvarchar?
+}
+class ThietBiXacThuc {
+  +Id : int <<PK>>
+  +NguoiDungId : nvarchar <<FK>>
+  +MaKhoa : varchar
+  +KhoaCongKhai : varbinary
+  +BoDem : bigint
+  +NgayDangKy : datetime2
+  +RowVersion : timestamp
+}
+class VatTu {
+  +Id : int <<PK>>
+  +MaVatTu : nvarchar
+  +TenVatTu : nvarchar
+  +DonViTinh : nvarchar
+  +MoTa : nvarchar?
+  +DanhMucVatTuId : int <<FK>>
+  +DangHoatDong : bit
+}
+class YeuCauMua {
+  +Id : int <<PK>>
+  +SoYeuCau : nvarchar
+  +NgayTao : datetime2
+  +NgayCanHang : datetime2
+  +BoPhanId : int <<FK>>
+  +NguoiTaoId : nvarchar
+  +TrangThai : nvarchar
+  +GhiChu : nvarchar?
+  +RowVersion : timestamp
+}
+class NguoiDung {
+  +Id : nvarchar <<PK>>
+  +HoTen : nvarchar
+  +DangHoatDong : bit
+  +UserName : nvarchar?
+  +NormalizedUserName : nvarchar?
+  +Email : nvarchar?
+  +NormalizedEmail : nvarchar?
+  +EmailConfirmed : bit
+  +PasswordHash : nvarchar?
+  +SecurityStamp : nvarchar?
+  +ConcurrencyStamp : nvarchar?
+  +PhoneNumber : nvarchar?
+  +PhoneNumberConfirmed : bit
+  +TwoFactorEnabled : bit
+  +LockoutEnd : datetimeoffset?
+  +LockoutEnabled : bit
+  +AccessFailedCount : int
+}
+NhaCungCap "1" -- "0..*" BaoGia : NhaCungCapId
+YeuCauMua "1" -- "0..*" BaoGia : YeuCauMuaId
+BaoGia "1" -- "0..*" ChiTietBaoGia : BaoGiaId
+VatTu "1" -- "0..*" ChiTietBaoGia : VatTuId
+DonDatHang "1" -- "0..*" ChiTietDonDatHang : DonDatHangId
+VatTu "1" -- "0..*" ChiTietDonDatHang : VatTuId
+ChiTietDonDatHang "1" -- "0..*" ChiTietHoaDonMuaHang : ChiTietDonDatHangId
+HoaDonMuaHang "1" -- "0..*" ChiTietHoaDonMuaHang : HoaDonMuaHangId
+ChiTietDonDatHang "1" -- "0..*" ChiTietPhieuNhap : ChiTietDonDatHangId
+PhieuNhapHang "1" -- "0..*" ChiTietPhieuNhap : PhieuNhapHangId
+VatTu "1" -- "0..*" ChiTietYeuCauMua : VatTuId
+YeuCauMua "1" -- "0..*" ChiTietYeuCauMua : YeuCauMuaId
+HoaDonMuaHang "1" -- "0..1" CongNoPhaiTra : HoaDonMuaHangId
+NhaCungCap "1" -- "0..*" CongNoPhaiTra : NhaCungCapId
+BaoGia "0..1" -- "0..*" DonDatHang : BaoGiaId
+NhaCungCap "1" -- "0..*" DonDatHang : NhaCungCapId
+YeuCauMua "1" -- "0..1" DonDatHang : YeuCauMuaId
+CongNoPhaiTra "1" -- "0..*" GiaoDichThanhToan : CongNoPhaiTraId
+DonDatHang "1" -- "0..*" HoaDonMuaHang : DonDatHangId
+NhaCungCap "1" -- "0..*" HoaDonMuaHang : NhaCungCapId
+HoaDonMuaHang "1" -- "0..*" KetQuaDoiChieu : HoaDonMuaHangId
+DonDatHang "1" -- "0..*" LichSuPheDuyetDonHang : DonDatHangId
+YeuCauMua "1" -- "0..*" LichSuPheDuyetYeuCau : YeuCauMuaId
+DonDatHang "1" -- "0..*" PhieuNhapHang : DonDatHangId
+NguoiDung "1" -- "0..*" ThietBiXacThuc : NguoiDungId
+DanhMucVatTu "1" -- "0..*" VatTu : DanhMucVatTuId
+BoPhan "1" -- "0..*" YeuCauMua : BoPhanId
+note "NguoiDung maps to AspNetUsers. FK multiplicities are from SQL.\nActor IDs without physical FK are described separately in the data dictionary." as N
+@enduml

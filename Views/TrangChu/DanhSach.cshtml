@@ -3,17 +3,17 @@
     ViewData["Title"] = "Tổng quan";
 }
 
-<div class="page-heading">
-    <div>
-        <p class="eyebrow">KHÔNG GIAN ĐIỀU HÀNH</p>
+<section class="dashboard-hero">
+    <div class="hero-copy">
+        <p class="eyebrow">QUẢN LÝ THU MUA KHÁCH SẠN</p>
         <h1>Tổng quan hoạt động</h1>
         <p class="page-description">Theo dõi yêu cầu, chứng từ và tiến độ thu mua trong cùng một quy trình.</p>
+        <div class="hero-footer"><span class="hero-date">@DateTime.Today.ToString("dddd, dd 'tháng' MM, yyyy", HienThi.VanHoa)</span>
+        @if (Model.YeuCauGanDay is not null){<a asp-controller="YeuCauMua" asp-action="ThemMoi" class="btn btn-primary">+ Lập yêu cầu</a>}
+        </div>
     </div>
-    @if (Model.YeuCauGanDay is not null)
-    {
-        <a asp-controller="YeuCauMua" asp-action="ThemMoi" class="btn btn-primary">Lập yêu cầu</a>
-    }
-</div>
+    <div class="hero-photo"><img src="~/images/phong-khach-san-pexels-6782338.jpg" alt="Không gian phòng nghỉ sáng, gọn gàng với chất liệu tự nhiên" width="1124" height="750" fetchpriority="high" /><a class="photo-credit" href="https://www.pexels.com/photo/bedroom-in-light-colors-with-soft-bed-6782338/" target="_blank" rel="noopener noreferrer">Ảnh: Max Vakhtbovych / Pexels</a></div>
+</section>
 <section class="workflow-overview" aria-label="Quy trình thu mua">
     <div><span class="workflow-step">01</span><strong>Yêu cầu mua</strong><small>Ghi nhận nhu cầu vật tư</small></div>
     <div><span class="workflow-step">02</span><strong>Phê duyệt</strong><small>Xem xét và xác thực</small></div>

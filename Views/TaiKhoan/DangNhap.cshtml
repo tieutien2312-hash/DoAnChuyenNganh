@@ -5,7 +5,13 @@
     Layout = "_Layout";
 }
 
+<div class="login-shell">
+<aside class="login-story">
+    <div class="login-photo"><img src="~/images/phong-khach-san-pexels-6782338.jpg" alt="Phòng nghỉ có ánh sáng tự nhiên và tông màu kem nhẹ" width="1124" height="750" fetchpriority="high" /><a class="photo-credit" href="https://www.pexels.com/photo/bedroom-in-light-colors-with-soft-bed-6782338/" target="_blank" rel="noopener noreferrer">Ảnh: Max Vakhtbovych / Pexels</a></div>
+    <div class="login-story-copy"><p class="eyebrow">VẬN HÀNH KHÁCH SẠN</p><h2>Mỗi nhu cầu, một quy trình rõ ràng.</h2><p>Kết nối yêu cầu vật tư, chứng từ mua hàng và công nợ trong cùng một không gian làm việc.</p><span class="story-detail">Yêu cầu mua <i>·</i> Chứng từ <i>·</i> Thanh toán</span></div>
+</aside>
 <section class="login-panel" aria-labelledby="tieuDeDangNhap">
+    <p class="eyebrow login-welcome">CHÀO MỪNG TRỞ LẠI</p>
     <div class="login-heading">
         <span class="brand-mark" aria-hidden="true">T</span>
         <div>
@@ -13,6 +19,7 @@
             <p>Thu mua vật tư khách sạn</p>
         </div>
     </div>
+    <p class="login-instruction">Đăng nhập bằng tài khoản được cấp để tiếp tục công việc của bạn.</p>
     <form asp-action="DangNhap" method="post">
         <input asp-for="ReturnUrl" type="hidden" />
         <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
@@ -33,6 +40,7 @@
         <button type="submit" class="btn btn-primary w-100">Đăng nhập</button>
     </form>
 </section>
+</div>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />

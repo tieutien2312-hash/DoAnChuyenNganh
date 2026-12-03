@@ -27,6 +27,8 @@ public sealed class UngDungKiemThu : WebApplicationFactory<Program>
     public readonly string DatabaseName="ThuMua_KiemThu_Auto_"+Guid.NewGuid().ToString("N");
     public DongHoKiemThu Clock {get;}=new();
     public HopThuKiemThu Mail {get;}=new();
+    public string? PasskeyDomain {get;init;}
+    public string? PasskeyOrigin {get;init;}
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
         builder.UseEnvironment("Testing");
@@ -34,6 +36,9 @@ public sealed class UngDungKiemThu : WebApplicationFactory<Program>
         {
             ["ConnectionStrings:KetNoiMacDinh"]=$"Server=(localdb)\\MSSQLLocalDB;Database={DatabaseName};Trusted_Connection=True;MultipleActiveResultSets=true;TrustServerCertificate=True",
             ["XacThuc:RequestsPerMinute"]="10000",
+            ["Passkey:Domain"]=PasskeyDomain??"localhost",
+            ["Passkey:Origins:0"]=PasskeyOrigin??"http://localhost:5176",
+            ["Passkey:Origins:1"]=PasskeyOrigin??"https://localhost:7171",
             ["Logging:LogLevel:Default"]="Warning"
         }));
         builder.ConfigureServices(services=>
@@ -46,7 +51,7 @@ public sealed class UngDungKiemThu : WebApplicationFactory<Program>
 
 public class WebFixture : IAsyncLifetime
 {
-    public UngDungKiemThu App {get;}=new();
+    public virtual UngDungKiemThu App {get;}=new();
     public async Task InitializeAsync()
     {
         using var scope=App.Services.CreateScope();
@@ -71,10 +76,10 @@ public class WebFixture : IAsyncLifetime
         var row=new YeuCauMua {SoYeuCau="TST-"+Guid.NewGuid().ToString("N")[..12],TrangThai=state,NguoiTaoId=owner,BoPhanId=await db.BoPhan.Select(x=>x.Id).FirstAsync(),NgayCanHang=DateTime.Today.AddDays(7),ChiTiet=[new ChiTietYeuCauMua {VatTuId=await db.VatTu.Select(x=>x.Id).FirstAsync(),SoLuong=2}]};
         db.Add(row);await db.SaveChangesAsync();return row.Id;
     });
-    public HttpClient Client()=>App.CreateClient(new WebApplicationFactoryClientOptions {BaseAddress=new Uri("http://localhost:5176"),AllowAutoRedirect=false});
-    public async Task<PhienHttp> Login(string role)
+    public HttpClient Client(string? address=null)=>App.CreateClient(new WebApplicationFactoryClientOptions {BaseAddress=new Uri(address??"http://localhost:5176"),AllowAutoRedirect=false});
+    public async Task<PhienHttp> Login(string role,string? address=null)
     {
-        var c=Client();var token=Token(await c.GetStringAsync("/TaiKhoan/DangNhap"));
+        var c=Client(address);var token=Token(await c.GetStringAsync("/TaiKhoan/DangNhap"));
         var response=await c.PostAsync("/TaiKhoan/DangNhap",new FormUrlEncodedContent(new Dictionary<string,string>
         { ["Email"]=role+"@khachsan.test",["MatKhau"]=DuLieuKiemThu.MatKhau,["__RequestVerificationToken"]=token }));
         Assert.Equal(HttpStatusCode.Redirect,response.StatusCode);

@@ -1,0 +1,43 @@
+@startuml
+actor "Người phê duyệt" as U
+participant "Trình duyệt" as B
+participant "XacThucPheDuyetController" as C
+participant "Thiết bị / điện thoại" as D
+participant "IFido2 / SMTP" as F
+participant "PhienXacThucStore" as S
+participant "Controller phê duyệt" as P
+database "SQL Server" as DB
+U -> B : Kiểm tra và duyệt chứng từ
+B -> C : GET XacNhan (loai, id)
+C -> DB : Đọc trạng thái và nội dung
+C --> B : Tóm tắt chứng từ
+alt Passkey
+ B -> C : POST TuyChonPasskey
+ C -> S : Lưu challenge gắn tài khoản/phiên/nội dung
+ C --> B : AssertionOptions với UV required
+ B -> D : navigator.credentials.get
+ D --> B : Chữ ký sau xác minh người dùng
+ B -> C : POST KiemTraPasskey
+ C -> F : Kiểm tra RP origin challenge chữ ký UV counter
+else Email OTP
+ B -> C : POST GuiEmail
+ C -> S : Lưu hash OTP thời hạn và số lần sai
+ C -> F : Gửi OTP đến email của người duyệt
+ U -> B : Nhập OTP
+ B -> C : POST KiemTraEmail
+ C -> S : Kiểm tra mã hạn số lần sai và ngữ cảnh
+end
+alt Xác thực hợp lệ
+ C -> S : Đánh dấu bằng chứng 2 phút
+ C --> B : ID bằng chứng dùng một lần
+ B -> P : POST PheDuyet cùng ID và token CSRF
+ P -> DB : Đọc lại chứng từ và rowversion
+ P -> S : Tiêu thụ bằng chứng đúng ngữ cảnh
+ group Transaction
+ P -> DB : Cập nhật trạng thái và ghi lịch sử
+ end
+ P --> B : Kết quả phê duyệt
+else Sai / hủy / hết hạn / nội dung đổi
+ C --> B : Thông báo không phê duyệt
+end
+@enduml

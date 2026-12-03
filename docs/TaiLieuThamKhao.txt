@@ -1,7 +1,15 @@
-﻿[1] Microsoft, “Integration tests in ASP.NET Core”, không ghi năm. [Online]. Available: https://learn.microsoft.com/en-us/aspnet/core/test/integration-tests?view=aspnetcore-8.0. [Accessed: 03/12/2026].
+﻿[1] Microsoft, “Integration tests in ASP.NET Core”, không ghi năm. [Online]. Available: https://learn.microsoft.com/en-us/aspnet/core/test/integration-tests?view=aspnetcore-8.0. [Accessed: 04/12/2026].
 
-[2] Passwordless, “FIDO2 .NET library”, không ghi năm. [Online]. Available: https://github.com/passwordless-lib/fido2-net-lib. [Accessed: 03/12/2026].
+[2] Passwordless, “FIDO2 .NET library”, không ghi năm. [Online]. Available: https://github.com/passwordless-lib/fido2-net-lib. [Accessed: 04/12/2026].
 
-[3] Microsoft, “Windows Hello for Business”, không ghi năm. [Online]. Available: https://learn.microsoft.com/en-us/windows/security/identity-protection/hello-for-business/. [Accessed: 03/12/2026].
+[3] Microsoft, “Windows Hello for Business”, không ghi năm. [Online]. Available: https://learn.microsoft.com/en-us/windows/security/identity-protection/hello-for-business/. [Accessed: 04/12/2026].
 
-[4] Google, “Sign in with app passwords”, không ghi năm. [Online]. Available: https://support.google.com/accounts/answer/185833. [Accessed: 03/12/2026].
+[4] Google, “Sign in with app passwords”, không ghi năm. [Online]. Available: https://support.google.com/accounts/answer/185833. [Accessed: 04/12/2026].
+
+[5] Google, “Supported environments for passkeys”, không ghi năm. [Online]. Available: https://developers.google.com/identity/passkeys/supported-environments. [Accessed: 04/12/2026].
+
+[6] MDN Web Docs, “PublicKeyCredentialCreationOptions”, không ghi năm. [Online]. Available: https://developer.mozilla.org/en-US/docs/Web/API/PublicKeyCredentialCreationOptions. [Accessed: 04/12/2026].
+
+[7] Max Vakhtbovych / Pexels, “Bedroom in Light Colors with Soft Bed”, không ghi năm. [Online]. Available: https://www.pexels.com/photo/bedroom-in-light-colors-with-soft-bed-6782338/. [Accessed: 04/12/2026].
+
+[8] Pexels, “Free Stock Photo and Video License”, không ghi năm. [Online]. Available: https://www.pexels.com/license/. [Accessed: 04/12/2026].

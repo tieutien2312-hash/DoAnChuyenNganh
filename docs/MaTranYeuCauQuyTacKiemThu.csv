@@ -1,0 +1,20 @@
+﻿Ma,QuyTacHoacTieuChiNghiemThu,FR,UuTien,HienThuc,CaKiemThu,TrangThai
+BR01,Chỉ vai trò được cấp mới thực hiện nghiệp vụ; quản trị không duyệt thay,"FR03, FR08, FR12, FR19",Must,Authorize trên controller/action; kiểm tra trạng thái tài khoản,"KT001, KT002, KT003, KT004, KT005, KT025, KT026, KT027, KT028, KT058",Có ca tự động đã chạy
+BR02,"Chỉ người tạo được sửa yêu cầu nháp, gửi/hủy theo trạng thái hợp lệ","FR06, FR07",Must,YeuCauMuaController; NguoiTaoId; TrangThai,"KT051, KT054, KT055",Có ca tự động đã chạy
+BR03,Chỉ chứng từ chờ duyệt được phê duyệt; từ chối cần lý do,"FR08, FR12",Must,PheDuyetYeuCau/PheDuyetDonHang; lịch sử và rowversion,"KT054, KT067",Có ca tự động đã chạy
+BR04,"Bằng chứng xác thực gắn tài khoản, phiên, chứng từ và nội dung; có hạn, dùng một lần","FR08, FR12",Must,"ChungTuXacThucService, PhienXacThucStore; hash nội dung","KT059, KT060, KT082, KT088, KT091, KT092, KT093, KT094, KT095",Có ca tự động đã chạy
+BR05,"Báo giá được chọn phải còn hạn, đúng yêu cầu và từ nhà cung cấp hoạt động","FR09, FR10, FR11",Must,"BaoGiaController, DonDatHangController; FK và UNIQUE có điều kiện","KT054, KT070, KT071",Có ca tự động đã chạy
+BR06,Mỗi yêu cầu tối đa một đơn; đơn được tạo từ yêu cầu đã duyệt,FR11,Must,UNIQUE DonDatHang.YeuCauMuaId; DonDatHangController,"KT054, KT072, KT104",Có ca tự động đã chạy
+BR07,"Nhận nhiều đợt; tổng thực nhận không vượt lượng đặt, hỏng không vượt thực nhận",FR13,Must,NhapHangController; CHECK ChiTietPhieuNhap; transaction,"KT054, KT073, KT074",Có ca tự động đã chạy
+BR08,Chỉ lượng nhận đạt chất lượng còn khả dụng được đối chiếu hóa đơn,"FR13, FR15",Must,DoiChieuChungTuController; SoLuongThucNhan trừ SoLuongHong và lượng đã lập hóa đơn hợp lệ,"KT054, KT073, KT075",Có ca tự động đã chạy
+BR09,Chỉ hóa đơn khớp mới tạo công nợ; một hóa đơn tối đa một công nợ,"FR15, FR16",Must,UNIQUE CongNoPhaiTra.HoaDonMuaHangId; transaction đối chiếu,"KT054, KT073, KT075, KT104",Có ca tự động đã chạy
+BR10,"Thanh toán dương, chia nhiều lần và không vượt số dư","FR17, FR18",Must,ThanhToanController; CHECK SoTien; cộng SUM giao dịch trong transaction,"KT006, KT054, KT076",Có ca tự động đã chạy
+BR11,Giữ liên kết và lịch sử; lỗi giao dịch không lưu một phần; cập nhật cũ không ghi đè,"FR07, FR21",Must,"FK Restrict, transaction, rowversion và các bảng lịch sử","KT056, KT099, KT100, KT101, KT102, KT103, KT106, KT107",Có ca tự động đã chạy
+BR12,Báo cáo chỉ cộng hóa đơn hợp lệ trong kỳ; phân biệt nhà cung cấp bằng ID/mã,FR19,Must,BaoCaoService; sql/DoiChieuBaoCao.sql,"KT007, KT008, KT009, KT014",Có ca tự động đã chạy
+BR13,Công nợ là số dư hiện tại mọi kỳ; ngày lọc áp dụng phát sinh chứng từ,"FR18, FR19",Must,Nhãn phạm vi trên báo cáo; tổng giao dịch trước khi tổng hợp nợ,"KT006, KT007, KT009",Có ca tự động đã chạy
+NFR01,Phân quyền và chống CSRF phải thực hiện ở máy chủ,"FR03, FR08, FR12, FR19",Must,ASP.NET Core Identity/Authorize và antiforgery,"KT001, KT002, KT003, KT004, KT005, KT025, KT026, KT027, KT028, KT066",Có ca tự động đã chạy
+NFR02,"Dữ liệu có PK/FK/UNIQUE/CHECK, migration và script có thể chạy lại",Dữ liệu,Must,QuanLyThuMuaDbContext; migration; sql/TaoCoSoDuLieu.sql,"KT099, KT100, KT101, KT102, KT103, KT104, KT105, KT106, KT107",Có ca tự động đã chạy
+NFR03,Xác thực yêu cầu user verification; kiểm tra RP/origin/challenge/chữ ký,"FR08, FR12",Must,IFido2; cho phép platform/cross-device; không lưu mẫu sinh trắc,"KT062, KT063, KT064, KT065, KT080, KT081, KT097, KT098, JS01, JS04",Có ca tự động đã chạy
+NFR04,"Hoạt động trên trình duyệt điện thoại, xử lý hủy và thiếu hỗ trợ rõ ràng","FR08, FR12",Must,Responsive CSS; endpoint theo origin hiện tại; hướng dẫn HTTPS,"KT079, KT080, KT081, KT082, JS02, JS03, JS05",Có ca tự động đã chạy
+NFR05,"Có thông báo lỗi, tìm kiếm và dữ liệu demo theo vai trò","FR01, FR04, FR05, FR20",Should,Razor validation; lọc; DuLieuKiemThu; hướng dẫn chạy,"KT015, KT023, KT030, KT031, KT032, KT033, KT068, KT069, KT078",Có ca tự động đã chạy
+NFR06,Đánh giá khả năng sử dụng với người dùng và đo thời gian thực hiện tác vụ,Giá trị sử dụng,Should,Biểu mẫu thử nghiệm người dùng; chưa có kết quả người dùng thật,,Cần người dùng thử và ghi nhận

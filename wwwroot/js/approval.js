@@ -65,7 +65,7 @@
             await post("DangKyHoanTat", { phienId: start.phienId, credential: credentialJson(credential) });
             root.dataset.hasPasskey = "true";
             el("device-enrollment").open = false;
-            message("Đã đăng ký thiết bị. Bạn có thể xác thực bằng Windows Hello / Passkey.");
+            message("Đã đăng ký passkey. Bạn có thể xác thực bằng vân tay, khuôn mặt hoặc phương thức mở khóa của thiết bị.");
         } finally { el("device-password").value = ""; }
     }));
     el("verify-passkey").addEventListener("click", event => run(event.currentTarget, async () => {
@@ -104,12 +104,16 @@
         complete(result.phienId);
     }));
     (async () => {
-        const available = window.isSecureContext && window.PublicKeyCredential &&
-            await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable().catch(() => false);
-        if (!available) {
-            el("device-note").textContent = "Thiết bị chưa sẵn sàng cho Windows Hello. Bạn có thể dùng mã email.";
+        if (!window.isSecureContext || !window.PublicKeyCredential) {
+            el("device-note").textContent = !window.isSecureContext
+                ? "Sinh trắc/passkey cần địa chỉ HTTPS khi mở trên điện thoại. Địa chỉ HTTP mạng nội bộ chỉ dùng để thử giao diện và OTP."
+                : "Trình duyệt này chưa hỗ trợ passkey. Hãy thử Chrome, Edge hoặc Safari phù hợp, hoặc dùng mã email.";
             el("verify-passkey").disabled = true;
             el("register-passkey").disabled = true;
+            return;
         }
+        const platformAvailable = typeof PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable === "function" &&
+            await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable().catch(() => false);
+        if (!platformAvailable) el("device-note").textContent = "Bạn có thể chọn passkey từ điện thoại hoặc khóa bảo mật trong hộp thoại trình duyệt. Máy tính chưa có Windows Hello vẫn có thể dùng thiết bị khác khi trình duyệt hỗ trợ.";
     })();
 })();

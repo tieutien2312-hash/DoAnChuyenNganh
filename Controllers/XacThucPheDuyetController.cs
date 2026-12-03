@@ -142,7 +142,6 @@ public class XacThucPheDuyetController(QuanLyThuMuaDbContext db, UserManager<Ngu
             ExcludeCredentials=credentials.Select(x=>new PublicKeyCredentialDescriptor(WebEncoders.Base64UrlDecode(x.MaKhoa))).ToList(),
             AuthenticatorSelection=new AuthenticatorSelection
             {
-                AuthenticatorAttachment=AuthenticatorAttachment.Platform,
                 ResidentKey=ResidentKeyRequirement.Preferred, UserVerification=UserVerificationRequirement.Required
             },
             AttestationPreference=AttestationConveyancePreference.None

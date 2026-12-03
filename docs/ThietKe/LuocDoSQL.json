@@ -1,0 +1,2927 @@
+{
+  "Cot": [
+    {
+      "Bang": "AspNetRoleClaims",
+      "Cot": "Id",
+      "Kieu": "int",
+      "DoDai": 4,
+      "DoChinhXac": 10,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": true
+    },
+    {
+      "Bang": "AspNetRoleClaims",
+      "Cot": "RoleId",
+      "Kieu": "nvarchar",
+      "DoDai": 900,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "AspNetRoleClaims",
+      "Cot": "ClaimType",
+      "Kieu": "nvarchar",
+      "DoDai": -1,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": true,
+      "TuTang": false
+    },
+    {
+      "Bang": "AspNetRoleClaims",
+      "Cot": "ClaimValue",
+      "Kieu": "nvarchar",
+      "DoDai": -1,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": true,
+      "TuTang": false
+    },
+    {
+      "Bang": "AspNetRoles",
+      "Cot": "Id",
+      "Kieu": "nvarchar",
+      "DoDai": 900,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "AspNetRoles",
+      "Cot": "Name",
+      "Kieu": "nvarchar",
+      "DoDai": 512,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": true,
+      "TuTang": false
+    },
+    {
+      "Bang": "AspNetRoles",
+      "Cot": "NormalizedName",
+      "Kieu": "nvarchar",
+      "DoDai": 512,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": true,
+      "TuTang": false
+    },
+    {
+      "Bang": "AspNetRoles",
+      "Cot": "ConcurrencyStamp",
+      "Kieu": "nvarchar",
+      "DoDai": -1,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": true,
+      "TuTang": false
+    },
+    {
+      "Bang": "AspNetUserClaims",
+      "Cot": "Id",
+      "Kieu": "int",
+      "DoDai": 4,
+      "DoChinhXac": 10,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": true
+    },
+    {
+      "Bang": "AspNetUserClaims",
+      "Cot": "UserId",
+      "Kieu": "nvarchar",
+      "DoDai": 900,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "AspNetUserClaims",
+      "Cot": "ClaimType",
+      "Kieu": "nvarchar",
+      "DoDai": -1,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": true,
+      "TuTang": false
+    },
+    {
+      "Bang": "AspNetUserClaims",
+      "Cot": "ClaimValue",
+      "Kieu": "nvarchar",
+      "DoDai": -1,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": true,
+      "TuTang": false
+    },
+    {
+      "Bang": "AspNetUserLogins",
+      "Cot": "LoginProvider",
+      "Kieu": "nvarchar",
+      "DoDai": 900,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "AspNetUserLogins",
+      "Cot": "ProviderKey",
+      "Kieu": "nvarchar",
+      "DoDai": 900,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "AspNetUserLogins",
+      "Cot": "ProviderDisplayName",
+      "Kieu": "nvarchar",
+      "DoDai": -1,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": true,
+      "TuTang": false
+    },
+    {
+      "Bang": "AspNetUserLogins",
+      "Cot": "UserId",
+      "Kieu": "nvarchar",
+      "DoDai": 900,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "AspNetUserRoles",
+      "Cot": "UserId",
+      "Kieu": "nvarchar",
+      "DoDai": 900,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "AspNetUserRoles",
+      "Cot": "RoleId",
+      "Kieu": "nvarchar",
+      "DoDai": 900,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "AspNetUsers",
+      "Cot": "Id",
+      "Kieu": "nvarchar",
+      "DoDai": 900,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "AspNetUsers",
+      "Cot": "HoTen",
+      "Kieu": "nvarchar",
+      "DoDai": 240,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "AspNetUsers",
+      "Cot": "DangHoatDong",
+      "Kieu": "bit",
+      "DoDai": 1,
+      "DoChinhXac": 1,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "AspNetUsers",
+      "Cot": "UserName",
+      "Kieu": "nvarchar",
+      "DoDai": 512,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": true,
+      "TuTang": false
+    },
+    {
+      "Bang": "AspNetUsers",
+      "Cot": "NormalizedUserName",
+      "Kieu": "nvarchar",
+      "DoDai": 512,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": true,
+      "TuTang": false
+    },
+    {
+      "Bang": "AspNetUsers",
+      "Cot": "Email",
+      "Kieu": "nvarchar",
+      "DoDai": 512,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": true,
+      "TuTang": false
+    },
+    {
+      "Bang": "AspNetUsers",
+      "Cot": "NormalizedEmail",
+      "Kieu": "nvarchar",
+      "DoDai": 512,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": true,
+      "TuTang": false
+    },
+    {
+      "Bang": "AspNetUsers",
+      "Cot": "EmailConfirmed",
+      "Kieu": "bit",
+      "DoDai": 1,
+      "DoChinhXac": 1,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "AspNetUsers",
+      "Cot": "PasswordHash",
+      "Kieu": "nvarchar",
+      "DoDai": -1,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": true,
+      "TuTang": false
+    },
+    {
+      "Bang": "AspNetUsers",
+      "Cot": "SecurityStamp",
+      "Kieu": "nvarchar",
+      "DoDai": -1,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": true,
+      "TuTang": false
+    },
+    {
+      "Bang": "AspNetUsers",
+      "Cot": "ConcurrencyStamp",
+      "Kieu": "nvarchar",
+      "DoDai": -1,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": true,
+      "TuTang": false
+    },
+    {
+      "Bang": "AspNetUsers",
+      "Cot": "PhoneNumber",
+      "Kieu": "nvarchar",
+      "DoDai": -1,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": true,
+      "TuTang": false
+    },
+    {
+      "Bang": "AspNetUsers",
+      "Cot": "PhoneNumberConfirmed",
+      "Kieu": "bit",
+      "DoDai": 1,
+      "DoChinhXac": 1,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "AspNetUsers",
+      "Cot": "TwoFactorEnabled",
+      "Kieu": "bit",
+      "DoDai": 1,
+      "DoChinhXac": 1,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "AspNetUsers",
+      "Cot": "LockoutEnd",
+      "Kieu": "datetimeoffset",
+      "DoDai": 10,
+      "DoChinhXac": 34,
+      "SoLe": 7,
+      "ChoNull": true,
+      "TuTang": false
+    },
+    {
+      "Bang": "AspNetUsers",
+      "Cot": "LockoutEnabled",
+      "Kieu": "bit",
+      "DoDai": 1,
+      "DoChinhXac": 1,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "AspNetUsers",
+      "Cot": "AccessFailedCount",
+      "Kieu": "int",
+      "DoDai": 4,
+      "DoChinhXac": 10,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "AspNetUserTokens",
+      "Cot": "UserId",
+      "Kieu": "nvarchar",
+      "DoDai": 900,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "AspNetUserTokens",
+      "Cot": "LoginProvider",
+      "Kieu": "nvarchar",
+      "DoDai": 900,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "AspNetUserTokens",
+      "Cot": "Name",
+      "Kieu": "nvarchar",
+      "DoDai": 900,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "AspNetUserTokens",
+      "Cot": "Value",
+      "Kieu": "nvarchar",
+      "DoDai": -1,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": true,
+      "TuTang": false
+    },
+    {
+      "Bang": "BaoGia",
+      "Cot": "Id",
+      "Kieu": "int",
+      "DoDai": 4,
+      "DoChinhXac": 10,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": true
+    },
+    {
+      "Bang": "BaoGia",
+      "Cot": "SoBaoGia",
+      "Kieu": "nvarchar",
+      "DoDai": 80,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "BaoGia",
+      "Cot": "YeuCauMuaId",
+      "Kieu": "int",
+      "DoDai": 4,
+      "DoChinhXac": 10,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "BaoGia",
+      "Cot": "NhaCungCapId",
+      "Kieu": "int",
+      "DoDai": 4,
+      "DoChinhXac": 10,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "BaoGia",
+      "Cot": "NgayBaoGia",
+      "Kieu": "datetime2",
+      "DoDai": 8,
+      "DoChinhXac": 27,
+      "SoLe": 7,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "BaoGia",
+      "Cot": "NgayHetHan",
+      "Kieu": "datetime2",
+      "DoDai": 8,
+      "DoChinhXac": 27,
+      "SoLe": 7,
+      "ChoNull": true,
+      "TuTang": false
+    },
+    {
+      "Bang": "BaoGia",
+      "Cot": "ThoiGianGiaoHangNgay",
+      "Kieu": "int",
+      "DoDai": 4,
+      "DoChinhXac": 10,
+      "SoLe": 0,
+      "ChoNull": true,
+      "TuTang": false
+    },
+    {
+      "Bang": "BaoGia",
+      "Cot": "LyDoLuaChon",
+      "Kieu": "nvarchar",
+      "DoDai": 1000,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": true,
+      "TuTang": false
+    },
+    {
+      "Bang": "BaoGia",
+      "Cot": "DuocChon",
+      "Kieu": "bit",
+      "DoDai": 1,
+      "DoChinhXac": 1,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "BoPhan",
+      "Cot": "Id",
+      "Kieu": "int",
+      "DoDai": 4,
+      "DoChinhXac": 10,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": true
+    },
+    {
+      "Bang": "BoPhan",
+      "Cot": "MaBoPhan",
+      "Kieu": "nvarchar",
+      "DoDai": 60,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "BoPhan",
+      "Cot": "TenBoPhan",
+      "Kieu": "nvarchar",
+      "DoDai": 240,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "BoPhan",
+      "Cot": "DangHoatDong",
+      "Kieu": "bit",
+      "DoDai": 1,
+      "DoChinhXac": 1,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "ChiTietBaoGia",
+      "Cot": "Id",
+      "Kieu": "int",
+      "DoDai": 4,
+      "DoChinhXac": 10,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": true
+    },
+    {
+      "Bang": "ChiTietBaoGia",
+      "Cot": "BaoGiaId",
+      "Kieu": "int",
+      "DoDai": 4,
+      "DoChinhXac": 10,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "ChiTietBaoGia",
+      "Cot": "VatTuId",
+      "Kieu": "int",
+      "DoDai": 4,
+      "DoChinhXac": 10,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "ChiTietBaoGia",
+      "Cot": "SoLuong",
+      "Kieu": "decimal",
+      "DoDai": 9,
+      "DoChinhXac": 18,
+      "SoLe": 3,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "ChiTietBaoGia",
+      "Cot": "DonGia",
+      "Kieu": "decimal",
+      "DoDai": 9,
+      "DoChinhXac": 18,
+      "SoLe": 2,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "ChiTietDonDatHang",
+      "Cot": "Id",
+      "Kieu": "int",
+      "DoDai": 4,
+      "DoChinhXac": 10,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": true
+    },
+    {
+      "Bang": "ChiTietDonDatHang",
+      "Cot": "DonDatHangId",
+      "Kieu": "int",
+      "DoDai": 4,
+      "DoChinhXac": 10,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "ChiTietDonDatHang",
+      "Cot": "VatTuId",
+      "Kieu": "int",
+      "DoDai": 4,
+      "DoChinhXac": 10,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "ChiTietDonDatHang",
+      "Cot": "SoLuong",
+      "Kieu": "decimal",
+      "DoDai": 9,
+      "DoChinhXac": 18,
+      "SoLe": 3,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "ChiTietDonDatHang",
+      "Cot": "DonGia",
+      "Kieu": "decimal",
+      "DoDai": 9,
+      "DoChinhXac": 18,
+      "SoLe": 2,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "ChiTietHoaDonMuaHang",
+      "Cot": "Id",
+      "Kieu": "int",
+      "DoDai": 4,
+      "DoChinhXac": 10,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": true
+    },
+    {
+      "Bang": "ChiTietHoaDonMuaHang",
+      "Cot": "HoaDonMuaHangId",
+      "Kieu": "int",
+      "DoDai": 4,
+      "DoChinhXac": 10,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "ChiTietHoaDonMuaHang",
+      "Cot": "ChiTietDonDatHangId",
+      "Kieu": "int",
+      "DoDai": 4,
+      "DoChinhXac": 10,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "ChiTietHoaDonMuaHang",
+      "Cot": "SoLuong",
+      "Kieu": "decimal",
+      "DoDai": 9,
+      "DoChinhXac": 18,
+      "SoLe": 3,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "ChiTietHoaDonMuaHang",
+      "Cot": "DonGia",
+      "Kieu": "decimal",
+      "DoDai": 9,
+      "DoChinhXac": 18,
+      "SoLe": 2,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "ChiTietPhieuNhap",
+      "Cot": "Id",
+      "Kieu": "int",
+      "DoDai": 4,
+      "DoChinhXac": 10,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": true
+    },
+    {
+      "Bang": "ChiTietPhieuNhap",
+      "Cot": "PhieuNhapHangId",
+      "Kieu": "int",
+      "DoDai": 4,
+      "DoChinhXac": 10,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "ChiTietPhieuNhap",
+      "Cot": "ChiTietDonDatHangId",
+      "Kieu": "int",
+      "DoDai": 4,
+      "DoChinhXac": 10,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "ChiTietPhieuNhap",
+      "Cot": "SoLuongThucNhan",
+      "Kieu": "decimal",
+      "DoDai": 9,
+      "DoChinhXac": 18,
+      "SoLe": 3,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "ChiTietPhieuNhap",
+      "Cot": "SoLuongHong",
+      "Kieu": "decimal",
+      "DoDai": 9,
+      "DoChinhXac": 18,
+      "SoLe": 3,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "ChiTietPhieuNhap",
+      "Cot": "TinhTrang",
+      "Kieu": "nvarchar",
+      "DoDai": 600,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": true,
+      "TuTang": false
+    },
+    {
+      "Bang": "ChiTietYeuCauMua",
+      "Cot": "Id",
+      "Kieu": "int",
+      "DoDai": 4,
+      "DoChinhXac": 10,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": true
+    },
+    {
+      "Bang": "ChiTietYeuCauMua",
+      "Cot": "YeuCauMuaId",
+      "Kieu": "int",
+      "DoDai": 4,
+      "DoChinhXac": 10,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "ChiTietYeuCauMua",
+      "Cot": "VatTuId",
+      "Kieu": "int",
+      "DoDai": 4,
+      "DoChinhXac": 10,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "ChiTietYeuCauMua",
+      "Cot": "SoLuong",
+      "Kieu": "decimal",
+      "DoDai": 9,
+      "DoChinhXac": 18,
+      "SoLe": 3,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "ChiTietYeuCauMua",
+      "Cot": "GhiChu",
+      "Kieu": "nvarchar",
+      "DoDai": 600,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": true,
+      "TuTang": false
+    },
+    {
+      "Bang": "CongNoPhaiTra",
+      "Cot": "Id",
+      "Kieu": "int",
+      "DoDai": 4,
+      "DoChinhXac": 10,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": true
+    },
+    {
+      "Bang": "CongNoPhaiTra",
+      "Cot": "HoaDonMuaHangId",
+      "Kieu": "int",
+      "DoDai": 4,
+      "DoChinhXac": 10,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "CongNoPhaiTra",
+      "Cot": "NhaCungCapId",
+      "Kieu": "int",
+      "DoDai": 4,
+      "DoChinhXac": 10,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "CongNoPhaiTra",
+      "Cot": "TongTienPhaiTra",
+      "Kieu": "decimal",
+      "DoDai": 9,
+      "DoChinhXac": 18,
+      "SoLe": 2,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "CongNoPhaiTra",
+      "Cot": "HanThanhToan",
+      "Kieu": "datetime2",
+      "DoDai": 8,
+      "DoChinhXac": 27,
+      "SoLe": 7,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "CongNoPhaiTra",
+      "Cot": "RowVersion",
+      "Kieu": "timestamp",
+      "DoDai": 8,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "DanhMucVatTu",
+      "Cot": "Id",
+      "Kieu": "int",
+      "DoDai": 4,
+      "DoChinhXac": 10,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": true
+    },
+    {
+      "Bang": "DanhMucVatTu",
+      "Cot": "MaDanhMuc",
+      "Kieu": "nvarchar",
+      "DoDai": 60,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "DanhMucVatTu",
+      "Cot": "TenDanhMuc",
+      "Kieu": "nvarchar",
+      "DoDai": 240,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "DanhMucVatTu",
+      "Cot": "DangHoatDong",
+      "Kieu": "bit",
+      "DoDai": 1,
+      "DoChinhXac": 1,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "DonDatHang",
+      "Cot": "Id",
+      "Kieu": "int",
+      "DoDai": 4,
+      "DoChinhXac": 10,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": true
+    },
+    {
+      "Bang": "DonDatHang",
+      "Cot": "SoDonDatHang",
+      "Kieu": "nvarchar",
+      "DoDai": 60,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "DonDatHang",
+      "Cot": "YeuCauMuaId",
+      "Kieu": "int",
+      "DoDai": 4,
+      "DoChinhXac": 10,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "DonDatHang",
+      "Cot": "NhaCungCapId",
+      "Kieu": "int",
+      "DoDai": 4,
+      "DoChinhXac": 10,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "DonDatHang",
+      "Cot": "BaoGiaId",
+      "Kieu": "int",
+      "DoDai": 4,
+      "DoChinhXac": 10,
+      "SoLe": 0,
+      "ChoNull": true,
+      "TuTang": false
+    },
+    {
+      "Bang": "DonDatHang",
+      "Cot": "NgayLap",
+      "Kieu": "datetime2",
+      "DoDai": 8,
+      "DoChinhXac": 27,
+      "SoLe": 7,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "DonDatHang",
+      "Cot": "TrangThai",
+      "Kieu": "nvarchar",
+      "DoDai": 60,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "DonDatHang",
+      "Cot": "TongTien",
+      "Kieu": "decimal",
+      "DoDai": 9,
+      "DoChinhXac": 18,
+      "SoLe": 2,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "DonDatHang",
+      "Cot": "NguoiTaoId",
+      "Kieu": "nvarchar",
+      "DoDai": 900,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "DonDatHang",
+      "Cot": "RowVersion",
+      "Kieu": "timestamp",
+      "DoDai": 8,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "GiaoDichThanhToan",
+      "Cot": "Id",
+      "Kieu": "int",
+      "DoDai": 4,
+      "DoChinhXac": 10,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": true
+    },
+    {
+      "Bang": "GiaoDichThanhToan",
+      "Cot": "CongNoPhaiTraId",
+      "Kieu": "int",
+      "DoDai": 4,
+      "DoChinhXac": 10,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "GiaoDichThanhToan",
+      "Cot": "SoTien",
+      "Kieu": "decimal",
+      "DoDai": 9,
+      "DoChinhXac": 18,
+      "SoLe": 2,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "GiaoDichThanhToan",
+      "Cot": "NgayThanhToan",
+      "Kieu": "datetime2",
+      "DoDai": 8,
+      "DoChinhXac": 27,
+      "SoLe": 7,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "GiaoDichThanhToan",
+      "Cot": "PhuongThuc",
+      "Kieu": "nvarchar",
+      "DoDai": 60,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "GiaoDichThanhToan",
+      "Cot": "MaGiaoDich",
+      "Kieu": "nvarchar",
+      "DoDai": 160,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": true,
+      "TuTang": false
+    },
+    {
+      "Bang": "GiaoDichThanhToan",
+      "Cot": "NguoiGhiNhanId",
+      "Kieu": "nvarchar",
+      "DoDai": 900,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "GiaoDichThanhToan",
+      "Cot": "GhiChu",
+      "Kieu": "nvarchar",
+      "DoDai": 1000,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": true,
+      "TuTang": false
+    },
+    {
+      "Bang": "HoaDonMuaHang",
+      "Cot": "Id",
+      "Kieu": "int",
+      "DoDai": 4,
+      "DoChinhXac": 10,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": true
+    },
+    {
+      "Bang": "HoaDonMuaHang",
+      "Cot": "SoHoaDon",
+      "Kieu": "nvarchar",
+      "DoDai": 80,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "HoaDonMuaHang",
+      "Cot": "DonDatHangId",
+      "Kieu": "int",
+      "DoDai": 4,
+      "DoChinhXac": 10,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "HoaDonMuaHang",
+      "Cot": "NhaCungCapId",
+      "Kieu": "int",
+      "DoDai": 4,
+      "DoChinhXac": 10,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "HoaDonMuaHang",
+      "Cot": "NgayHoaDon",
+      "Kieu": "datetime2",
+      "DoDai": 8,
+      "DoChinhXac": 27,
+      "SoLe": 7,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "HoaDonMuaHang",
+      "Cot": "HanThanhToan",
+      "Kieu": "datetime2",
+      "DoDai": 8,
+      "DoChinhXac": 27,
+      "SoLe": 7,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "HoaDonMuaHang",
+      "Cot": "TongTien",
+      "Kieu": "decimal",
+      "DoDai": 9,
+      "DoChinhXac": 18,
+      "SoLe": 2,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "HoaDonMuaHang",
+      "Cot": "TrangThai",
+      "Kieu": "nvarchar",
+      "DoDai": 60,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "HoaDonMuaHang",
+      "Cot": "RowVersion",
+      "Kieu": "timestamp",
+      "DoDai": 8,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "KetQuaDoiChieu",
+      "Cot": "Id",
+      "Kieu": "int",
+      "DoDai": 4,
+      "DoChinhXac": 10,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": true
+    },
+    {
+      "Bang": "KetQuaDoiChieu",
+      "Cot": "HoaDonMuaHangId",
+      "Kieu": "int",
+      "DoDai": 4,
+      "DoChinhXac": 10,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "KetQuaDoiChieu",
+      "Cot": "ThoiDiem",
+      "Kieu": "datetime2",
+      "DoDai": 8,
+      "DoChinhXac": 27,
+      "SoLe": 7,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "KetQuaDoiChieu",
+      "Cot": "HopLe",
+      "Kieu": "bit",
+      "DoDai": 1,
+      "DoChinhXac": 1,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "KetQuaDoiChieu",
+      "Cot": "ChenhLechSoLuong",
+      "Kieu": "decimal",
+      "DoDai": 9,
+      "DoChinhXac": 18,
+      "SoLe": 3,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "KetQuaDoiChieu",
+      "Cot": "ChenhLechDonGia",
+      "Kieu": "decimal",
+      "DoDai": 9,
+      "DoChinhXac": 18,
+      "SoLe": 2,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "KetQuaDoiChieu",
+      "Cot": "GhiChu",
+      "Kieu": "nvarchar",
+      "DoDai": 2000,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": true,
+      "TuTang": false
+    },
+    {
+      "Bang": "KetQuaDoiChieu",
+      "Cot": "NguoiPheDuyetNgoaiLeId",
+      "Kieu": "nvarchar",
+      "DoDai": 900,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": true,
+      "TuTang": false
+    },
+    {
+      "Bang": "LichSuPheDuyetDonHang",
+      "Cot": "Id",
+      "Kieu": "int",
+      "DoDai": 4,
+      "DoChinhXac": 10,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": true
+    },
+    {
+      "Bang": "LichSuPheDuyetDonHang",
+      "Cot": "DonDatHangId",
+      "Kieu": "int",
+      "DoDai": 4,
+      "DoChinhXac": 10,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "LichSuPheDuyetDonHang",
+      "Cot": "NguoiThucHienId",
+      "Kieu": "nvarchar",
+      "DoDai": 900,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "LichSuPheDuyetDonHang",
+      "Cot": "HanhDong",
+      "Kieu": "nvarchar",
+      "DoDai": 60,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "LichSuPheDuyetDonHang",
+      "Cot": "LyDo",
+      "Kieu": "nvarchar",
+      "DoDai": 1000,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": true,
+      "TuTang": false
+    },
+    {
+      "Bang": "LichSuPheDuyetDonHang",
+      "Cot": "ThoiDiem",
+      "Kieu": "datetime2",
+      "DoDai": 8,
+      "DoChinhXac": 27,
+      "SoLe": 7,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "LichSuPheDuyetYeuCau",
+      "Cot": "Id",
+      "Kieu": "int",
+      "DoDai": 4,
+      "DoChinhXac": 10,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": true
+    },
+    {
+      "Bang": "LichSuPheDuyetYeuCau",
+      "Cot": "YeuCauMuaId",
+      "Kieu": "int",
+      "DoDai": 4,
+      "DoChinhXac": 10,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "LichSuPheDuyetYeuCau",
+      "Cot": "NguoiThucHienId",
+      "Kieu": "nvarchar",
+      "DoDai": 900,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "LichSuPheDuyetYeuCau",
+      "Cot": "HanhDong",
+      "Kieu": "nvarchar",
+      "DoDai": 60,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "LichSuPheDuyetYeuCau",
+      "Cot": "LyDo",
+      "Kieu": "nvarchar",
+      "DoDai": 1000,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": true,
+      "TuTang": false
+    },
+    {
+      "Bang": "LichSuPheDuyetYeuCau",
+      "Cot": "ThoiDiem",
+      "Kieu": "datetime2",
+      "DoDai": 8,
+      "DoChinhXac": 27,
+      "SoLe": 7,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "LichSuThaoTac",
+      "Cot": "Id",
+      "Kieu": "bigint",
+      "DoDai": 8,
+      "DoChinhXac": 19,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": true
+    },
+    {
+      "Bang": "LichSuThaoTac",
+      "Cot": "NguoiDungId",
+      "Kieu": "nvarchar",
+      "DoDai": 900,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "LichSuThaoTac",
+      "Cot": "NghiepVu",
+      "Kieu": "nvarchar",
+      "DoDai": 200,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "LichSuThaoTac",
+      "Cot": "HanhDong",
+      "Kieu": "nvarchar",
+      "DoDai": 200,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "LichSuThaoTac",
+      "Cot": "MaChungTu",
+      "Kieu": "nvarchar",
+      "DoDai": 200,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": true,
+      "TuTang": false
+    },
+    {
+      "Bang": "LichSuThaoTac",
+      "Cot": "ChiTiet",
+      "Kieu": "nvarchar",
+      "DoDai": 2000,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": true,
+      "TuTang": false
+    },
+    {
+      "Bang": "LichSuThaoTac",
+      "Cot": "ThoiDiem",
+      "Kieu": "datetime2",
+      "DoDai": 8,
+      "DoChinhXac": 27,
+      "SoLe": 7,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "NhaCungCap",
+      "Cot": "Id",
+      "Kieu": "int",
+      "DoDai": 4,
+      "DoChinhXac": 10,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": true
+    },
+    {
+      "Bang": "NhaCungCap",
+      "Cot": "MaNhaCungCap",
+      "Kieu": "nvarchar",
+      "DoDai": 60,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "NhaCungCap",
+      "Cot": "TenNhaCungCap",
+      "Kieu": "nvarchar",
+      "DoDai": 360,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "NhaCungCap",
+      "Cot": "DiaChi",
+      "Kieu": "nvarchar",
+      "DoDai": 600,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": true,
+      "TuTang": false
+    },
+    {
+      "Bang": "NhaCungCap",
+      "Cot": "SoDienThoai",
+      "Kieu": "nvarchar",
+      "DoDai": 60,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": true,
+      "TuTang": false
+    },
+    {
+      "Bang": "NhaCungCap",
+      "Cot": "Email",
+      "Kieu": "nvarchar",
+      "DoDai": 320,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": true,
+      "TuTang": false
+    },
+    {
+      "Bang": "NhaCungCap",
+      "Cot": "MaSoThue",
+      "Kieu": "nvarchar",
+      "DoDai": 60,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": true,
+      "TuTang": false
+    },
+    {
+      "Bang": "NhaCungCap",
+      "Cot": "NguoiLienHe",
+      "Kieu": "nvarchar",
+      "DoDai": 240,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": true,
+      "TuTang": false
+    },
+    {
+      "Bang": "NhaCungCap",
+      "Cot": "DangHoatDong",
+      "Kieu": "bit",
+      "DoDai": 1,
+      "DoChinhXac": 1,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "PhieuNhapHang",
+      "Cot": "Id",
+      "Kieu": "int",
+      "DoDai": 4,
+      "DoChinhXac": 10,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": true
+    },
+    {
+      "Bang": "PhieuNhapHang",
+      "Cot": "SoPhieuNhap",
+      "Kieu": "nvarchar",
+      "DoDai": 60,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "PhieuNhapHang",
+      "Cot": "DonDatHangId",
+      "Kieu": "int",
+      "DoDai": 4,
+      "DoChinhXac": 10,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "PhieuNhapHang",
+      "Cot": "NgayNhap",
+      "Kieu": "datetime2",
+      "DoDai": 8,
+      "DoChinhXac": 27,
+      "SoLe": 7,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "PhieuNhapHang",
+      "Cot": "NguoiNhanId",
+      "Kieu": "nvarchar",
+      "DoDai": 900,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "PhieuNhapHang",
+      "Cot": "GhiChu",
+      "Kieu": "nvarchar",
+      "DoDai": 1000,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": true,
+      "TuTang": false
+    },
+    {
+      "Bang": "ThietBiXacThuc",
+      "Cot": "Id",
+      "Kieu": "int",
+      "DoDai": 4,
+      "DoChinhXac": 10,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": true
+    },
+    {
+      "Bang": "ThietBiXacThuc",
+      "Cot": "NguoiDungId",
+      "Kieu": "nvarchar",
+      "DoDai": 900,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "ThietBiXacThuc",
+      "Cot": "MaKhoa",
+      "Kieu": "varchar",
+      "DoDai": 1400,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "ThietBiXacThuc",
+      "Cot": "KhoaCongKhai",
+      "Kieu": "varbinary",
+      "DoDai": -1,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "ThietBiXacThuc",
+      "Cot": "BoDem",
+      "Kieu": "bigint",
+      "DoDai": 8,
+      "DoChinhXac": 19,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "ThietBiXacThuc",
+      "Cot": "NgayDangKy",
+      "Kieu": "datetime2",
+      "DoDai": 8,
+      "DoChinhXac": 27,
+      "SoLe": 7,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "ThietBiXacThuc",
+      "Cot": "RowVersion",
+      "Kieu": "timestamp",
+      "DoDai": 8,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "VatTu",
+      "Cot": "Id",
+      "Kieu": "int",
+      "DoDai": 4,
+      "DoChinhXac": 10,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": true
+    },
+    {
+      "Bang": "VatTu",
+      "Cot": "MaVatTu",
+      "Kieu": "nvarchar",
+      "DoDai": 60,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "VatTu",
+      "Cot": "TenVatTu",
+      "Kieu": "nvarchar",
+      "DoDai": 320,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "VatTu",
+      "Cot": "DonViTinh",
+      "Kieu": "nvarchar",
+      "DoDai": 60,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "VatTu",
+      "Cot": "MoTa",
+      "Kieu": "nvarchar",
+      "DoDai": 1000,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": true,
+      "TuTang": false
+    },
+    {
+      "Bang": "VatTu",
+      "Cot": "DanhMucVatTuId",
+      "Kieu": "int",
+      "DoDai": 4,
+      "DoChinhXac": 10,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "VatTu",
+      "Cot": "DangHoatDong",
+      "Kieu": "bit",
+      "DoDai": 1,
+      "DoChinhXac": 1,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "YeuCauMua",
+      "Cot": "Id",
+      "Kieu": "int",
+      "DoDai": 4,
+      "DoChinhXac": 10,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": true
+    },
+    {
+      "Bang": "YeuCauMua",
+      "Cot": "SoYeuCau",
+      "Kieu": "nvarchar",
+      "DoDai": 60,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "YeuCauMua",
+      "Cot": "NgayTao",
+      "Kieu": "datetime2",
+      "DoDai": 8,
+      "DoChinhXac": 27,
+      "SoLe": 7,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "YeuCauMua",
+      "Cot": "NgayCanHang",
+      "Kieu": "datetime2",
+      "DoDai": 8,
+      "DoChinhXac": 27,
+      "SoLe": 7,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "YeuCauMua",
+      "Cot": "BoPhanId",
+      "Kieu": "int",
+      "DoDai": 4,
+      "DoChinhXac": 10,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "YeuCauMua",
+      "Cot": "NguoiTaoId",
+      "Kieu": "nvarchar",
+      "DoDai": 900,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "YeuCauMua",
+      "Cot": "TrangThai",
+      "Kieu": "nvarchar",
+      "DoDai": 60,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    },
+    {
+      "Bang": "YeuCauMua",
+      "Cot": "GhiChu",
+      "Kieu": "nvarchar",
+      "DoDai": 1000,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": true,
+      "TuTang": false
+    },
+    {
+      "Bang": "YeuCauMua",
+      "Cot": "RowVersion",
+      "Kieu": "timestamp",
+      "DoDai": 8,
+      "DoChinhXac": 0,
+      "SoLe": 0,
+      "ChoNull": false,
+      "TuTang": false
+    }
+  ],
+  "ChiMuc": [
+    {
+      "Bang": "AspNetRoleClaims",
+      "ChiMuc": "IX_AspNetRoleClaims_RoleId",
+      "KhoaChinh": false,
+      "DuyNhat": false,
+      "Cot": "RoleId",
+      "ThuTu": 1,
+      "DieuKien": null
+    },
+    {
+      "Bang": "AspNetRoleClaims",
+      "ChiMuc": "PK_AspNetRoleClaims",
+      "KhoaChinh": true,
+      "DuyNhat": true,
+      "Cot": "Id",
+      "ThuTu": 1,
+      "DieuKien": null
+    },
+    {
+      "Bang": "AspNetRoles",
+      "ChiMuc": "PK_AspNetRoles",
+      "KhoaChinh": true,
+      "DuyNhat": true,
+      "Cot": "Id",
+      "ThuTu": 1,
+      "DieuKien": null
+    },
+    {
+      "Bang": "AspNetRoles",
+      "ChiMuc": "RoleNameIndex",
+      "KhoaChinh": false,
+      "DuyNhat": true,
+      "Cot": "NormalizedName",
+      "ThuTu": 1,
+      "DieuKien": "([NormalizedName] IS NOT NULL)"
+    },
+    {
+      "Bang": "AspNetUserClaims",
+      "ChiMuc": "IX_AspNetUserClaims_UserId",
+      "KhoaChinh": false,
+      "DuyNhat": false,
+      "Cot": "UserId",
+      "ThuTu": 1,
+      "DieuKien": null
+    },
+    {
+      "Bang": "AspNetUserClaims",
+      "ChiMuc": "PK_AspNetUserClaims",
+      "KhoaChinh": true,
+      "DuyNhat": true,
+      "Cot": "Id",
+      "ThuTu": 1,
+      "DieuKien": null
+    },
+    {
+      "Bang": "AspNetUserLogins",
+      "ChiMuc": "IX_AspNetUserLogins_UserId",
+      "KhoaChinh": false,
+      "DuyNhat": false,
+      "Cot": "UserId",
+      "ThuTu": 1,
+      "DieuKien": null
+    },
+    {
+      "Bang": "AspNetUserLogins",
+      "ChiMuc": "PK_AspNetUserLogins",
+      "KhoaChinh": true,
+      "DuyNhat": true,
+      "Cot": "LoginProvider",
+      "ThuTu": 1,
+      "DieuKien": null
+    },
+    {
+      "Bang": "AspNetUserLogins",
+      "ChiMuc": "PK_AspNetUserLogins",
+      "KhoaChinh": true,
+      "DuyNhat": true,
+      "Cot": "ProviderKey",
+      "ThuTu": 2,
+      "DieuKien": null
+    },
+    {
+      "Bang": "AspNetUserRoles",
+      "ChiMuc": "IX_AspNetUserRoles_RoleId",
+      "KhoaChinh": false,
+      "DuyNhat": false,
+      "Cot": "RoleId",
+      "ThuTu": 1,
+      "DieuKien": null
+    },
+    {
+      "Bang": "AspNetUserRoles",
+      "ChiMuc": "PK_AspNetUserRoles",
+      "KhoaChinh": true,
+      "DuyNhat": true,
+      "Cot": "UserId",
+      "ThuTu": 1,
+      "DieuKien": null
+    },
+    {
+      "Bang": "AspNetUserRoles",
+      "ChiMuc": "PK_AspNetUserRoles",
+      "KhoaChinh": true,
+      "DuyNhat": true,
+      "Cot": "RoleId",
+      "ThuTu": 2,
+      "DieuKien": null
+    },
+    {
+      "Bang": "AspNetUsers",
+      "ChiMuc": "EmailIndex",
+      "KhoaChinh": false,
+      "DuyNhat": false,
+      "Cot": "NormalizedEmail",
+      "ThuTu": 1,
+      "DieuKien": null
+    },
+    {
+      "Bang": "AspNetUsers",
+      "ChiMuc": "PK_AspNetUsers",
+      "KhoaChinh": true,
+      "DuyNhat": true,
+      "Cot": "Id",
+      "ThuTu": 1,
+      "DieuKien": null
+    },
+    {
+      "Bang": "AspNetUsers",
+      "ChiMuc": "UserNameIndex",
+      "KhoaChinh": false,
+      "DuyNhat": true,
+      "Cot": "NormalizedUserName",
+      "ThuTu": 1,
+      "DieuKien": "([NormalizedUserName] IS NOT NULL)"
+    },
+    {
+      "Bang": "AspNetUserTokens",
+      "ChiMuc": "PK_AspNetUserTokens",
+      "KhoaChinh": true,
+      "DuyNhat": true,
+      "Cot": "UserId",
+      "ThuTu": 1,
+      "DieuKien": null
+    },
+    {
+      "Bang": "AspNetUserTokens",
+      "ChiMuc": "PK_AspNetUserTokens",
+      "KhoaChinh": true,
+      "DuyNhat": true,
+      "Cot": "LoginProvider",
+      "ThuTu": 2,
+      "DieuKien": null
+    },
+    {
+      "Bang": "AspNetUserTokens",
+      "ChiMuc": "PK_AspNetUserTokens",
+      "KhoaChinh": true,
+      "DuyNhat": true,
+      "Cot": "Name",
+      "ThuTu": 3,
+      "DieuKien": null
+    },
+    {
+      "Bang": "BaoGia",
+      "ChiMuc": "IX_BaoGia_NhaCungCapId",
+      "KhoaChinh": false,
+      "DuyNhat": false,
+      "Cot": "NhaCungCapId",
+      "ThuTu": 1,
+      "DieuKien": null
+    },
+    {
+      "Bang": "BaoGia",
+      "ChiMuc": "IX_BaoGia_SoBaoGia",
+      "KhoaChinh": false,
+      "DuyNhat": true,
+      "Cot": "SoBaoGia",
+      "ThuTu": 1,
+      "DieuKien": null
+    },
+    {
+      "Bang": "BaoGia",
+      "ChiMuc": "IX_BaoGia_YeuCauMuaId",
+      "KhoaChinh": false,
+      "DuyNhat": true,
+      "Cot": "YeuCauMuaId",
+      "ThuTu": 1,
+      "DieuKien": "([DuocChon]=(1))"
+    },
+    {
+      "Bang": "BaoGia",
+      "ChiMuc": "IX_BaoGia_YeuCauMuaId_NhaCungCapId",
+      "KhoaChinh": false,
+      "DuyNhat": false,
+      "Cot": "YeuCauMuaId",
+      "ThuTu": 1,
+      "DieuKien": null
+    },
+    {
+      "Bang": "BaoGia",
+      "ChiMuc": "IX_BaoGia_YeuCauMuaId_NhaCungCapId",
+      "KhoaChinh": false,
+      "DuyNhat": false,
+      "Cot": "NhaCungCapId",
+      "ThuTu": 2,
+      "DieuKien": null
+    },
+    {
+      "Bang": "BaoGia",
+      "ChiMuc": "PK_BaoGia",
+      "KhoaChinh": true,
+      "DuyNhat": true,
+      "Cot": "Id",
+      "ThuTu": 1,
+      "DieuKien": null
+    },
+    {
+      "Bang": "BoPhan",
+      "ChiMuc": "IX_BoPhan_MaBoPhan",
+      "KhoaChinh": false,
+      "DuyNhat": true,
+      "Cot": "MaBoPhan",
+      "ThuTu": 1,
+      "DieuKien": null
+    },
+    {
+      "Bang": "BoPhan",
+      "ChiMuc": "PK_BoPhan",
+      "KhoaChinh": true,
+      "DuyNhat": true,
+      "Cot": "Id",
+      "ThuTu": 1,
+      "DieuKien": null
+    },
+    {
+      "Bang": "ChiTietBaoGia",
+      "ChiMuc": "IX_ChiTietBaoGia_BaoGiaId_VatTuId",
+      "KhoaChinh": false,
+      "DuyNhat": true,
+      "Cot": "BaoGiaId",
+      "ThuTu": 1,
+      "DieuKien": null
+    },
+    {
+      "Bang": "ChiTietBaoGia",
+      "ChiMuc": "IX_ChiTietBaoGia_BaoGiaId_VatTuId",
+      "KhoaChinh": false,
+      "DuyNhat": true,
+      "Cot": "VatTuId",
+      "ThuTu": 2,
+      "DieuKien": null
+    },
+    {
+      "Bang": "ChiTietBaoGia",
+      "ChiMuc": "IX_ChiTietBaoGia_VatTuId",
+      "KhoaChinh": false,
+      "DuyNhat": false,
+      "Cot": "VatTuId",
+      "ThuTu": 1,
+      "DieuKien": null
+    },
+    {
+      "Bang": "ChiTietBaoGia",
+      "ChiMuc": "PK_ChiTietBaoGia",
+      "KhoaChinh": true,
+      "DuyNhat": true,
+      "Cot": "Id",
+      "ThuTu": 1,
+      "DieuKien": null
+    },
+    {
+      "Bang": "ChiTietDonDatHang",
+      "ChiMuc": "IX_ChiTietDonDatHang_DonDatHangId_VatTuId",
+      "KhoaChinh": false,
+      "DuyNhat": true,
+      "Cot": "DonDatHangId",
+      "ThuTu": 1,
+      "DieuKien": null
+    },
+    {
+      "Bang": "ChiTietDonDatHang",
+      "ChiMuc": "IX_ChiTietDonDatHang_DonDatHangId_VatTuId",
+      "KhoaChinh": false,
+      "DuyNhat": true,
+      "Cot": "VatTuId",
+      "ThuTu": 2,
+      "DieuKien": null
+    },
+    {
+      "Bang": "ChiTietDonDatHang",
+      "ChiMuc": "IX_ChiTietDonDatHang_VatTuId",
+      "KhoaChinh": false,
+      "DuyNhat": false,
+      "Cot": "VatTuId",
+      "ThuTu": 1,
+      "DieuKien": null
+    },
+    {
+      "Bang": "ChiTietDonDatHang",
+      "ChiMuc": "PK_ChiTietDonDatHang",
+      "KhoaChinh": true,
+      "DuyNhat": true,
+      "Cot": "Id",
+      "ThuTu": 1,
+      "DieuKien": null
+    },
+    {
+      "Bang": "ChiTietHoaDonMuaHang",
+      "ChiMuc": "IX_ChiTietHoaDonMuaHang_ChiTietDonDatHangId",
+      "KhoaChinh": false,
+      "DuyNhat": false,
+      "Cot": "ChiTietDonDatHangId",
+      "ThuTu": 1,
+      "DieuKien": null
+    },
+    {
+      "Bang": "ChiTietHoaDonMuaHang",
+      "ChiMuc": "IX_ChiTietHoaDonMuaHang_HoaDonMuaHangId_ChiTietDonDatHangId",
+      "KhoaChinh": false,
+      "DuyNhat": true,
+      "Cot": "HoaDonMuaHangId",
+      "ThuTu": 1,
+      "DieuKien": null
+    },
+    {
+      "Bang": "ChiTietHoaDonMuaHang",
+      "ChiMuc": "IX_ChiTietHoaDonMuaHang_HoaDonMuaHangId_ChiTietDonDatHangId",
+      "KhoaChinh": false,
+      "DuyNhat": true,
+      "Cot": "ChiTietDonDatHangId",
+      "ThuTu": 2,
+      "DieuKien": null
+    },
+    {
+      "Bang": "ChiTietHoaDonMuaHang",
+      "ChiMuc": "PK_ChiTietHoaDonMuaHang",
+      "KhoaChinh": true,
+      "DuyNhat": true,
+      "Cot": "Id",
+      "ThuTu": 1,
+      "DieuKien": null
+    },
+    {
+      "Bang": "ChiTietPhieuNhap",
+      "ChiMuc": "IX_ChiTietPhieuNhap_ChiTietDonDatHangId",
+      "KhoaChinh": false,
+      "DuyNhat": false,
+      "Cot": "ChiTietDonDatHangId",
+      "ThuTu": 1,
+      "DieuKien": null
+    },
+    {
+      "Bang": "ChiTietPhieuNhap",
+      "ChiMuc": "IX_ChiTietPhieuNhap_PhieuNhapHangId_ChiTietDonDatHangId",
+      "KhoaChinh": false,
+      "DuyNhat": true,
+      "Cot": "PhieuNhapHangId",
+      "ThuTu": 1,
+      "DieuKien": null
+    },
+    {
+      "Bang": "ChiTietPhieuNhap",
+      "ChiMuc": "IX_ChiTietPhieuNhap_PhieuNhapHangId_ChiTietDonDatHangId",
+      "KhoaChinh": false,
+      "DuyNhat": true,
+      "Cot": "ChiTietDonDatHangId",
+      "ThuTu": 2,
+      "DieuKien": null
+    },
+    {
+      "Bang": "ChiTietPhieuNhap",
+      "ChiMuc": "PK_ChiTietPhieuNhap",
+      "KhoaChinh": true,
+      "DuyNhat": true,
+      "Cot": "Id",
+      "ThuTu": 1,
+      "DieuKien": null
+    },
+    {
+      "Bang": "ChiTietYeuCauMua",
+      "ChiMuc": "IX_ChiTietYeuCauMua_VatTuId",
+      "KhoaChinh": false,
+      "DuyNhat": false,
+      "Cot": "VatTuId",
+      "ThuTu": 1,
+      "DieuKien": null
+    },
+    {
+      "Bang": "ChiTietYeuCauMua",
+      "ChiMuc": "IX_ChiTietYeuCauMua_YeuCauMuaId_VatTuId",
+      "KhoaChinh": false,
+      "DuyNhat": true,
+      "Cot": "YeuCauMuaId",
+      "ThuTu": 1,
+      "DieuKien": null
+    },
+    {
+      "Bang": "ChiTietYeuCauMua",
+      "ChiMuc": "IX_ChiTietYeuCauMua_YeuCauMuaId_VatTuId",
+      "KhoaChinh": false,
+      "DuyNhat": true,
+      "Cot": "VatTuId",
+      "ThuTu": 2,
+      "DieuKien": null
+    },
+    {
+      "Bang": "ChiTietYeuCauMua",
+      "ChiMuc": "PK_ChiTietYeuCauMua",
+      "KhoaChinh": true,
+      "DuyNhat": true,
+      "Cot": "Id",
+      "ThuTu": 1,
+      "DieuKien": null
+    },
+    {
+      "Bang": "CongNoPhaiTra",
+      "ChiMuc": "IX_CongNoPhaiTra_HoaDonMuaHangId",
+      "KhoaChinh": false,
+      "DuyNhat": true,
+      "Cot": "HoaDonMuaHangId",
+      "ThuTu": 1,
+      "DieuKien": null
+    },
+    {
+      "Bang": "CongNoPhaiTra",
+      "ChiMuc": "IX_CongNoPhaiTra_NhaCungCapId",
+      "KhoaChinh": false,
+      "DuyNhat": false,
+      "Cot": "NhaCungCapId",
+      "ThuTu": 1,
+      "DieuKien": null
+    },
+    {
+      "Bang": "CongNoPhaiTra",
+      "ChiMuc": "PK_CongNoPhaiTra",
+      "KhoaChinh": true,
+      "DuyNhat": true,
+      "Cot": "Id",
+      "ThuTu": 1,
+      "DieuKien": null
+    },
+    {
+      "Bang": "DanhMucVatTu",
+      "ChiMuc": "IX_DanhMucVatTu_MaDanhMuc",
+      "KhoaChinh": false,
+      "DuyNhat": true,
+      "Cot": "MaDanhMuc",
+      "ThuTu": 1,
+      "DieuKien": null
+    },
+    {
+      "Bang": "DanhMucVatTu",
+      "ChiMuc": "PK_DanhMucVatTu",
+      "KhoaChinh": true,
+      "DuyNhat": true,
+      "Cot": "Id",
+      "ThuTu": 1,
+      "DieuKien": null
+    },
+    {
+      "Bang": "DonDatHang",
+      "ChiMuc": "IX_DonDatHang_BaoGiaId",
+      "KhoaChinh": false,
+      "DuyNhat": false,
+      "Cot": "BaoGiaId",
+      "ThuTu": 1,
+      "DieuKien": null
+    },
+    {
+      "Bang": "DonDatHang",
+      "ChiMuc": "IX_DonDatHang_NhaCungCapId",
+      "KhoaChinh": false,
+      "DuyNhat": false,
+      "Cot": "NhaCungCapId",
+      "ThuTu": 1,
+      "DieuKien": null
+    },
+    {
+      "Bang": "DonDatHang",
+      "ChiMuc": "IX_DonDatHang_SoDonDatHang",
+      "KhoaChinh": false,
+      "DuyNhat": true,
+      "Cot": "SoDonDatHang",
+      "ThuTu": 1,
+      "DieuKien": null
+    },
+    {
+      "Bang": "DonDatHang",
+      "ChiMuc": "IX_DonDatHang_YeuCauMuaId",
+      "KhoaChinh": false,
+      "DuyNhat": true,
+      "Cot": "YeuCauMuaId",
+      "ThuTu": 1,
+      "DieuKien": null
+    },
+    {
+      "Bang": "DonDatHang",
+      "ChiMuc": "PK_DonDatHang",
+      "KhoaChinh": true,
+      "DuyNhat": true,
+      "Cot": "Id",
+      "ThuTu": 1,
+      "DieuKien": null
+    },
+    {
+      "Bang": "GiaoDichThanhToan",
+      "ChiMuc": "IX_GiaoDichThanhToan_CongNoPhaiTraId",
+      "KhoaChinh": false,
+      "DuyNhat": false,
+      "Cot": "CongNoPhaiTraId",
+      "ThuTu": 1,
+      "DieuKien": null
+    },
+    {
+      "Bang": "GiaoDichThanhToan",
+      "ChiMuc": "IX_GiaoDichThanhToan_MaGiaoDich",
+      "KhoaChinh": false,
+      "DuyNhat": true,
+      "Cot": "MaGiaoDich",
+      "ThuTu": 1,
+      "DieuKien": "([MaGiaoDich] IS NOT NULL)"
+    },
+    {
+      "Bang": "GiaoDichThanhToan",
+      "ChiMuc": "PK_GiaoDichThanhToan",
+      "KhoaChinh": true,
+      "DuyNhat": true,
+      "Cot": "Id",
+      "ThuTu": 1,
+      "DieuKien": null
+    },
+    {
+      "Bang": "HoaDonMuaHang",
+      "ChiMuc": "IX_HoaDonMuaHang_DonDatHangId",
+      "KhoaChinh": false,
+      "DuyNhat": false,
+      "Cot": "DonDatHangId",
+      "ThuTu": 1,
+      "DieuKien": null
+    },
+    {
+      "Bang": "HoaDonMuaHang",
+      "ChiMuc": "IX_HoaDonMuaHang_NhaCungCapId_SoHoaDon",
+      "KhoaChinh": false,
+      "DuyNhat": true,
+      "Cot": "NhaCungCapId",
+      "ThuTu": 1,
+      "DieuKien": null
+    },
+    {
+      "Bang": "HoaDonMuaHang",
+      "ChiMuc": "IX_HoaDonMuaHang_NhaCungCapId_SoHoaDon",
+      "KhoaChinh": false,
+      "DuyNhat": true,
+      "Cot": "SoHoaDon",
+      "ThuTu": 2,
+      "DieuKien": null
+    },
+    {
+      "Bang": "HoaDonMuaHang",
+      "ChiMuc": "PK_HoaDonMuaHang",
+      "KhoaChinh": true,
+      "DuyNhat": true,
+      "Cot": "Id",
+      "ThuTu": 1,
+      "DieuKien": null
+    },
+    {
+      "Bang": "KetQuaDoiChieu",
+      "ChiMuc": "IX_KetQuaDoiChieu_HoaDonMuaHangId",
+      "KhoaChinh": false,
+      "DuyNhat": false,
+      "Cot": "HoaDonMuaHangId",
+      "ThuTu": 1,
+      "DieuKien": null
+    },
+    {
+      "Bang": "KetQuaDoiChieu",
+      "ChiMuc": "PK_KetQuaDoiChieu",
+      "KhoaChinh": true,
+      "DuyNhat": true,
+      "Cot": "Id",
+      "ThuTu": 1,
+      "DieuKien": null
+    },
+    {
+      "Bang": "LichSuPheDuyetDonHang",
+      "ChiMuc": "IX_LichSuPheDuyetDonHang_DonDatHangId",
+      "KhoaChinh": false,
+      "DuyNhat": false,
+      "Cot": "DonDatHangId",
+      "ThuTu": 1,
+      "DieuKien": null
+    },
+    {
+      "Bang": "LichSuPheDuyetDonHang",
+      "ChiMuc": "PK_LichSuPheDuyetDonHang",
+      "KhoaChinh": true,
+      "DuyNhat": true,
+      "Cot": "Id",
+      "ThuTu": 1,
+      "DieuKien": null
+    },
+    {
+      "Bang": "LichSuPheDuyetYeuCau",
+      "ChiMuc": "IX_LichSuPheDuyetYeuCau_YeuCauMuaId",
+      "KhoaChinh": false,
+      "DuyNhat": false,
+      "Cot": "YeuCauMuaId",
+      "ThuTu": 1,
+      "DieuKien": null
+    },
+    {
+      "Bang": "LichSuPheDuyetYeuCau",
+      "ChiMuc": "PK_LichSuPheDuyetYeuCau",
+      "KhoaChinh": true,
+      "DuyNhat": true,
+      "Cot": "Id",
+      "ThuTu": 1,
+      "DieuKien": null
+    },
+    {
+      "Bang": "LichSuThaoTac",
+      "ChiMuc": "PK_LichSuThaoTac",
+      "KhoaChinh": true,
+      "DuyNhat": true,
+      "Cot": "Id",
+      "ThuTu": 1,
+      "DieuKien": null
+    },
+    {
+      "Bang": "NhaCungCap",
+      "ChiMuc": "IX_NhaCungCap_MaNhaCungCap",
+      "KhoaChinh": false,
+      "DuyNhat": true,
+      "Cot": "MaNhaCungCap",
+      "ThuTu": 1,
+      "DieuKien": null
+    },
+    {
+      "Bang": "NhaCungCap",
+      "ChiMuc": "IX_NhaCungCap_MaSoThue",
+      "KhoaChinh": false,
+      "DuyNhat": true,
+      "Cot": "MaSoThue",
+      "ThuTu": 1,
+      "DieuKien": "([MaSoThue] IS NOT NULL)"
+    },
+    {
+      "Bang": "NhaCungCap",
+      "ChiMuc": "PK_NhaCungCap",
+      "KhoaChinh": true,
+      "DuyNhat": true,
+      "Cot": "Id",
+      "ThuTu": 1,
+      "DieuKien": null
+    },
+    {
+      "Bang": "PhieuNhapHang",
+      "ChiMuc": "IX_PhieuNhapHang_DonDatHangId",
+      "KhoaChinh": false,
+      "DuyNhat": false,
+      "Cot": "DonDatHangId",
+      "ThuTu": 1,
+      "DieuKien": null
+    },
+    {
+      "Bang": "PhieuNhapHang",
+      "ChiMuc": "IX_PhieuNhapHang_SoPhieuNhap",
+      "KhoaChinh": false,
+      "DuyNhat": true,
+      "Cot": "SoPhieuNhap",
+      "ThuTu": 1,
+      "DieuKien": null
+    },
+    {
+      "Bang": "PhieuNhapHang",
+      "ChiMuc": "PK_PhieuNhapHang",
+      "KhoaChinh": true,
+      "DuyNhat": true,
+      "Cot": "Id",
+      "ThuTu": 1,
+      "DieuKien": null
+    },
+    {
+      "Bang": "ThietBiXacThuc",
+      "ChiMuc": "IX_ThietBiXacThuc_MaKhoa",
+      "KhoaChinh": false,
+      "DuyNhat": true,
+      "Cot": "MaKhoa",
+      "ThuTu": 1,
+      "DieuKien": null
+    },
+    {
+      "Bang": "ThietBiXacThuc",
+      "ChiMuc": "IX_ThietBiXacThuc_NguoiDungId",
+      "KhoaChinh": false,
+      "DuyNhat": false,
+      "Cot": "NguoiDungId",
+      "ThuTu": 1,
+      "DieuKien": null
+    },
+    {
+      "Bang": "ThietBiXacThuc",
+      "ChiMuc": "PK_ThietBiXacThuc",
+      "KhoaChinh": true,
+      "DuyNhat": true,
+      "Cot": "Id",
+      "ThuTu": 1,
+      "DieuKien": null
+    },
+    {
+      "Bang": "VatTu",
+      "ChiMuc": "IX_VatTu_DanhMucVatTuId",
+      "KhoaChinh": false,
+      "DuyNhat": false,
+      "Cot": "DanhMucVatTuId",
+      "ThuTu": 1,
+      "DieuKien": null
+    },
+    {
+      "Bang": "VatTu",
+      "ChiMuc": "IX_VatTu_MaVatTu",
+      "KhoaChinh": false,
+      "DuyNhat": true,
+      "Cot": "MaVatTu",
+      "ThuTu": 1,
+      "DieuKien": null
+    },
+    {
+      "Bang": "VatTu",
+      "ChiMuc": "PK_VatTu",
+      "KhoaChinh": true,
+      "DuyNhat": true,
+      "Cot": "Id",
+      "ThuTu": 1,
+      "DieuKien": null
+    },
+    {
+      "Bang": "YeuCauMua",
+      "ChiMuc": "IX_YeuCauMua_BoPhanId",
+      "KhoaChinh": false,
+      "DuyNhat": false,
+      "Cot": "BoPhanId",
+      "ThuTu": 1,
+      "DieuKien": null
+    },
+    {
+      "Bang": "YeuCauMua",
+      "ChiMuc": "IX_YeuCauMua_SoYeuCau",
+      "KhoaChinh": false,
+      "DuyNhat": true,
+      "Cot": "SoYeuCau",
+      "ThuTu": 1,
+      "DieuKien": null
+    },
+    {
+      "Bang": "YeuCauMua",
+      "ChiMuc": "PK_YeuCauMua",
+      "KhoaChinh": true,
+      "DuyNhat": true,
+      "Cot": "Id",
+      "ThuTu": 1,
+      "DieuKien": null
+    }
+  ],
+  "KhoaNgoai": [
+    {
+      "Ten": "FK_AspNetRoleClaims_AspNetRoles_RoleId",
+      "BangCon": "AspNetRoleClaims",
+      "CotCon": "RoleId",
+      "BangCha": "AspNetRoles",
+      "CotCha": "Id",
+      "ChoNull": false,
+      "KhiXoa": "CASCADE"
+    },
+    {
+      "Ten": "FK_AspNetUserClaims_AspNetUsers_UserId",
+      "BangCon": "AspNetUserClaims",
+      "CotCon": "UserId",
+      "BangCha": "AspNetUsers",
+      "CotCha": "Id",
+      "ChoNull": false,
+      "KhiXoa": "CASCADE"
+    },
+    {
+      "Ten": "FK_AspNetUserLogins_AspNetUsers_UserId",
+      "BangCon": "AspNetUserLogins",
+      "CotCon": "UserId",
+      "BangCha": "AspNetUsers",
+      "CotCha": "Id",
+      "ChoNull": false,
+      "KhiXoa": "CASCADE"
+    },
+    {
+      "Ten": "FK_AspNetUserRoles_AspNetRoles_RoleId",
+      "BangCon": "AspNetUserRoles",
+      "CotCon": "RoleId",
+      "BangCha": "AspNetRoles",
+      "CotCha": "Id",
+      "ChoNull": false,
+      "KhiXoa": "CASCADE"
+    },
+    {
+      "Ten": "FK_AspNetUserRoles_AspNetUsers_UserId",
+      "BangCon": "AspNetUserRoles",
+      "CotCon": "UserId",
+      "BangCha": "AspNetUsers",
+      "CotCha": "Id",
+      "ChoNull": false,
+      "KhiXoa": "CASCADE"
+    },
+    {
+      "Ten": "FK_AspNetUserTokens_AspNetUsers_UserId",
+      "BangCon": "AspNetUserTokens",
+      "CotCon": "UserId",
+      "BangCha": "AspNetUsers",
+      "CotCha": "Id",
+      "ChoNull": false,
+      "KhiXoa": "CASCADE"
+    },
+    {
+      "Ten": "FK_BaoGia_NhaCungCap_NhaCungCapId",
+      "BangCon": "BaoGia",
+      "CotCon": "NhaCungCapId",
+      "BangCha": "NhaCungCap",
+      "CotCha": "Id",
+      "ChoNull": false,
+      "KhiXoa": "NO_ACTION"
+    },
+    {
+      "Ten": "FK_BaoGia_YeuCauMua_YeuCauMuaId",
+      "BangCon": "BaoGia",
+      "CotCon": "YeuCauMuaId",
+      "BangCha": "YeuCauMua",
+      "CotCha": "Id",
+      "ChoNull": false,
+      "KhiXoa": "NO_ACTION"
+    },
+    {
+      "Ten": "FK_ChiTietBaoGia_BaoGia_BaoGiaId",
+      "BangCon": "ChiTietBaoGia",
+      "CotCon": "BaoGiaId",
+      "BangCha": "BaoGia",
+      "CotCha": "Id",
+      "ChoNull": false,
+      "KhiXoa": "NO_ACTION"
+    },
+    {
+      "Ten": "FK_ChiTietBaoGia_VatTu_VatTuId",
+      "BangCon": "ChiTietBaoGia",
+      "CotCon": "VatTuId",
+      "BangCha": "VatTu",
+      "CotCha": "Id",
+      "ChoNull": false,
+      "KhiXoa": "NO_ACTION"
+    },
+    {
+      "Ten": "FK_ChiTietDonDatHang_DonDatHang_DonDatHangId",
+      "BangCon": "ChiTietDonDatHang",
+      "CotCon": "DonDatHangId",
+      "BangCha": "DonDatHang",
+      "CotCha": "Id",
+      "ChoNull": false,
+      "KhiXoa": "NO_ACTION"
+    },
+    {
+      "Ten": "FK_ChiTietDonDatHang_VatTu_VatTuId",
+      "BangCon": "ChiTietDonDatHang",
+      "CotCon": "VatTuId",
+      "BangCha": "VatTu",
+      "CotCha": "Id",
+      "ChoNull": false,
+      "KhiXoa": "NO_ACTION"
+    },
+    {
+      "Ten": "FK_ChiTietHoaDonMuaHang_ChiTietDonDatHang_ChiTietDonDatHangId",
+      "BangCon": "ChiTietHoaDonMuaHang",
+      "CotCon": "ChiTietDonDatHangId",
+      "BangCha": "ChiTietDonDatHang",
+      "CotCha": "Id",
+      "ChoNull": false,
+      "KhiXoa": "NO_ACTION"
+    },
+    {
+      "Ten": "FK_ChiTietHoaDonMuaHang_HoaDonMuaHang_HoaDonMuaHangId",
+      "BangCon": "ChiTietHoaDonMuaHang",
+      "CotCon": "HoaDonMuaHangId",
+      "BangCha": "HoaDonMuaHang",
+      "CotCha": "Id",
+      "ChoNull": false,
+      "KhiXoa": "NO_ACTION"
+    },
+    {
+      "Ten": "FK_ChiTietPhieuNhap_ChiTietDonDatHang_ChiTietDonDatHangId",
+      "BangCon": "ChiTietPhieuNhap",
+      "CotCon": "ChiTietDonDatHangId",
+      "BangCha": "ChiTietDonDatHang",
+      "CotCha": "Id",
+      "ChoNull": false,
+      "KhiXoa": "NO_ACTION"
+    },
+    {
+      "Ten": "FK_ChiTietPhieuNhap_PhieuNhapHang_PhieuNhapHangId",
+      "BangCon": "ChiTietPhieuNhap",
+      "CotCon": "PhieuNhapHangId",
+      "BangCha": "PhieuNhapHang",
+      "CotCha": "Id",
+      "ChoNull": false,
+      "KhiXoa": "NO_ACTION"
+    },
+    {
+      "Ten": "FK_ChiTietYeuCauMua_VatTu_VatTuId",
+      "BangCon": "ChiTietYeuCauMua",
+      "CotCon": "VatTuId",
+      "BangCha": "VatTu",
+      "CotCha": "Id",
+      "ChoNull": false,
+      "KhiXoa": "NO_ACTION"
+    },
+    {
+      "Ten": "FK_ChiTietYeuCauMua_YeuCauMua_YeuCauMuaId",
+      "BangCon": "ChiTietYeuCauMua",
+      "CotCon": "YeuCauMuaId",
+      "BangCha": "YeuCauMua",
+      "CotCha": "Id",
+      "ChoNull": false,
+      "KhiXoa": "NO_ACTION"
+    },
+    {
+      "Ten": "FK_CongNoPhaiTra_HoaDonMuaHang_HoaDonMuaHangId",
+      "BangCon": "CongNoPhaiTra",
+      "CotCon": "HoaDonMuaHangId",
+      "BangCha": "HoaDonMuaHang",
+      "CotCha": "Id",
+      "ChoNull": false,
+      "KhiXoa": "NO_ACTION"
+    },
+    {
+      "Ten": "FK_CongNoPhaiTra_NhaCungCap_NhaCungCapId",
+      "BangCon": "CongNoPhaiTra",
+      "CotCon": "NhaCungCapId",
+      "BangCha": "NhaCungCap",
+      "CotCha": "Id",
+      "ChoNull": false,
+      "KhiXoa": "NO_ACTION"
+    },
+    {
+      "Ten": "FK_DonDatHang_BaoGia_BaoGiaId",
+      "BangCon": "DonDatHang",
+      "CotCon": "BaoGiaId",
+      "BangCha": "BaoGia",
+      "CotCha": "Id",
+      "ChoNull": true,
+      "KhiXoa": "NO_ACTION"
+    },
+    {
+      "Ten": "FK_DonDatHang_NhaCungCap_NhaCungCapId",
+      "BangCon": "DonDatHang",
+      "CotCon": "NhaCungCapId",
+      "BangCha": "NhaCungCap",
+      "CotCha": "Id",
+      "ChoNull": false,
+      "KhiXoa": "NO_ACTION"
+    },
+    {
+      "Ten": "FK_DonDatHang_YeuCauMua_YeuCauMuaId",
+      "BangCon": "DonDatHang",
+      "CotCon": "YeuCauMuaId",
+      "BangCha": "YeuCauMua",
+      "CotCha": "Id",
+      "ChoNull": false,
+      "KhiXoa": "NO_ACTION"
+    },
+    {
+      "Ten": "FK_GiaoDichThanhToan_CongNoPhaiTra_CongNoPhaiTraId",
+      "BangCon": "GiaoDichThanhToan",
+      "CotCon": "CongNoPhaiTraId",
+      "BangCha": "CongNoPhaiTra",
+      "CotCha": "Id",
+      "ChoNull": false,
+      "KhiXoa": "NO_ACTION"
+    },
+    {
+      "Ten": "FK_HoaDonMuaHang_DonDatHang_DonDatHangId",
+      "BangCon": "HoaDonMuaHang",
+      "CotCon": "DonDatHangId",
+      "BangCha": "DonDatHang",
+      "CotCha": "Id",
+      "ChoNull": false,
+      "KhiXoa": "NO_ACTION"
+    },
+    {
+      "Ten": "FK_HoaDonMuaHang_NhaCungCap_NhaCungCapId",
+      "BangCon": "HoaDonMuaHang",
+      "CotCon": "NhaCungCapId",
+      "BangCha": "NhaCungCap",
+      "CotCha": "Id",
+      "ChoNull": false,
+      "KhiXoa": "NO_ACTION"
+    },
+    {
+      "Ten": "FK_KetQuaDoiChieu_HoaDonMuaHang_HoaDonMuaHangId",
+      "BangCon": "KetQuaDoiChieu",
+      "CotCon": "HoaDonMuaHangId",
+      "BangCha": "HoaDonMuaHang",
+      "CotCha": "Id",
+      "ChoNull": false,
+      "KhiXoa": "NO_ACTION"
+    },
+    {
+      "Ten": "FK_LichSuPheDuyetDonHang_DonDatHang_DonDatHangId",
+      "BangCon": "LichSuPheDuyetDonHang",
+      "CotCon": "DonDatHangId",
+      "BangCha": "DonDatHang",
+      "CotCha": "Id",
+      "ChoNull": false,
+      "KhiXoa": "NO_ACTION"
+    },
+    {
+      "Ten": "FK_LichSuPheDuyetYeuCau_YeuCauMua_YeuCauMuaId",
+      "BangCon": "LichSuPheDuyetYeuCau",
+      "CotCon": "YeuCauMuaId",
+      "BangCha": "YeuCauMua",
+      "CotCha": "Id",
+      "ChoNull": false,
+      "KhiXoa": "NO_ACTION"
+    },
+    {
+      "Ten": "FK_PhieuNhapHang_DonDatHang_DonDatHangId",
+      "BangCon": "PhieuNhapHang",
+      "CotCon": "DonDatHangId",
+      "BangCha": "DonDatHang",
+      "CotCha": "Id",
+      "ChoNull": false,
+      "KhiXoa": "NO_ACTION"
+    },
+    {
+      "Ten": "FK_ThietBiXacThuc_AspNetUsers_NguoiDungId",
+      "BangCon": "ThietBiXacThuc",
+      "CotCon": "NguoiDungId",
+      "BangCha": "AspNetUsers",
+      "CotCha": "Id",
+      "ChoNull": false,
+      "KhiXoa": "NO_ACTION"
+    },
+    {
+      "Ten": "FK_VatTu_DanhMucVatTu_DanhMucVatTuId",
+      "BangCon": "VatTu",
+      "CotCon": "DanhMucVatTuId",
+      "BangCha": "DanhMucVatTu",
+      "CotCha": "Id",
+      "ChoNull": false,
+      "KhiXoa": "NO_ACTION"
+    },
+    {
+      "Ten": "FK_YeuCauMua_BoPhan_BoPhanId",
+      "BangCon": "YeuCauMua",
+      "CotCon": "BoPhanId",
+      "BangCha": "BoPhan",
+      "CotCha": "Id",
+      "ChoNull": false,
+      "KhiXoa": "NO_ACTION"
+    }
+  ],
+  "CHECK": [
+    {
+      "Bang": "ChiTietBaoGia",
+      "Ten": "CK_ChiTietBaoGia_DonGia",
+      "DieuKien": "([DonGia]\u003E=(0))"
+    },
+    {
+      "Bang": "ChiTietBaoGia",
+      "Ten": "CK_ChiTietBaoGia_SoLuong",
+      "DieuKien": "([SoLuong]\u003E(0))"
+    },
+    {
+      "Bang": "ChiTietDonDatHang",
+      "Ten": "CK_ChiTietDonDatHang_DonGia",
+      "DieuKien": "([DonGia]\u003E=(0))"
+    },
+    {
+      "Bang": "ChiTietDonDatHang",
+      "Ten": "CK_ChiTietDonDatHang_SoLuong",
+      "DieuKien": "([SoLuong]\u003E(0))"
+    },
+    {
+      "Bang": "ChiTietHoaDonMuaHang",
+      "Ten": "CK_ChiTietHoaDonMuaHang_DonGia",
+      "DieuKien": "([DonGia]\u003E=(0))"
+    },
+    {
+      "Bang": "ChiTietHoaDonMuaHang",
+      "Ten": "CK_ChiTietHoaDonMuaHang_SoLuong",
+      "DieuKien": "([SoLuong]\u003E(0))"
+    },
+    {
+      "Bang": "ChiTietPhieuNhap",
+      "Ten": "CK_ChiTietPhieuNhap_SoLuongHong",
+      "DieuKien": "([SoLuongHong]\u003E=(0) AND [SoLuongHong]\u003C=[SoLuongThucNhan])"
+    },
+    {
+      "Bang": "ChiTietPhieuNhap",
+      "Ten": "CK_ChiTietPhieuNhap_SoLuongThucNhan",
+      "DieuKien": "([SoLuongThucNhan]\u003E=(0))"
+    },
+    {
+      "Bang": "ChiTietYeuCauMua",
+      "Ten": "CK_ChiTietYeuCauMua_SoLuong",
+      "DieuKien": "([SoLuong]\u003E(0))"
+    },
+    {
+      "Bang": "CongNoPhaiTra",
+      "Ten": "CK_CongNoPhaiTra_TongTienPhaiTra",
+      "DieuKien": "([TongTienPhaiTra]\u003E=(0))"
+    },
+    {
+      "Bang": "GiaoDichThanhToan",
+      "Ten": "CK_GiaoDichThanhToan_SoTien",
+      "DieuKien": "([SoTien]\u003E(0))"
+    }
+  ]
+}

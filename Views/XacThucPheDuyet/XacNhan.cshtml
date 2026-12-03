@@ -22,14 +22,14 @@
         <div class="verification-icon" aria-hidden="true">✓</div><h2>Xác thực phê duyệt</h2>
         <p class="text-secondary">Chọn một phương thức xác thực cho chứng từ này.</p>
         <div id="verification-message" class="alert d-none" role="status" aria-live="polite"></div>
-        <button type="button" class="btn btn-primary w-100" id="verify-passkey">Windows Hello / Passkey</button>
-        <p class="form-note mt-2" id="device-note">Vân tay, khuôn mặt hoặc PIN do thiết bị hỗ trợ.</p>
+        <button type="button" class="btn btn-primary w-100" id="verify-passkey">Vân tay / Face ID / Passkey</button>
+        <p class="form-note mt-2" id="device-note">Trình duyệt mở xác thực của thiết bị. Vân tay, khuôn mặt hoặc mã mở khóa tùy thiết bị; website không nhận mẫu sinh trắc.</p>
         <details class="device-enrollment" id="device-enrollment">
             <summary>Đăng ký thiết bị xác thực cho tài khoản</summary>
-            <p class="form-note mt-3">Nhập mật khẩu hiện tại, sau đó làm theo hướng dẫn Windows Hello trên thiết bị của bạn.</p>
-            <label class="form-label" for="device-password">Mật khẩu hiện tại</label>
+            <p class="form-note mt-3">Nhập mật khẩu tài khoản web, rồi làm theo hộp thoại bảo mật. Bạn có thể chọn thiết bị hiện tại hoặc điện thoại/thiết bị khác nếu trình duyệt cung cấp lựa chọn đó.</p>
+            <label class="form-label" for="device-password">Mật khẩu tài khoản web</label>
             <input id="device-password" type="password" class="form-control" autocomplete="current-password" maxlength="128" />
-            <button type="button" class="btn btn-outline-primary w-100 mt-3" id="register-passkey">Đăng ký Windows Hello / Passkey</button>
+            <button type="button" class="btn btn-outline-primary w-100 mt-3" id="register-passkey">Đăng ký vân tay / Face ID / Passkey</button>
         </details>
         <div class="auth-divider"><span>hoặc dùng mã email</span></div>
         @if(Model.HopThuCucBo){<p class="alert alert-warning small">Chế độ kiểm thử: thư xác thực được lưu vào hộp thư cục bộ. Cần cấu hình SMTP để nhận mã qua email thật.</p>}

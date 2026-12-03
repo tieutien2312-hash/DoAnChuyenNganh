@@ -1,0 +1,159 @@
+@startuml
+!pragma layout smetana
+hide circle
+skinparam linetype ortho
+skinparam monochrome true
+left to right direction
+entity AspNetRoleClaims {
+  * Id : int <<PK>>
+  * RoleId : nvarchar <<FK>>
+}
+entity AspNetRoles {
+  * Id : nvarchar <<PK>>
+}
+entity AspNetUserClaims {
+  * Id : int <<PK>>
+  * UserId : nvarchar <<FK>>
+}
+entity AspNetUserLogins {
+  * LoginProvider : nvarchar <<PK>>
+  * ProviderKey : nvarchar <<PK>>
+  * UserId : nvarchar <<FK>>
+}
+entity AspNetUserRoles {
+  * UserId : nvarchar <<PK>>
+  * RoleId : nvarchar <<PK>>
+}
+entity AspNetUserTokens {
+  * UserId : nvarchar <<PK>>
+  * LoginProvider : nvarchar <<PK>>
+  * Name : nvarchar <<PK>>
+}
+entity AspNetUsers {
+  * Id : nvarchar <<PK>>
+}
+entity BaoGia {
+  * Id : int <<PK>>
+  * YeuCauMuaId : int <<FK>>
+  * NhaCungCapId : int <<FK>>
+}
+entity BoPhan {
+  * Id : int <<PK>>
+}
+entity ChiTietBaoGia {
+  * Id : int <<PK>>
+  * BaoGiaId : int <<FK>>
+  * VatTuId : int <<FK>>
+}
+entity ChiTietDonDatHang {
+  * Id : int <<PK>>
+  * DonDatHangId : int <<FK>>
+  * VatTuId : int <<FK>>
+}
+entity ChiTietHoaDonMuaHang {
+  * Id : int <<PK>>
+  * HoaDonMuaHangId : int <<FK>>
+  * ChiTietDonDatHangId : int <<FK>>
+}
+entity ChiTietPhieuNhap {
+  * Id : int <<PK>>
+  * PhieuNhapHangId : int <<FK>>
+  * ChiTietDonDatHangId : int <<FK>>
+}
+entity ChiTietYeuCauMua {
+  * Id : int <<PK>>
+  * YeuCauMuaId : int <<FK>>
+  * VatTuId : int <<FK>>
+}
+entity CongNoPhaiTra {
+  * Id : int <<PK>>
+  * HoaDonMuaHangId : int <<FK>>
+  * NhaCungCapId : int <<FK>>
+}
+entity DanhMucVatTu {
+  * Id : int <<PK>>
+}
+entity DonDatHang {
+  * Id : int <<PK>>
+  * YeuCauMuaId : int <<FK>>
+  * NhaCungCapId : int <<FK>>
+  BaoGiaId : int <<FK>>
+}
+entity GiaoDichThanhToan {
+  * Id : int <<PK>>
+  * CongNoPhaiTraId : int <<FK>>
+}
+entity HoaDonMuaHang {
+  * Id : int <<PK>>
+  * DonDatHangId : int <<FK>>
+  * NhaCungCapId : int <<FK>>
+}
+entity KetQuaDoiChieu {
+  * Id : int <<PK>>
+  * HoaDonMuaHangId : int <<FK>>
+}
+entity LichSuPheDuyetDonHang {
+  * Id : int <<PK>>
+  * DonDatHangId : int <<FK>>
+}
+entity LichSuPheDuyetYeuCau {
+  * Id : int <<PK>>
+  * YeuCauMuaId : int <<FK>>
+}
+entity LichSuThaoTac {
+  * Id : bigint <<PK>>
+}
+entity NhaCungCap {
+  * Id : int <<PK>>
+}
+entity PhieuNhapHang {
+  * Id : int <<PK>>
+  * DonDatHangId : int <<FK>>
+}
+entity ThietBiXacThuc {
+  * Id : int <<PK>>
+  * NguoiDungId : nvarchar <<FK>>
+}
+entity VatTu {
+  * Id : int <<PK>>
+  * DanhMucVatTuId : int <<FK>>
+}
+entity YeuCauMua {
+  * Id : int <<PK>>
+  * BoPhanId : int <<FK>>
+}
+AspNetRoles ||..o{ AspNetRoleClaims : RoleId
+AspNetUsers ||..o{ AspNetUserClaims : UserId
+AspNetUsers ||..o{ AspNetUserLogins : UserId
+AspNetRoles ||--o{ AspNetUserRoles : RoleId
+AspNetUsers ||--o{ AspNetUserRoles : UserId
+AspNetUsers ||--o{ AspNetUserTokens : UserId
+NhaCungCap ||..o{ BaoGia : NhaCungCapId
+YeuCauMua ||..o{ BaoGia : YeuCauMuaId
+BaoGia ||..o{ ChiTietBaoGia : BaoGiaId
+VatTu ||..o{ ChiTietBaoGia : VatTuId
+DonDatHang ||..o{ ChiTietDonDatHang : DonDatHangId
+VatTu ||..o{ ChiTietDonDatHang : VatTuId
+ChiTietDonDatHang ||..o{ ChiTietHoaDonMuaHang : ChiTietDonDatHangId
+HoaDonMuaHang ||..o{ ChiTietHoaDonMuaHang : HoaDonMuaHangId
+ChiTietDonDatHang ||..o{ ChiTietPhieuNhap : ChiTietDonDatHangId
+PhieuNhapHang ||..o{ ChiTietPhieuNhap : PhieuNhapHangId
+VatTu ||..o{ ChiTietYeuCauMua : VatTuId
+YeuCauMua ||..o{ ChiTietYeuCauMua : YeuCauMuaId
+HoaDonMuaHang ||..o| CongNoPhaiTra : HoaDonMuaHangId
+NhaCungCap ||..o{ CongNoPhaiTra : NhaCungCapId
+BaoGia |o..o{ DonDatHang : BaoGiaId
+NhaCungCap ||..o{ DonDatHang : NhaCungCapId
+YeuCauMua ||..o| DonDatHang : YeuCauMuaId
+CongNoPhaiTra ||..o{ GiaoDichThanhToan : CongNoPhaiTraId
+DonDatHang ||..o{ HoaDonMuaHang : DonDatHangId
+NhaCungCap ||..o{ HoaDonMuaHang : NhaCungCapId
+HoaDonMuaHang ||..o{ KetQuaDoiChieu : HoaDonMuaHangId
+DonDatHang ||..o{ LichSuPheDuyetDonHang : DonDatHangId
+YeuCauMua ||..o{ LichSuPheDuyetYeuCau : YeuCauMuaId
+DonDatHang ||..o{ PhieuNhapHang : DonDatHangId
+AspNetUsers ||..o{ ThietBiXacThuc : NguoiDungId
+DanhMucVatTu ||..o{ VatTu : DanhMucVatTuId
+BoPhan ||..o{ YeuCauMua : BoPhanId
+note "Only PK/FK columns are shown. Full columns and constraints: TuDienDuLieu.html / LuocDoSQL.json.\nCardinality comes from physical SQL constraints, not minimum lines required by business validation." as N
+@enduml

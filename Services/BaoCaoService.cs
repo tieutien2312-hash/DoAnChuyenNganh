@@ -16,9 +16,22 @@ public class BaoCaoService
     public async Task<BaoCaoViewModel> LayBaoCaoAsync(DateTime tuNgay, DateTime denNgay)
     {
         var dauKy = tuNgay.Date;
-        var hetKy = denNgay.Date.AddDays(1);
+        var yeuCauTrongKy = _coSoDuLieu.YeuCauMua.AsNoTracking().Where(x=>x.NgayTao>=dauKy);
+        var donTrongKy = _coSoDuLieu.DonDatHang.AsNoTracking().Where(x=>x.NgayLap>=dauKy);
+        var phieuTrongKy = _coSoDuLieu.PhieuNhapHang.AsNoTracking().Where(x=>x.NgayNhap>=dauKy);
+        var thanhToanTrongKy = _coSoDuLieu.GiaoDichThanhToan.AsNoTracking().Where(x=>x.NgayThanhToan>=dauKy);
         var hoaDonHopLe = _coSoDuLieu.HoaDonMuaHang.AsNoTracking()
-            .Where(x => x.TrangThai == "HopLe" && x.NgayHoaDon >= dauKy && x.NgayHoaDon < hetKy);
+            .Where(x => x.TrangThai == "HopLe" && x.NgayHoaDon >= dauKy);
+        // An inclusive end date must also work for 31/12/9999, without AddDays overflowing.
+        if(denNgay.Date<DateTime.MaxValue.Date)
+        {
+            var hetKy=denNgay.Date.AddDays(1);
+            hoaDonHopLe=hoaDonHopLe.Where(x=>x.NgayHoaDon<hetKy);
+            yeuCauTrongKy=yeuCauTrongKy.Where(x=>x.NgayTao<hetKy);
+            donTrongKy=donTrongKy.Where(x=>x.NgayLap<hetKy);
+            phieuTrongKy=phieuTrongKy.Where(x=>x.NgayNhap<hetKy);
+            thanhToanTrongKy=thanhToanTrongKy.Where(x=>x.NgayThanhToan<hetKy);
+        }
 
         var chiPhiTheoThang = await hoaDonHopLe
             .GroupBy(x => new { x.NgayHoaDon.Year, x.NgayHoaDon.Month })
@@ -29,8 +42,7 @@ public class BaoCaoService
                 TongTien = x.Sum(y => y.TongTien)
             }).OrderBy(x => x.Nam).ThenBy(x => x.Thang).ToListAsync();
 
-        var thanhToanTheoThang = await _coSoDuLieu.GiaoDichThanhToan.AsNoTracking()
-            .Where(x => x.NgayThanhToan >= dauKy && x.NgayThanhToan < hetKy)
+        var thanhToanTheoThang = await thanhToanTrongKy
             .GroupBy(x => new { x.NgayThanhToan.Year, x.NgayThanhToan.Month })
             .Select(x => new BaoCaoTheoThangViewModel
             {
@@ -40,12 +52,14 @@ public class BaoCaoService
             }).OrderBy(x => x.Nam).ThenBy(x => x.Thang).ToListAsync();
 
         var muaTheoNhaCungCap = await hoaDonHopLe
-            .GroupBy(x => x.NhaCungCap!.TenNhaCungCap)
+            .GroupBy(x => new {x.NhaCungCapId,x.NhaCungCap!.MaNhaCungCap,x.NhaCungCap.TenNhaCungCap})
             .Select(x => new BaoCaoTheoNhaCungCapViewModel
             {
-                TenNhaCungCap = x.Key,
+                NhaCungCapId=x.Key.NhaCungCapId,
+                MaNhaCungCap=x.Key.MaNhaCungCap,
+                TenNhaCungCap = x.Key.TenNhaCungCap,
                 TongTien = x.Sum(y => y.TongTien)
-            }).OrderByDescending(x => x.TongTien).ToListAsync();
+            }).OrderByDescending(x => x.TongTien).ThenBy(x=>x.MaNhaCungCap).ToListAsync();
 
         var cacKhoanCongNo = await _coSoDuLieu.CongNoPhaiTra.AsNoTracking()
             .Select(x => new
@@ -64,10 +78,10 @@ public class BaoCaoService
         {
             TuNgay = dauKy,
             DenNgay = denNgay.Date,
-            SoYeuCau = await _coSoDuLieu.YeuCauMua.CountAsync(x => x.NgayTao >= dauKy && x.NgayTao < hetKy),
-            SoDonDatHang = await _coSoDuLieu.DonDatHang.CountAsync(x => x.NgayLap >= dauKy && x.NgayLap < hetKy),
-            SoPhieuNhap = await _coSoDuLieu.PhieuNhapHang.CountAsync(x => x.NgayNhap >= dauKy && x.NgayNhap < hetKy),
-            SoHoaDonChuaDoiChieu = await _coSoDuLieu.HoaDonMuaHang.CountAsync(x => x.TrangThai != "HopLe"),
+            SoYeuCau = await yeuCauTrongKy.CountAsync(),
+            SoDonDatHang = await donTrongKy.CountAsync(),
+            SoPhieuNhap = await phieuTrongKy.CountAsync(),
+            SoHoaDonChuaDoiChieu = await _coSoDuLieu.HoaDonMuaHang.CountAsync(x => x.TrangThai == "ChoDoiChieu"),
             TongCongNo = cacKhoanCongNo.Sum(x => x.TongTienPhaiTra),
             TongDaThanhToan = cacKhoanCongNo.Sum(x => x.DaThanhToan),
             TongConNo = soDuCongNo.Sum(x => x.ConNo),

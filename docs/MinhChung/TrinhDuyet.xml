@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+	<testcase name="HTTPS: máy không có Windows Hello vẫn chọn được điện thoại hoặc thiết bị khác" time="0.013921" classname="test" file="D:\Đồ Án Chuyên Ngành\DoAnChuyenNganh\Tests\approval-browser.test.cjs"/>
+	<testcase name="HTTP LAN: giải thích cần HTTPS cho sinh trắc và giữ OTP khả dụng" time="0.003003" classname="test" file="D:\Đồ Án Chuyên Ngành\DoAnChuyenNganh\Tests\approval-browser.test.cjs"/>
+	<testcase name="Trình duyệt thiếu WebAuthn: không tạo bằng chứng hoặc duyệt tự động" time="0.003233" classname="test" file="D:\Đồ Án Chuyên Ngành\DoAnChuyenNganh\Tests\approval-browser.test.cjs"/>
+	<testcase name="Đăng ký từ trang chi tiết: đúng endpoint, CSRF, transport hybrid và xóa mật khẩu" time="0.008185" classname="test" file="D:\Đồ Án Chuyên Ngành\DoAnChuyenNganh\Tests\approval-browser.test.cjs"/>
+	<testcase name="Hủy hộp thoại thiết bị: không gọi hoàn tất và không duyệt chứng từ" time="0.004143" classname="test" file="D:\Đồ Án Chuyên Ngành\DoAnChuyenNganh\Tests\approval-browser.test.cjs"/>
+	<!-- tests 5 -->
+	<!-- suites 0 -->
+	<!-- pass 5 -->
+	<!-- fail 0 -->
+	<!-- cancelled 0 -->
+	<!-- skipped 0 -->
+	<!-- todo 0 -->
+	<!-- duration_ms 239.8792 -->
+</testsuites>

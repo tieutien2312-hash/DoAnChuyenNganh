@@ -1,0 +1,53 @@
+@startuml
+left to right direction
+actor "Nhân viên bộ phận" as NV
+actor "Người phê duyệt" as PD
+actor "Nhân viên thu mua" as TM
+actor "Nhân viên kho" as KHO
+actor "Kế toán" as KT
+actor "Quản lý khách sạn" as QL
+actor "Quản trị viên" as AD
+rectangle "Quản lý thu mua khách sạn" {
+ usecase "Lập và theo dõi yêu cầu\nFR06 FR07" as YC
+ usecase "Phê duyệt yêu cầu\nFR08" as DYC
+ usecase "Từ chối yêu cầu hoặc đơn\nFR08 FR12" as TC
+ usecase "Xác thực bằng passkey hoặc OTP" as MFA
+ usecase "Quản lý vật tư và nhóm\nFR04" as DM
+ usecase "Quản lý nhà cung cấp\nFR05" as NCC
+ usecase "Ghi nhận so sánh và chọn báo giá\nFR09 FR10" as BG
+ usecase "Lập đơn đặt hàng\nFR11" as DH
+ usecase "Phê duyệt đơn\nFR12" as DDH
+ usecase "Tiếp nhận vật tư\nFR13" as NH
+ usecase "Hóa đơn và đối chiếu\nFR14 FR15 FR16" as HD
+ usecase "Công nợ và thanh toán\nFR17 FR18" as TT
+ usecase "Báo cáo thống kê\nFR19" as BC
+ usecase "Tài khoản và bộ phận\nFR03" as USER
+ usecase "Tra cứu theo quyền\nFR07 FR20 FR21" as VIEW
+}
+NV -- YC
+PD -- DYC
+PD -- DDH
+PD -- TC
+DYC ..> MFA : <<include>>
+DDH ..> MFA : <<include>>
+TM -- DM
+AD -- DM
+TM -- NCC
+TM -- BG
+TM -- DH
+KHO -- NH
+KT -- HD
+KT -- TT
+QL -- BC
+QL -- VIEW
+NV -- VIEW
+PD -- VIEW
+TM -- VIEW
+KHO -- VIEW
+KT -- VIEW
+AD -- BC
+AD -- USER
+AD -- VIEW
+note bottom of VIEW : Người dùng chỉ tra cứu phạm vi được cấp.\nQuản trị không tự có quyền thao tác nghiệp vụ khác.
+note bottom of MFA : Từ chối cần lý do; nhánh từ chối không yêu cầu MFA.\nTất cả chức năng nội bộ yêu cầu đăng nhập FR01 FR02.
+@enduml

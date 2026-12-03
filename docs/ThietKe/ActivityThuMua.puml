@@ -1,0 +1,50 @@
+@startuml
+title Luồng trình diễn nhận đủ rồi lập hóa đơn
+start
+:Nhân viên lập yêu cầu nháp;
+:Kiểm tra bộ phận vật tư số lượng;
+:Gửi phê duyệt;
+if (Người duyệt chấp thuận?) then (Có)
+ :Xác thực passkey hoặc OTP;
+ if (Xác thực đúng chứng từ và còn hiệu lực?) then (Có)
+  :Cập nhật đã duyệt và lịch sử;
+ else (Không)
+  :Giữ chờ duyệt và thông báo;
+  stop
+ endif
+else (Không)
+ :Nhập lý do và ghi từ chối;
+ stop
+endif
+:Thu mua nhập so sánh chọn báo giá còn hiệu lực;
+:Lập đơn từ báo giá đã chọn;
+:Người duyệt kiểm tra đơn;
+if (Chấp thuận đơn?) then (Có)
+ :Xác thực phê duyệt đơn;
+ if (Xác thực thành công?) then (Có)
+  :Cập nhật duyệt đơn và lịch sử;
+ else (Không)
+  :Giữ chờ duyệt và thông báo;
+  stop
+ endif
+else (Không)
+ :Nhập lý do và ghi từ chối đơn;
+ stop
+endif
+repeat
+ :Kho ghi nhận thực nhận và hàng hỏng;
+repeat while (Chưa đủ lượng giao?) is (Có)
+note right: Đây là một luồng chính.\nHệ thống cũng cho lập hóa đơn\ncho lượng nhận đạt của từng đợt.
+:Kế toán ghi hóa đơn;
+:Đối chiếu đơn hàng hàng đạt và hóa đơn;
+if (Khớp?) then (Có)
+ :Tạo công nợ duy nhất;
+ repeat
+  :Ghi thanh toán không vượt số dư;
+ repeat while (Còn nợ?) is (Có)
+ :Xem báo cáo và lịch sử;
+else (Không)
+ :Không xác nhận công nợ;
+endif
+stop
+@enduml

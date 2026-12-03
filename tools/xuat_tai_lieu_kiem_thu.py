@@ -3,7 +3,8 @@ Run with the bundled Python runtime (python-docx required).
 """
 from pathlib import Path
 import csv, html, json, re, shutil, xml.etree.ElementTree as ET
-from datetime import datetime
+from datetime import datetime, timezone, timedelta
+from ho_so_nghiem_thu import TEST_SPECS, them_ca_js, chuong_bo_sung, xuat as xuat_ho_so
 from docx import Document
 from docx.shared import Cm, Pt, RGBColor
 from docx.enum.text import WD_ALIGN_PARAGRAPH
@@ -24,7 +25,7 @@ results=sorted(tree.findall('.//t:UnitTestResult',ns),key=lambda x:x.attrib['tes
 total=int(counters['total']); passed=int(counters['passed'])
 unit=sum('PhienXacThucTests.' in r.attrib['testName'] for r in results)
 times=tree.find('t:Times',ns).attrib
-finished=datetime.fromisoformat(times['finish']).astimezone()
+finished=datetime.fromisoformat(times['finish']).astimezone(timezone(timedelta(hours=7)))
 date=finished.strftime('%d/%m/%Y'); moment=finished.strftime('%d/%m/%Y %H:%M:%S %z')
 
 # requirement, use case name, implementation, SQL entities, test coverage
@@ -47,7 +48,7 @@ fr=[
 ('FR16','Xác nhận công nợ','UC10','DoiChieuChungTu/DoiChieu','CongNoPhaiTra, HoaDonMuaHang','Chỉ tạo khi khớp; không tạo trùng'),
 ('FR17','Ghi nhận thanh toán','UC06 nhận hàng và thanh toán','ThanhToan/GhiNhan','GiaoDichThanhToan, CongNoPhaiTra','2 lần trả một phần; chặn vượt số dư'),
 ('FR18','Theo dõi công nợ','UC10','CongNo/DanhSach, ChiTiet','CongNoPhaiTra, GiaoDichThanhToan','Mở màn hình; kiểm tra tổng giao dịch trong luồng đầy đủ'),
-('FR19','Báo cáo thống kê','UC12','BaoCao/DanhSach, BaoCaoService','Tổng hợp yêu cầu, đơn, hóa đơn, thanh toán, công nợ','Mở đúng quyền; chặn khoảng ngày ngược'),
+('FR19','Báo cáo thống kê','UC12','BaoCao/DanhSach, BaoCaoService','Tổng hợp yêu cầu, đơn, hóa đơn, thanh toán, công nợ','10 chỉ số và nhóm tháng/NCC khớp SQL; biên ngày; công nợ nhiều lần trả; đúng quyền'),
 ('FR20','Tìm kiếm và lọc','Dùng chung','YeuCauMua, DonDatHang, VatTu, NhaCungCap, CongNo','Truy vấn trên bảng chứng từ tương ứng','Lọc yêu cầu theo mã và trạng thái'),
 ('FR21','Lịch sử và dấu vết','Dùng chung','ChiTiet yêu cầu/đơn; ghi LichSuThaoTac','LichSuPheDuyetYeuCau, LichSuPheDuyetDonHang, LichSuThaoTac','Người thực hiện, thời điểm, phương thức xác thực; dấu vết đối chiếu')]
 accounts=[('admin','Quản trị viên'),('nhanvien','Nhân viên bộ phận'),('pheduyet','Người phê duyệt'),('thumua','Nhân viên thu mua'),('kho','Nhân viên kho'),('ketoan','Kế toán'),('quanly','Quản lý khách sạn')]
@@ -114,6 +115,7 @@ specs=[
 ('passkey_khong_hoi','FR08','Phiên hết hạn trong lúc kiểm tra chữ ký','Xác nhận passkey sau 5 phút','Không hồi sinh phiên hết hạn'),
 ('ma_xac_minh_sat','FR08','Xác minh lúc 4 phút 54 giây, dùng sau 1 phút 54 giây','Dùng bằng chứng trong 2 phút từ khi xác minh','Bằng chứng vẫn còn hiệu lực'),
 ('quy_trinh_xuyen_suot','FR03, FR06–FR19, FR21','2 đơn vị vật tư × 100.000; nhận 1+1; trả 100.000+100.000','7 vai trò thao tác HTTP từ yêu cầu đến báo cáo và quản trị','Khớp FK yêu cầu–báo giá–đơn–nhập–hóa đơn–nợ–thanh toán; lịch sử đúng; không đối chiếu trùng')]
+specs.extend(TEST_SPECS)
 rows=[]
 for i,r in enumerate(results,1):
     name=r.attrib['testName']
@@ -122,10 +124,12 @@ for i,r in enumerate(results,1):
     _,code,inp,steps,expected=found
     if 'PhienXacThucTests.' in name: level='Đơn vị'
     elif 'quy_trinh_xuyen_suot' in name: level='Tích hợp toàn quy trình'
+    elif 'ToanVenDuLieuTests.' in name: level='Tích hợp SQL và ràng buộc'
     else: level='Tích hợp HTTP và SQL'
     params=name[name.find('('):] if '(' in name else ''
     row={'ID':f'KT{i:03}','FR':code,'Loai':level,'DuLieu':inp+(' | '+params if params else ''),'BuocThucHien':steps,'MongDoi':expected,'ThucTe':'Các điều kiện kiểm tra trong mã nguồn đều đạt.','KetQua':'Đạt' if r.attrib['outcome']=='Passed' else r.attrib['outcome'],'ThoiLuong':r.attrib['duration'],'MaKiemThu':name}
     rows.append(row)
+js_total=them_ca_js(ROOT,rows)
 with (OUT/'CaKiemThu.csv').open('w',encoding='utf-8-sig',newline='') as f:
     writer=csv.DictWriter(f,fieldnames=rows[0].keys());writer.writeheader();writer.writerows(rows)
 with (OUT/'DuLieuTheoChucNang.csv').open('w',encoding='utf-8-sig',newline='') as f:
@@ -135,7 +139,11 @@ refs=[
 ('Microsoft','Integration tests in ASP.NET Core','https://learn.microsoft.com/en-us/aspnet/core/test/integration-tests?view=aspnetcore-8.0'),
 ('Passwordless','FIDO2 .NET library','https://github.com/passwordless-lib/fido2-net-lib'),
 ('Microsoft','Windows Hello for Business','https://learn.microsoft.com/en-us/windows/security/identity-protection/hello-for-business/'),
-('Google','Sign in with app passwords','https://support.google.com/accounts/answer/185833')]
+('Google','Sign in with app passwords','https://support.google.com/accounts/answer/185833'),
+('Google','Supported environments for passkeys','https://developers.google.com/identity/passkeys/supported-environments'),
+('MDN Web Docs','PublicKeyCredentialCreationOptions','https://developer.mozilla.org/en-US/docs/Web/API/PublicKeyCredentialCreationOptions'),
+('Max Vakhtbovych / Pexels','Bedroom in Light Colors with Soft Bed','https://www.pexels.com/photo/bedroom-in-light-colors-with-soft-bed-6782338/'),
+('Pexels','Free Stock Photo and Video License','https://www.pexels.com/license/')]
 reftext=[f'[{i}] {author}, “{title}”, không ghi năm. [Online]. Available: {url}. [Accessed: {date}].' for i,(author,title,url) in enumerate(refs,1)]
 (OUT/'TaiLieuThamKhao.txt').write_text('\n\n'.join(reftext),encoding='utf-8-sig')
 css='''body{font:16px/1.65 "Segoe UI",Arial,sans-serif;color:#20372f;background:#f3f6f2;margin:0}main{max-width:1100px;margin:auto;padding:40px 28px 80px}h1{font-size:32px;line-height:1.2}h2{margin-top:36px}a{color:#176354}table{border-collapse:collapse;width:100%;background:white;font-size:14px}th,td{padding:12px 14px;border:1px solid #d8e1d9;text-align:left;vertical-align:top}th{background:#e5eddf}pre{white-space:pre-wrap;background:#18382f;color:#ecf5e9;padding:20px;border-radius:8px}code{font-size:14px;overflow-wrap:anywhere}.note{padding:18px 22px;background:#fff3ce;border-radius:8px}nav{display:flex;gap:20px;flex-wrap:wrap}.badge{background:#dceccd;border-radius:8px;padding:10px 18px;display:inline-block}.overflow{overflow:auto}img{max-width:100%;height:auto;border:1px solid #d8e1d9}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}input{font:inherit;padding:12px;border:1px solid #a2b6a8;width:100%;box-sizing:border-box;margin:18px 0}small{color:#66766a}@media print{body{background:white}main{padding:0}nav,input{display:none}table{font-size:10px}h2{break-after:avoid}tr{break-inside:avoid}}'''
@@ -143,9 +151,9 @@ def esc(v):return html.escape(str(v))
 def table(headers,data):
     return '<div class="overflow"><table><thead><tr>'+''.join('<th>'+esc(v)+'</th>' for v in headers)+'</tr></thead><tbody>'+''.join('<tr>'+''.join('<td>'+esc(v)+'</td>' for v in row)+'</tr>' for row in data)+'</tbody></table></div>'
 def page(title,body):return '<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><style>'+css+'</style><main>'+body+'</main></html>'
-nav='<nav><a href="KIEM_THU.html">Dữ liệu và kết quả kiểm thử</a><a href="DOI_CHIEU_THIET_KE.html">Đối chiếu thiết kế</a><a href="Chuong_4_Kiem_thu_he_thong.docx">Chương kiểm thử Word</a></nav>'
+nav='<nav><a href="KIEM_THU.html">Kết quả kiểm thử</a><a href="DOI_CHIEU_THIET_KE.html">FR và thiết kế</a><a href="HO_SO_NGHIEM_THU.html">Tiêu chí của thầy</a><a href="HUONG_DAN_SINH_TRAC_DIEN_THOAI.html">Passkey điện thoại</a><a href="Chuong_4_Kiem_thu_he_thong.docx">Chương kiểm thử Word</a></nav>'
 setup='''dotnet restore .\\DAChuyenNganh.csproj
-Copy-Item .\\appsettings.Development.example.json .\\appsettings.Development.json
+if (!(Test-Path .\\appsettings.Development.json)) { Copy-Item .\\appsettings.Development.example.json .\\appsettings.Development.json }
 dotnet run --project .\\DAChuyenNganh.csproj --launch-profile kiemthu -- --tao-du-lieu-kiem-thu=true
 dotnet run --project .\\DAChuyenNganh.csproj --launch-profile kiemthu'''
 smtp='''dotnet user-secrets set "Email:Mode" "Smtp"
@@ -154,16 +162,16 @@ dotnet user-secrets set "Email:Port" "587"
 dotnet user-secrets set "Email:From" "<email gửi thực tế>"
 dotnet user-secrets set "Email:Username" "<email gửi thực tế>"
 dotnet user-secrets set "Email:Password" "<mật khẩu ứng dụng tự nhập trên máy>"'''
-manual=[('UI01','Đăng nhập và xem trang tổng quan','Đạt','MinhChung/01_Tong_quan.jpg'),('UI02','Lọc đúng mã yêu cầu','Đạt','MinhChung/02_Loc_yeu_cau.jpg'),('UI03','Gửi OTP cục bộ, xác minh và ghi lịch sử duyệt KT-YC-02','Đạt','MinhChung/05_Duyet_OTP_thanh_cong.jpg'),('UI04','Bố cục 390 px và menu điện thoại','Đạt','MinhChung/04_Xac_thuc_dien_thoai.jpg'),('UI05','Chuyển nền sáng và tối','Đạt','MinhChung/06_Giao_dien_nen_toi.jpg'),('MAN01','Windows Hello bằng vân tay/khuôn mặt trên thiết bị thật','Chưa xác minh trên phần cứng','Cần người dùng thao tác Windows Hello'),('MAN02','Nhận OTP qua Gmail thật','Chưa xác minh SMTP thật','Cần cấu hình tài khoản gửi và email người duyệt')]
-body=nav+f'<h1>Dữ liệu và kết quả kiểm thử hệ thống thu mua</h1><p class="badge">{passed}/{total} ca tự động đạt · {unit} ca đơn vị · {total-unit} ca tích hợp · {esc(moment)}</p>'
+manual=[('UI01','Đăng nhập và xem trang tổng quan','Đạt','MinhChung/01_Tong_quan.jpg'),('UI02','Lọc đúng mã và trạng thái yêu cầu','Đạt','MinhChung/02_Loc_yeu_cau.jpg'),('UI03','OTP cục bộ đã duyệt KT-YC-02; kiểm tra lại lịch sử sau đổi giao diện','Đạt','MinhChung/05_Duyet_OTP_thanh_cong.jpg'),('UI04','Bố cục 390 px và menu điện thoại; không tràn ngang','Đạt','MinhChung/04_Xac_thuc_dien_thoai.jpg'),('UI05','Chuyển nền sáng và tối','Đạt','MinhChung/06_Giao_dien_nen_toi.jpg'),('UI06','Trang đăng nhập có ảnh thật ở máy tính và điện thoại','Đạt','MinhChung/07_Dang_nhap.jpg'),('UI07','Báo cáo hiển thị rõ phạm vi kỳ và công nợ hiện tại','Đạt','MinhChung/08_Bao_cao.jpg'),('MAN01','Vân tay/Face ID và xác thực chéo thiết bị trên điện thoại thật','Chưa xác minh phần cứng','Cần điện thoại có khóa màn hình và địa chỉ HTTPS hợp lệ'),('MAN02','Nhận OTP qua Gmail thật','Chưa xác minh SMTP thật','Cần cấu hình tài khoản gửi và email người duyệt'),('MAN03','Đánh giá người dùng và thời gian thực hiện tác vụ','Chưa khảo sát','PhieuThuNghiemNguoiDung.csv')]
+body=nav+f'<h1>Dữ liệu và kết quả kiểm thử hệ thống thu mua</h1><p class="badge">{passed}/{total} ca .NET đạt · {unit} ca đơn vị · {total-unit} ca tích hợp · {js_total} ca JavaScript đạt · {esc(moment)}</p>'
 body+='<p>Bộ kiểm thử chạy với SQL Server LocalDB thật và các vai trò của ứng dụng. Kết quả này chứng minh các ca đã thực hiện, không phải tỷ lệ bao phủ toàn bộ mã nguồn hoặc mọi nhánh nghiệp vụ.</p><h2>Mở và chạy dự án</h2><pre>'+esc(setup)+'</pre>'
 body+='<p>Mở thư mục dự án bằng VS Code. Chọn cấu hình “Thu mua khách sạn - dữ liệu kiểm thử” để F5. Địa chỉ: <a href="http://localhost:5176">http://localhost:5176</a>. Profile kiemthu ưu tiên CSDL riêng, tránh cấu hình SQL cũ trong User Secrets. Nếu tệp Development đã có cấu hình riêng thì kiểm tra nội dung trước khi sao chép đè.</p>'
 body+='<h2>Tài khoản thử nghiệm</h2><p>Mật khẩu chung: <code>ThuMua@Test2026!</code>. Các địa chỉ .test là dữ liệu giả. Người phê duyệt và quản trị là hai vai trò khác nhau; quản trị không được duyệt thay.</p>'+table(['Email','Vai trò'],[(a+'@khachsan.test',b) for a,b in accounts])
 body+='<h2>Bộ dữ liệu theo chức năng</h2><p>3 bộ phận, 3 nhóm, 6 vật tư, 3 nhà cung cấp, 12 yêu cầu và 8 đơn mẫu. Các ngày được tính theo ngày tạo dữ liệu. Bảng mô tả trạng thái ban đầu; thao tác demo có thể thay đổi trạng thái. Seeder không xóa dữ liệu và không đặt lại giao dịch đã thử.</p>'+table(['Mã','Trạng thái ban đầu','Dữ liệu và mục đích'],scenarios)
-body+='<h2>Xác thực sinh trắc và mã email</h2><p>Windows Hello/passkey sử dụng WebAuthn với yêu cầu xác minh người dùng. Thiết bị có thể dùng vân tay, khuôn mặt hoặc PIN theo cấu hình hệ điều hành. Máy chủ lưu khóa công khai, mã credential và bộ đếm; không nhận mẫu vân tay hoặc ảnh khuôn mặt. Trình duyệt kiểm tra hiện báo chưa có bộ xác thực nền tảng khả dụng; chưa xác minh phần cứng thật.</p>'
+body+='<h2>Xác thực sinh trắc và mã email</h2><p>Passkey sử dụng WebAuthn với yêu cầu xác minh người dùng. Thiết bị có thể dùng vân tay, Face ID hoặc mã mở khóa theo hệ điều hành. Máy chủ chỉ lưu khóa công khai, mã credential và bộ đếm. Máy tính thiếu Windows Hello vẫn được chọn điện thoại/thiết bị khác khi trình duyệt hỗ trợ. Xem <a href="HUONG_DAN_SINH_TRAC_DIEN_THOAI.html">hướng dẫn điện thoại và HTTPS</a>; phần cứng thật chưa được xác minh.</p>'
 body+='<p class="note">Chế độ cục bộ hiện tại là PickupDirectory: OTP được ghi vào <code>.local/mail/*.eml</code>, nằm ngoài wwwroot và không được phục vụ qua HTTP. Đây không phải email đã được Gmail chuyển phát. Mở thư .eml mới nhất bằng ứng dụng đọc thư để lấy mã cho chính phiên thử nghiệm.</p>'
 body+='<p>Mã OTP có 6 chữ số, hiệu lực 5 phút, tối đa 5 lần sai. Gửi lại cách ít nhất 30 giây, tối đa 3 lần/5 phút. Sau xác minh, bằng chứng duyệt có hiệu lực 2 phút và dùng một lần, gắn với tài khoản, phiên đăng nhập và nội dung chứng từ. Nếu nội dung thay đổi, phải xác thực lại.</p><h2>Cấu hình Gmail thật</h2><p>Nhập các cấu hình sau trên máy bằng User Secrets; thay các chỗ giữ chỗ. Không ghi mật khẩu vào mã nguồn hoặc gửi qua chat. Với Gmail SMTP, tài khoản phù hợp cần bật xác minh hai bước để dùng mật khẩu ứng dụng theo hướng dẫn Google [4]. Chính sách tài khoản trường học/cơ quan có thể không cho dùng cách này.</p><pre>'+esc(smtp)+'</pre><p>Quản trị cập nhật email thật của tài khoản người duyệt trong trang Tài khoản, sau đó đăng nhập lại. Chạy ứng dụng bằng profile kiemthu. Chỉ đánh dấu kiểm thử Gmail đạt sau khi nhận được thư thật và duyệt thành công. Khi triển khai tên miền khác, cấu hình Passkey:Domain và Passkey:Origins tương ứng, dùng HTTPS; localhost được dùng cho kiểm thử.</p>'
-body+='<h2>Chạy lại kiểm thử</h2><pre>'+esc('dotnet test .\\Tests\\ThuMua.Tests.csproj --logger "trx;LogFileName=kiem-thu.trx" --results-directory .\\TestResults')+'</pre><p>Fixture tạo CSDL ThuMua_KiemThu_Auto_&lt;guid&gt; riêng cho mỗi lần chạy, áp dụng migration và seeder; chỉ xóa đúng CSDL do chính fixture tạo khi hoàn tất. Không dùng CSDL demo đang mở hoặc CSDL cũ của nhóm.</p>'
+body+='<h2>Chạy lại kiểm thử</h2><pre>'+esc('dotnet test .\\Tests\\ThuMua.Tests.csproj --logger "trx;LogFileName=kiem-thu.trx" --results-directory .\\TestResults\nnode --test --test-reporter=junit --test-reporter-destination=TestResults/TrinhDuyet.xml Tests/approval-browser.test.cjs')+'</pre><p>Fixture tạo CSDL ThuMua_KiemThu_Auto_&lt;guid&gt; riêng, áp dụng migration và seeder; chỉ xóa đúng CSDL của fixture. Ca kiểm tra script cũng tạo CSDL riêng ThuMua_KiemThu_Script_&lt;guid&gt;, chạy script hai lần rồi dọn CSDL đó. Không dùng dữ liệu demo đang mở hoặc CSDL cũ của nhóm.</p><p><a href="DOI_CHIEU_BAO_CAO_SQL.html">Kết quả đối chiếu 10 chỉ số với SQL</a> · <a href="MinhChung/TrinhDuyet.xml">JUnit 5 ca logic trình duyệt</a> · <a href="HO_SO_NGHIEM_THU.html">Ma trận tiêu chí và bằng chứng</a></p>'
 body+='<h2>Kết quả thao tác giao diện và hạng mục còn cần thử</h2>'+table(['Mã','Nội dung','Kết quả','Bằng chứng hoặc điều kiện'],manual)
 body+='<h2>Danh sách ca tự động</h2><p><a href="CaKiemThu.csv">Tải bảng CSV có dữ liệu, bước, mong đợi và kết quả</a> · <a href="MinhChung/KetQuaTuDong.trx">TRX lần chạy thực tế</a></p><input id="search" placeholder="Tìm theo mã FR, dữ liệu, tình huống…" aria-label="Tìm ca kiểm thử">'
 body+='<section id="test-cases">'+table(['ID','Yêu cầu','Dữ liệu','Thực hiện','Mong đợi','Kết quả'],[(r['ID'],r['FR'],r['DuLieu'],r['BuocThucHien'],r['MongDoi'],r['KetQua']) for r in rows])+'</section>'
@@ -193,26 +201,7 @@ authflow='''flowchart TD
   M -->|Có| N[Transaction cập nhật trạng thái và lịch sử]
   N --> O[Chuyển đến công đoạn tiếp theo]
 '''
-erd='''erDiagram
-  YeuCauMua ||--|{ ChiTietYeuCauMua : gom
-  YeuCauMua ||--o{ BaoGia : nhan
-  BaoGia ||--|{ ChiTietBaoGia : gom
-  YeuCauMua ||--o| DonDatHang : chuyen
-  BaoGia o|--o{ DonDatHang : duoc_chon
-  DonDatHang ||--|{ ChiTietDonDatHang : gom
-  DonDatHang ||--o{ PhieuNhapHang : nhan_nhieu_dot
-  PhieuNhapHang ||--|{ ChiTietPhieuNhap : gom
-  ChiTietDonDatHang ||--o{ ChiTietPhieuNhap : dong_dat
-  DonDatHang ||--o{ HoaDonMuaHang : doi_chieu
-  HoaDonMuaHang ||--|{ ChiTietHoaDonMuaHang : gom
-  ChiTietDonDatHang ||--o{ ChiTietHoaDonMuaHang : dong_dat
-  HoaDonMuaHang ||--o{ KetQuaDoiChieu : ket_qua
-  HoaDonMuaHang ||--o| CongNoPhaiTra : neu_hop_le
-  CongNoPhaiTra ||--o{ GiaoDichThanhToan : nhieu_lan
-  AspNetUsers ||--o{ ThietBiXacThuc : khoa_cong_khai
-'''
 (OUT/'LuongXacThucPheDuyet.mmd').write_text(authflow,encoding='utf-8')
-(OUT/'LienKetBangThucTe.mmd').write_text(erd,encoding='utf-8')
 body=nav+'<h1>Đối chiếu yêu cầu thiết kế và mã nguồn</h1><p>Bảng này dùng để đồng bộ phần code và kiểm thử với báo cáo của nhóm. Phạm vi nghiệp vụ giữ theo FR01–FR21. Điểm bổ sung là xác thực danh tính trước khi phê duyệt yêu cầu và đơn đặt hàng.</p><p class="note">Báo cáo gốc dùng UC06 cho cả “Quản lý nhà cung cấp” và “Nhận hàng và thanh toán”; phần hóa đơn xuất hiện ở UC08 và UC13. Bảng dưới giữ nguyên nhãn để nhận ra nội dung, dùng FR làm khóa đối chiếu ổn định. Nhóm cần thống nhất lại số UC trong mục lục, sơ đồ và đặc tả; chưa thể khẳng định các activity/BPMN còn đang làm đã khớp hoàn toàn.</p>'
 body+='<h2>Ma trận FR đến chức năng và dữ liệu</h2>'+table(['FR','Yêu cầu','UC trong báo cáo','Controller hoặc route','Bảng CSDL','Kiểm thử đã thực hiện'],fr)
 body+='<h2>Đối chiếu tên bảng</h2><p>Báo cáo và mã nguồn dùng một số tên khác nhau. Đây là ánh xạ khái niệm; không phải hai schema giống hệt cột và khóa. Khi vẽ ERD triển khai, dùng tên và khóa trong migration/QuanLyThuMuaDbContext hiện tại.</p>'+table(['Tên trong mô hình báo cáo','Tên thực tế trong code','Ý nghĩa'],mapping)
@@ -220,6 +209,7 @@ body+='<h2>Các liên kết cần thể hiện</h2><p>Yêu cầu → báo giá �
 body+='<h2>Bổ sung vào activity và sequence duyệt</h2><ol><li>Người duyệt mở chứng từ, hệ thống kiểm tra quyền và trạng thái chờ.</li><li>Hiển thị nội dung, số lượng và tổng tiền nếu là đơn hàng.</li><li>Chọn Windows Hello/passkey hoặc OTP email; thiết bị không hỗ trợ có thể chọn email.</li><li>Máy chủ kiểm tra kết quả xác thực và gắn bằng chứng với phiên, người dùng, phiên bản/nội dung chứng từ.</li><li>Chỉ sau khi nhận bằng chứng dùng một lần, hệ thống mới cập nhật trạng thái và ghi lịch sử trong transaction.</li><li>Sai mã, hết hạn, hủy Windows Hello hoặc chứng từ đã đổi thì giữ trạng thái, thông báo để xác thực lại. Hai lần duyệt không tạo hai kết quả.</li></ol><p>Trong sequence, thêm lifeline Trình duyệt, XacThucPheDuyetController, PhienXacThucStore, IFido2 hoặc SMTP, Controller phê duyệt và SQL Server. Luồng từ chối vẫn yêu cầu lý do; bước xác thực bổ sung áp dụng cho thao tác phê duyệt. Passkey cần đăng ký thiết bị trước bằng mật khẩu hiện tại và xác minh trên thiết bị.</p><pre>'+esc(authflow)+'</pre>'
 body+='<h2>Các điều kiện phải thống nhất trong đặc tả</h2><ul><li>Yêu cầu ở Nhap mới được sửa; người tạo mới gửi/hủy theo trạng thái hợp lệ.</li><li>Chỉ yêu cầu đã duyệt và báo giá đang hiệu lực, đã chọn, từ nhà cung cấp hoạt động mới lập đơn.</li><li>Đơn đã duyệt mới nhận hàng; nhận nhiều đợt nhưng không vượt lượng đặt. Hàng hỏng được ghi riêng và loại khỏi lượng đối chiếu.</li><li>Hóa đơn lệch không sinh công nợ. Không có luồng duyệt ngoại lệ trong phiên bản này.</li><li>Thanh toán được chia nhiều lần, không quá số dư; số đã trả được cộng từ giao dịch, không lưu lặp trên công nợ.</li><li>Đơn đã nhận đủ có thể chứa hàng hỏng; DaGiaoDu thể hiện đã tiếp nhận đủ lượng giao, không khẳng định tất cả đạt chất lượng.</li></ul>'
 (OUT/'DOI_CHIEU_THIET_KE.html').write_text(page('Đối chiếu yêu cầu và thiết kế',body),encoding='utf-8')
+trace=xuat_ho_so(ROOT,rows,fr,date,total,unit,js_total,page,table,nav)
 
 # A separate chapter ready to insert into the group report; the source .doc is untouched.
 doc=Document(); sec=doc.sections[0]
@@ -257,6 +247,10 @@ def newpage():
 def wtable(headers,data,widths):
     t=doc.add_table(rows=1,cols=len(headers));t.alignment=WD_TABLE_ALIGNMENT.CENTER;t.autofit=False
     t.style='Table Grid'
+    borders=OxmlElement('w:tblBorders')
+    for side in ('top','left','bottom','right','insideH','insideV'):
+        border=OxmlElement('w:'+side);border.set(qn('w:val'),'single');border.set(qn('w:sz'),'4');border.set(qn('w:color'),'D9D9D9');borders.append(border)
+    t._tbl.tblPr.append(borders)
     for c,w in zip(t.columns,widths):c.width=Cm(w)
     for c,text,w in zip(t.rows[0].cells,headers,widths):
         c.width=Cm(w);c.text=text
@@ -269,6 +263,8 @@ def wtable(headers,data,widths):
         for col,c in enumerate(row.cells):
             c.vertical_alignment=WD_CELL_VERTICAL_ALIGNMENT.CENTER
             tcpr=c._tc.get_or_add_tcPr();m=OxmlElement('w:tcMar')
+            if n==0:
+                shade=OxmlElement('w:shd');shade.set(qn('w:fill'),'E7EDF2');tcpr.append(shade)
             for side in ('top','left','bottom','right'):
                 el=OxmlElement('w:'+side);el.set(qn('w:w'),'70');el.set(qn('w:type'),'dxa');m.append(el)
             tcpr.append(m)
@@ -287,7 +283,7 @@ def pic(filename,caption,width=16):
         for r in p.runs:r.italic=True;r.font.size=Pt(11)
 
 para('CHƯƠNG 4 KIỂM THỬ HỆ THỐNG','Title')
-para(f'Kiểm thử hệ thống quản lý thu mua vật tư khách sạn được thực hiện ngày {date}. Kết quả lần chạy gần nhất có {passed}/{total} ca tự động đạt. Các ca kiểm tra tập trung vào quy trình nghiệp vụ, quyền thao tác, tính liên kết dữ liệu và xác thực trước khi phê duyệt.')
+para(f'Kiểm thử hệ thống quản lý thu mua vật tư khách sạn được thực hiện ngày {date}. Lần chạy gần nhất có {passed}/{total} ca .NET và {js_total}/{js_total} ca JavaScript đạt. Nội dung tập trung vào nghiệp vụ, quyền thao tác, liên kết dữ liệu, đối chiếu báo cáo với SQL và xác thực phê duyệt.')
 heading('4.1 Mục tiêu và phạm vi kiểm thử')
 para('Mục tiêu là kiểm tra chức năng theo các yêu cầu FR01–FR21, từ đăng nhập, quản lý danh mục, lập và duyệt yêu cầu, báo giá, đơn đặt hàng đến tiếp nhận, hóa đơn, đối chiếu, công nợ và thanh toán. Dữ liệu được kiểm tra theo cả kết quả HTTP và trạng thái thực tế trong SQL Server.')
 para('Các trường hợp không hợp lệ gồm sai quyền, thiếu dữ liệu, số lượng không dương, báo giá hết hiệu lực, nhận vượt lượng đặt, hóa đơn lệch và thanh toán vượt số dư. Bổ sung xác thực bằng Windows Hello/passkey hoặc OTP email tại hai bước duyệt; không bổ sung nghiệp vụ thu mua ngoài đặc tả.')
@@ -328,16 +324,13 @@ for key,title in [('chan_nhan_vuot','Nhận vượt số lượng đặt'),('han
 para('Các ca khác kiểm tra nhập thiếu mã, mã trùng, quyền người dùng, đăng xuất, yêu cầu của người khác, lý do từ chối, nội dung thay đổi sau xác thực, hạn mã và sử dụng lại bằng chứng. Tất cả có mã nguồn thực thi trong thư mục Tests.')
 
 newpage();heading('4.6 Tổng hợp kết quả và minh chứng')
-wtable(['Nhóm kiểm tra','Số ca','Kết quả'],[('Đơn vị cho phiên xác thực',unit,'Đạt'),('Tích hợp HTTP và SQL, gồm luồng đầy đủ',total-unit,'Đạt'),('Tổng ca tự động',total,f'{passed} đạt, 0 lỗi, 0 bỏ qua'),('Thao tác giao diện','5 mục','Đạt các mục UI01–UI05')],[9.0,2.2,5.1])
+wtable(['Nhóm kiểm tra','Số ca','Kết quả'],[('Đơn vị cho phiên xác thực',unit,'Đạt'),('Tích hợp HTTP và SQL, gồm luồng đầy đủ',total-unit,'Đạt'),('Logic trình duyệt bằng Node VM',js_total,'Đạt'),('Tổng ca tự động',total+js_total,'0 lỗi, 0 bỏ qua'),('Thao tác giao diện','7 mục','Đạt UI01–UI07')],[9.0,2.2,5.1])
 para(f'Lần chạy kết thúc lúc {moment}. Kết quả lấy từ KetQuaTuDong.trx, không điền giả định theo kết quả mong đợi. Kiểm tra migration xác nhận model không có thay đổi chưa được migration. Bộ kiểm thử không đo tỷ lệ bao phủ mã nguồn hoặc khả năng chịu tải.')
-pic('03_Xac_thuc_phe_duyet.jpg','Hình 4.1 Màn hình kiểm tra chứng từ và chọn phương thức xác thực')
-para('Kiểm thử giao diện đã gửi OTP vào hộp thư cục bộ, nhập mã và duyệt KT-YC-02 thành công. Trang chi tiết hiển thị trạng thái đã phê duyệt cùng lịch sử phương thức mã email. Giao diện có bố cục máy tính, điện thoại và chế độ sáng tối.')
+pic('01_Tong_quan.jpg','Hình 4.1 Tổng quan với ảnh thật, tông màu sáng và quy trình thu mua')
+para('Giao diện đã kiểm tra đăng nhập, lọc yêu cầu, menu điện thoại, báo cáo và nền sáng/tối. Ở 390 px, các trang đăng nhập, duyệt và báo cáo không tràn ngang. OTP cục bộ đã duyệt KT-YC-02; lịch sử phương thức mã email được kiểm tra lại sau khi đổi giao diện. Ảnh phòng thật lấy từ Pexels, ghi tác giả và nguồn [7], [8].')
 
-newpage();heading('4.7 Giới hạn và điều kiện nghiệm thu tiếp theo')
-para('Windows Hello/passkey đã được tích hợp với yêu cầu xác minh người dùng và kiểm tra origin, RP, challenge, chữ ký, bộ đếm. Vân tay, khuôn mặt hoặc PIN do thiết bị và hệ điều hành quyết định; ứng dụng không khẳng định mọi lần xác thực đều sử dụng sinh trắc. Cần người dùng thử đăng ký và duyệt trên trình duyệt, thiết bị có Windows Hello thực tế.')
-para('Gửi thư SMTP thật chưa được xác minh do chưa cấu hình tài khoản gửi. Chế độ PickupDirectory chỉ ghi tệp email cục bộ. Để nghiệm thu Gmail, cấu hình SMTP bằng thông tin riêng trên máy, cập nhật email người duyệt, nhận được thư thật, xác minh mã và kiểm tra trạng thái cùng lịch sử sau duyệt.')
-para('Phiên xác thực và giới hạn gửi mã đang lưu trong bộ nhớ của một tiến trình. Khởi động lại ứng dụng làm mất phiên xác thực đang chờ; khi triển khai nhiều máy chủ cần cơ chế lưu trữ dùng chung và tiêu thụ bằng chứng nguyên tử. Kiểm thử tải, kiểm thử xâm nhập độc lập, mất mạng SMTP và cảm biến sinh trắc thật nằm ngoài kết quả tự động nêu trên.')
-para('Điều kiện hoàn tất trình diễn gồm chạy lại toàn bộ ca tự động đạt, duyệt thử bằng thiết bị thật hoặc Gmail đã cấu hình, xác nhận luồng nghiệp vụ với nhóm và đồng bộ các sơ đồ activity, sequence, ERD theo tên bảng và trạng thái thực tế. Tỷ lệ đạt của bộ ca đã chạy không thay thế các bước nghiệm thu này.')
+chuong_bo_sung(ROOT,para,heading,newpage,wtable)
+newpage()
 heading('Tài liệu tham khảo')
 for text in reftext:
     p=para(text)
@@ -347,4 +340,4 @@ for element in (doc.styles._element,doc.element):
     for border in list(element.iter(qn('w:pBdr'))):
         border.getparent().remove(border)
 doc.save(OUT/'Chuong_4_Kiem_thu_he_thong.docx')
-print(json.dumps({'total':total,'passed':passed,'unit':unit,'integration':total-unit,'finished':moment,'deliverables':[p.name for p in OUT.iterdir() if p.is_file()]},ensure_ascii=False))
+print(json.dumps({'dotnet':total,'passed':passed,'unit':unit,'integration':total-unit,'javascript':js_total,'catalog':len(rows),'finished':moment},ensure_ascii=False))

@@ -20,7 +20,9 @@ public class BaoCaoController : Controller
     public async Task<IActionResult> DanhSach(DateTime? tuNgay, DateTime? denNgay)
     {
         var ngayKetThuc = denNgay?.Date ?? DateTime.Today;
-        var ngayBatDau = tuNgay?.Date ?? new DateTime(ngayKetThuc.Year, ngayKetThuc.Month, 1).AddMonths(-11);
+        var dauThang = new DateTime(ngayKetThuc.Year, ngayKetThuc.Month, 1);
+        var soThangLui = Math.Min(11,(dauThang.Year-1)*12+dauThang.Month-1);
+        var ngayBatDau = tuNgay?.Date ?? dauThang.AddMonths(-soThangLui);
         if (ngayBatDau > ngayKetThuc)
         {
             ModelState.AddModelError(string.Empty, "Ngày bắt đầu phải trước hoặc bằng ngày kết thúc.");
