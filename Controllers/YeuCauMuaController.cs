@@ -20,12 +20,17 @@ public class YeuCauMuaController : Controller
     }
 
     [HttpGet]
-    public async Task<IActionResult> DanhSach()
+    public async Task<IActionResult> DanhSach(string? tuKhoa, string? trangThai)
     {
-        var truyVan = YeuCauDuocXem().AsNoTracking().Include(x => x.BoPhan)
-            .OrderByDescending(x => x.NgayTao);
+        var truyVan = YeuCauDuocXem().AsNoTracking().Include(x => x.BoPhan).AsQueryable();
+        if (!string.IsNullOrWhiteSpace(tuKhoa))
+        {
+            tuKhoa=tuKhoa.Trim();
+            truyVan=truyVan.Where(x=>x.SoYeuCau.Contains(tuKhoa) || x.BoPhan!.TenBoPhan.Contains(tuKhoa));
+        }
+        if (!string.IsNullOrWhiteSpace(trangThai)) truyVan=truyVan.Where(x=>x.TrangThai==trangThai);
 
-        return View(new DanhSachYeuCauMuaViewModel { YeuCauMua = await truyVan.ToListAsync() });
+        return View(new DanhSachYeuCauMuaViewModel { YeuCauMua = await truyVan.OrderByDescending(x=>x.NgayTao).ToListAsync() });
     }
 
     [Authorize(Roles = VaiTroHeThong.NhanVienBoPhan)]
@@ -189,7 +194,9 @@ public class YeuCauMuaController : Controller
         var duocSuaYeuCau = User.IsInRole(VaiTroHeThong.NhanVienBoPhan) &&
                             yeuCau.NguoiTaoId == User.FindFirstValue(ClaimTypes.NameIdentifier);
         var lichSu = await _coSoDuLieu.LichSuPheDuyetYeuCau.AsNoTracking()
-            .Where(x => x.YeuCauMuaId == id).OrderBy(x => x.ThoiDiem).ToListAsync();
+            .Where(x => x.YeuCauMuaId == id).OrderBy(x => x.ThoiDiem).ThenBy(x=>x.Id)
+            .Select(x=>new LichSuXuLyViewModel(x.HanhDong,x.ThoiDiem,
+                _coSoDuLieu.Users.Where(u=>u.Id==x.NguoiThucHienId).Select(u=>u.HoTen).FirstOrDefault()??x.NguoiThucHienId,x.LyDo)).ToListAsync();
         return View(new ChiTietYeuCauMuaViewModel
         {
             YeuCauMua = yeuCau,

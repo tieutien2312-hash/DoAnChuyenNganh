@@ -1,0 +1,13 @@
+﻿MaChungTu,TinhHuongBanDau,DuLieuVaMucDich
+KT-YC-01,Yêu cầu nháp,"Thử chỉnh sửa, gửi duyệt hoặc hủy"
+KT-YC-02,Yêu cầu chờ duyệt,Kiểm tra OTP/passkey; sau thử UI đã chuyển sang đã duyệt
+KT-YC-03,Yêu cầu bị từ chối,Kiểm tra trạng thái và lý do
+"KT-YC-04, KT-BG-SS-1 đến 3","Yêu cầu đã duyệt, 3 báo giá",Tổng 1.500.000 / 1.600.000 / 1.700.000 đồng; báo giá 3 đã hết hạn
+KT-DDH-01,Đơn chờ duyệt,Xác thực trước khi duyệt đơn
+KT-DDH-02,"Đơn đã duyệt, chưa nhận",Đặt 20; thử nhận 21 phải bị chặn
+"KT-DDH-03, KT-HD-03",Đã nhận một phần,"Nhận 10/20; hóa đơn 10, chờ đối chiếu"
+"KT-DDH-04, KT-HD-04, KT-TT-04",Công nợ trả một phần và quá hạn,Phải trả 1.500.000; đã trả 600.000; còn 900.000 đồng
+"KT-DDH-05, KT-HD-05, KT-TT-05",Công nợ đã trả đủ,Phải trả và đã trả 1.500.000; số dư 0
+"KT-DDH-06, KT-HD-06",Hóa đơn lệch giá,"Đơn giá đặt 75.000, hóa đơn 80.000; không tạo công nợ"
+"KT-DDH-07, KT-HD-07",Bộ chứng từ khớp chờ đối chiếu,"Nhận đủ 20, giá 75.000; có thể xác nhận công nợ"
+"KT-DDH-08, KT-HD-08, KT-PN-08",Nhận hàng có hàng hỏng,"Thực nhận 20, hỏng 2; chỉ 18 được đối chiếu; hóa đơn 20 không đạt"

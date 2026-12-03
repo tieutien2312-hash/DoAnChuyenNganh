@@ -12,6 +12,7 @@
     <div class="alert alert-danger" role="alert">@loi</div>
 }
 <section class="content-card">
+    <partial name="_BoLocChungTu" />
     <div class="table-responsive">
         <table class="table align-middle mb-0">
             <thead><tr><th>Số đơn</th><th>Số yêu cầu</th><th>Nhà cung cấp</th><th>Ngày lập</th><th class="text-end">Tổng tiền</th><th>Trạng thái</th><th></th></tr></thead>
@@ -36,7 +37,7 @@
                     <td>@don.YeuCauMua?.SoYeuCau</td>
                     <td>@don.NhaCungCap?.TenNhaCungCap</td>
                     <td>@don.NgayLap.ToLocalTime().ToString("dd/MM/yyyy")</td>
-                    <td class="text-end">@don.TongTien.ToString("N0") ₫</td>
+                    <td class="text-end">@don.TongTien.ToString("N0", HienThi.VanHoa) ₫</td>
                     <td><span class="badge text-bg-light">@tenTrangThai</span></td>
                     <td class="text-end"><a asp-action="ChiTiet" asp-route-id="@don.Id" class="btn btn-sm btn-outline-primary">Chi tiết</a></td>
                 </tr>

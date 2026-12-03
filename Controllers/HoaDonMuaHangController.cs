@@ -65,8 +65,9 @@ public class HoaDonMuaHangController : Controller
             ModelState.AddModelError(nameof(moHinh.ChiTiet), "Hóa đơn có dòng không thuộc đơn đặt hàng.");
         }
 
+        var soHoaDon = (moHinh.SoHoaDon ?? "").Trim();
         if (await _coSoDuLieu.HoaDonMuaHang.AnyAsync(x =>
-                x.NhaCungCapId == donDatHang.NhaCungCapId && x.SoHoaDon == moHinh.SoHoaDon.Trim()))
+                x.NhaCungCapId == donDatHang.NhaCungCapId && x.SoHoaDon == soHoaDon))
         {
             ModelState.AddModelError(nameof(moHinh.SoHoaDon), "Số hóa đơn đã tồn tại cho nhà cung cấp này.");
         }
@@ -79,7 +80,7 @@ public class HoaDonMuaHangController : Controller
                 return NotFound();
             }
 
-            moHinhMoi.SoHoaDon = moHinh.SoHoaDon;
+            moHinhMoi.SoHoaDon = soHoaDon;
             moHinhMoi.NgayHoaDon = moHinh.NgayHoaDon;
             moHinhMoi.HanThanhToan = moHinh.HanThanhToan;
             return View(moHinhMoi);
@@ -93,7 +94,7 @@ public class HoaDonMuaHangController : Controller
 
         var hoaDon = new HoaDonMuaHang
         {
-            SoHoaDon = moHinh.SoHoaDon.Trim(),
+            SoHoaDon = soHoaDon,
             DonDatHangId = donDatHang.Id,
             NhaCungCapId = donDatHang.NhaCungCapId,
             NgayHoaDon = moHinh.NgayHoaDon.Date,

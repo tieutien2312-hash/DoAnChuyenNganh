@@ -1,0 +1,19 @@
+flowchart TD
+  A[Người phê duyệt mở chứng từ] --> B{Đúng quyền và đang chờ duyệt}
+  B -->|Không| X[Từ chối xử lý]
+  B -->|Có| C[Hiển thị nội dung cần duyệt]
+  C --> D{Chọn phương thức}
+  D -->|Windows Hello hoặc passkey| E[Thách thức WebAuthn cho tài khoản và chứng từ]
+  E --> F[Thiết bị xác minh người dùng và ký]
+  F --> G[Máy chủ kiểm tra origin RP challenge chữ ký và UV]
+  D -->|Email| H[Gửi OTP 6 số đến email người duyệt]
+  H --> I[Kiểm tra mã hạn và số lần sai]
+  G --> J{Xác thực hợp lệ}
+  I --> J
+  J -->|Không| C
+  J -->|Có| K[Bằng chứng 2 phút gắn phiên và nội dung]
+  K --> L[POST phê duyệt cùng token CSRF]
+  L --> M{Đúng chứng từ và bằng chứng chưa dùng}
+  M -->|Không| X
+  M -->|Có| N[Transaction cập nhật trạng thái và lịch sử]
+  N --> O[Chuyển đến công đoạn tiếp theo]

@@ -831,6 +831,51 @@ namespace DAChuyenNganh.Migrations
                     b.ToTable("PhieuNhapHang", (string)null);
                 });
 
+            modelBuilder.Entity("DAChuyenNganh.Models.Entities.ThietBiXacThuc", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<long>("BoDem")
+                        .HasColumnType("bigint");
+
+                    b.Property<byte[]>("KhoaCongKhai")
+                        .IsRequired()
+                        .HasColumnType("varbinary(max)");
+
+                    b.Property<string>("MaKhoa")
+                        .IsRequired()
+                        .HasMaxLength(1400)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(1400)");
+
+                    b.Property<DateTime>("NgayDangKy")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("NguoiDungId")
+                        .IsRequired()
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("MaKhoa")
+                        .IsUnique();
+
+                    b.HasIndex("NguoiDungId");
+
+                    b.ToTable("ThietBiXacThuc", (string)null);
+                });
+
             modelBuilder.Entity("DAChuyenNganh.Models.Entities.VatTu", b =>
                 {
                     b.Property<int>("Id")
@@ -1288,6 +1333,17 @@ namespace DAChuyenNganh.Migrations
                         .IsRequired();
 
                     b.Navigation("DonDatHang");
+                });
+
+            modelBuilder.Entity("DAChuyenNganh.Models.Entities.ThietBiXacThuc", b =>
+                {
+                    b.HasOne("DAChuyenNganh.Models.Entities.NguoiDung", "NguoiDung")
+                        .WithMany()
+                        .HasForeignKey("NguoiDungId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("NguoiDung");
                 });
 
             modelBuilder.Entity("DAChuyenNganh.Models.Entities.VatTu", b =>

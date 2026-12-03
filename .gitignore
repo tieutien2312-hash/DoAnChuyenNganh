@@ -23,6 +23,8 @@ publish/
 appsettings.Development.json
 appsettings.Local.json
 secrets.json
+.local/
+TestResults/
 
 # OS files
 .DS_Store

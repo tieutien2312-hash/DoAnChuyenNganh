@@ -21,12 +21,12 @@
     <div class="col-lg-6">
         <section class="content-card h-100">
             <h2 class="h5">Chi phí mua hàng hợp lệ</h2>
-            <p class="h3">@Model.TongChiPhi.ToString("N0") ₫</p>
+            <p class="h3">@Model.TongChiPhi.ToString("N0", HienThi.VanHoa) ₫</p>
             <div class="table-responsive">
                 <table class="table table-sm mb-0"><thead><tr><th>Tháng</th><th class="text-end">Chi phí</th></tr></thead><tbody>
                 @foreach (var muc in Model.ChiPhiTheoThang)
                 {
-                    <tr><td>@($"{muc.Thang:00}/{muc.Nam}")</td><td class="text-end">@muc.TongTien.ToString("N0") ₫</td></tr>
+                    <tr><td>@($"{muc.Thang:00}/{muc.Nam}")</td><td class="text-end">@muc.TongTien.ToString("N0", HienThi.VanHoa) ₫</td></tr>
                 }
                 @if (Model.ChiPhiTheoThang.Count == 0) { <tr><td colspan="2" class="text-secondary">Không có phát sinh.</td></tr> }
                 </tbody></table>
@@ -36,12 +36,12 @@
     <div class="col-lg-6">
         <section class="content-card h-100">
             <h2 class="h5">Thanh toán trong kỳ</h2>
-            <p class="h3">@Model.TongThanhToanTrongKy.ToString("N0") ₫</p>
+            <p class="h3">@Model.TongThanhToanTrongKy.ToString("N0", HienThi.VanHoa) ₫</p>
             <div class="table-responsive">
                 <table class="table table-sm mb-0"><thead><tr><th>Tháng</th><th class="text-end">Đã thanh toán</th></tr></thead><tbody>
                 @foreach (var muc in Model.ThanhToanTheoThang)
                 {
-                    <tr><td>@($"{muc.Thang:00}/{muc.Nam}")</td><td class="text-end">@muc.TongTien.ToString("N0") ₫</td></tr>
+                    <tr><td>@($"{muc.Thang:00}/{muc.Nam}")</td><td class="text-end">@muc.TongTien.ToString("N0", HienThi.VanHoa) ₫</td></tr>
                 }
                 @if (Model.ThanhToanTheoThang.Count == 0) { <tr><td colspan="2" class="text-secondary">Không có phát sinh.</td></tr> }
                 </tbody></table>
@@ -55,14 +55,14 @@
         <table class="table table-sm mb-0"><thead><tr><th>Nhà cung cấp</th><th class="text-end">Chi phí</th></tr></thead><tbody>
         @foreach (var muc in Model.MuaHangTheoNhaCungCap)
         {
-            <tr><td>@muc.TenNhaCungCap</td><td class="text-end">@muc.TongTien.ToString("N0") ₫</td></tr>
+            <tr><td>@muc.TenNhaCungCap</td><td class="text-end">@muc.TongTien.ToString("N0", HienThi.VanHoa) ₫</td></tr>
         }
         @if (Model.MuaHangTheoNhaCungCap.Count == 0) { <tr><td colspan="2" class="text-secondary">Không có phát sinh.</td></tr> }
         </tbody></table>
     </div>
 </section>
 <div class="row g-3">
-    <div class="col-md-4"><div class="metric-card"><span>Tổng công nợ phải trả</span><strong>@Model.TongCongNo.ToString("N0") ₫</strong></div></div>
-    <div class="col-md-4"><div class="metric-card"><span>Đã thanh toán lũy kế</span><strong>@Model.TongDaThanhToan.ToString("N0") ₫</strong></div></div>
-    <div class="col-md-4"><div class="metric-card"><span>Còn nợ / quá hạn</span><strong>@Model.TongConNo.ToString("N0") ₫</strong><small class="text-danger">Quá hạn: @Model.CongNoQuaHan.ToString("N0") ₫</small></div></div>
+    <div class="col-md-4"><div class="metric-card"><span>Tổng công nợ phải trả</span><strong>@Model.TongCongNo.ToString("N0", HienThi.VanHoa) ₫</strong></div></div>
+    <div class="col-md-4"><div class="metric-card"><span>Đã thanh toán lũy kế</span><strong>@Model.TongDaThanhToan.ToString("N0", HienThi.VanHoa) ₫</strong></div></div>
+    <div class="col-md-4"><div class="metric-card"><span>Còn nợ / quá hạn</span><strong>@Model.TongConNo.ToString("N0", HienThi.VanHoa) ₫</strong><small class="text-danger">Quá hạn: @Model.CongNoQuaHan.ToString("N0", HienThi.VanHoa) ₫</small></div></div>
 </div>

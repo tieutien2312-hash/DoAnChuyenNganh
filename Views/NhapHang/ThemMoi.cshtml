@@ -26,11 +26,11 @@
                             <input type="hidden" name="ChiTiet[@chiSo].TenVatTu" value="@Model.ChiTiet[chiSo].TenVatTu" />
                         </td>
                         <td class="text-end">
-                            @Model.ChiTiet[chiSo].SoLuongDat.ToString("N3")
+                            @Model.ChiTiet[chiSo].SoLuongDat.ToString("#,0.###", HienThi.VanHoa)
                             <input type="hidden" name="ChiTiet[@chiSo].SoLuongDat" value="@Model.ChiTiet[chiSo].SoLuongDat" />
                         </td>
                         <td class="text-end">
-                            @Model.ChiTiet[chiSo].SoLuongDaNhan.ToString("N3")
+                            @Model.ChiTiet[chiSo].SoLuongDaNhan.ToString("#,0.###", HienThi.VanHoa)
                             <input type="hidden" name="ChiTiet[@chiSo].SoLuongDaNhan" value="@Model.ChiTiet[chiSo].SoLuongDaNhan" />
                         </td>
                         <td>

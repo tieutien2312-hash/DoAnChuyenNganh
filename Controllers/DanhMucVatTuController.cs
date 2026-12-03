@@ -31,7 +31,7 @@ public class DanhMucVatTuController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> ThemMoi(DanhMucVatTuViewModel moHinh)
     {
-        var maDanhMuc = moHinh.MaDanhMuc.Trim();
+        var maDanhMuc = (moHinh.MaDanhMuc ?? "").Trim();
         if (await _coSoDuLieu.DanhMucVatTu.AnyAsync(x => x.MaDanhMuc == maDanhMuc))
         {
             ModelState.AddModelError(nameof(moHinh.MaDanhMuc), "Mã danh mục đã tồn tại.");

@@ -1,0 +1,17 @@
+erDiagram
+  YeuCauMua ||--|{ ChiTietYeuCauMua : gom
+  YeuCauMua ||--o{ BaoGia : nhan
+  BaoGia ||--|{ ChiTietBaoGia : gom
+  YeuCauMua ||--o| DonDatHang : chuyen
+  BaoGia o|--o{ DonDatHang : duoc_chon
+  DonDatHang ||--|{ ChiTietDonDatHang : gom
+  DonDatHang ||--o{ PhieuNhapHang : nhan_nhieu_dot
+  PhieuNhapHang ||--|{ ChiTietPhieuNhap : gom
+  ChiTietDonDatHang ||--o{ ChiTietPhieuNhap : dong_dat
+  DonDatHang ||--o{ HoaDonMuaHang : doi_chieu
+  HoaDonMuaHang ||--|{ ChiTietHoaDonMuaHang : gom
+  ChiTietDonDatHang ||--o{ ChiTietHoaDonMuaHang : dong_dat
+  HoaDonMuaHang ||--o{ KetQuaDoiChieu : ket_qua
+  HoaDonMuaHang ||--o| CongNoPhaiTra : neu_hop_le
+  CongNoPhaiTra ||--o{ GiaoDichThanhToan : nhieu_lan
+  AspNetUsers ||--o{ ThietBiXacThuc : khoa_cong_khai

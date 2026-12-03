@@ -10,9 +10,9 @@
     }
 </div>
 <div class="row g-3 mb-3">
-    <div class="col-md-4"><div class="metric-card"><span>Tổng phải trả</span><strong>@Model.TongPhaiTra.ToString("N0") ₫</strong></div></div>
-    <div class="col-md-4"><div class="metric-card"><span>Đã thanh toán</span><strong>@Model.TongDaThanhToan.ToString("N0") ₫</strong></div></div>
-    <div class="col-md-4"><div class="metric-card"><span>Còn phải trả</span><strong>@Model.TongConNo.ToString("N0") ₫</strong></div></div>
+    <div class="col-md-4"><div class="metric-card"><span>Tổng phải trả</span><strong>@Model.TongPhaiTra.ToString("N0", HienThi.VanHoa) ₫</strong></div></div>
+    <div class="col-md-4"><div class="metric-card"><span>Đã thanh toán</span><strong>@Model.TongDaThanhToan.ToString("N0", HienThi.VanHoa) ₫</strong></div></div>
+    <div class="col-md-4"><div class="metric-card"><span>Còn phải trả</span><strong>@Model.TongConNo.ToString("N0", HienThi.VanHoa) ₫</strong></div></div>
 </div>
 <section class="content-card">
     <div class="d-flex justify-content-between align-items-center mb-3">
@@ -39,9 +39,9 @@
                             <span class="badge text-bg-danger">Quá hạn</span>
                         }
                     </td>
-                    <td class="text-end">@muc.CongNo.TongTienPhaiTra.ToString("N0") ₫</td>
-                    <td class="text-end">@muc.DaThanhToan.ToString("N0") ₫</td>
-                    <td class="text-end fw-semibold">@muc.ConNo.ToString("N0") ₫</td>
+                    <td class="text-end">@muc.CongNo.TongTienPhaiTra.ToString("N0", HienThi.VanHoa) ₫</td>
+                    <td class="text-end">@muc.DaThanhToan.ToString("N0", HienThi.VanHoa) ₫</td>
+                    <td class="text-end fw-semibold">@muc.ConNo.ToString("N0", HienThi.VanHoa) ₫</td>
                     <td class="text-end"><a asp-action="ChiTiet" asp-route-id="@muc.CongNo.Id" class="btn btn-sm btn-outline-primary">Chi tiết</a></td>
                 </tr>
             }

@@ -1,0 +1,19 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Thu mua khách sạn - dữ liệu kiểm thử",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build-thu-mua",
+      "program": "${workspaceFolder}/bin/Debug/net8.0/DAChuyenNganh.dll",
+      "cwd": "${workspaceFolder}",
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "ASPNETCORE_URLS": "http://localhost:5176",
+        "ConnectionStrings__KetNoiMacDinh": "Server=(localdb)\\MSSQLLocalDB;Database=ThuMuaKhachSan_KiemThu;Trusted_Connection=True;TrustServerCertificate=True"
+      },
+      "serverReadyAction": { "action": "openExternally", "pattern": "\\bNow listening on:\\s+(https?://\\S+)" }
+    }
+  ]
+}

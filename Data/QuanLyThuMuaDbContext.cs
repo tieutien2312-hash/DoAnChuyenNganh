@@ -31,10 +31,17 @@ public class QuanLyThuMuaDbContext : IdentityDbContext<NguoiDung>
     public DbSet<CongNoPhaiTra> CongNoPhaiTra => Set<CongNoPhaiTra>();
     public DbSet<GiaoDichThanhToan> GiaoDichThanhToan => Set<GiaoDichThanhToan>();
     public DbSet<LichSuThaoTac> LichSuThaoTac => Set<LichSuThaoTac>();
+    public DbSet<ThietBiXacThuc> ThietBiXacThuc => Set<ThietBiXacThuc>();
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);
+
+        builder.Entity<ThietBiXacThuc>().ToTable("ThietBiXacThuc");
+        builder.Entity<ThietBiXacThuc>().Property(x => x.MaKhoa).IsUnicode(false);
+        builder.Entity<ThietBiXacThuc>().HasIndex(x => x.MaKhoa).IsUnique();
+        builder.Entity<ThietBiXacThuc>().HasOne(x => x.NguoiDung).WithMany()
+            .HasForeignKey(x => x.NguoiDungId).OnDelete(DeleteBehavior.Restrict);
 
         builder.Entity<BoPhan>().ToTable("BoPhan");
         builder.Entity<DanhMucVatTu>().ToTable("DanhMucVatTu");

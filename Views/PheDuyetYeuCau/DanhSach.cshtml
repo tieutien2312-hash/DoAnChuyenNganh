@@ -30,9 +30,8 @@
                     <td class="text-nowrap">
                         @if (User.IsInRole(DAChuyenNganh.Data.VaiTroHeThong.NguoiPheDuyet))
                         {
-                            <form asp-action="PheDuyet" asp-route-id="@yeuCau.Id" method="post" class="d-inline"
-                                  onsubmit="return confirm('Phê duyệt yêu cầu này?');">
-                                <button type="submit" class="btn btn-sm btn-success">Phê duyệt</button>
+                            <form asp-action="PheDuyet" asp-route-id="@yeuCau.Id" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-sm btn-success">Kiểm tra &amp; duyệt</button>
                             </form>
                             <form asp-action="TuChoi" method="post" class="d-flex gap-1 mt-2">
                                 <input type="hidden" name="Id" value="@yeuCau.Id" />

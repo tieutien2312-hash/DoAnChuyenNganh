@@ -51,7 +51,7 @@
                             <input type="hidden" name="ChiTiet[@chiSo].TenVatTu" value="@Model.ChiTiet[chiSo].TenVatTu" />
                         </td>
                         <td>
-                            @Model.ChiTiet[chiSo].SoLuong.ToString("N3")
+                            @Model.ChiTiet[chiSo].SoLuong.ToString("#,0.###", HienThi.VanHoa)
                             <input type="hidden" name="ChiTiet[@chiSo].SoLuong" value="@Model.ChiTiet[chiSo].SoLuong" />
                         </td>
                         <td>

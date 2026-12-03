@@ -26,13 +26,12 @@
                     <td><a asp-controller="DonDatHang" asp-action="ChiTiet" asp-route-id="@don.Id">@don.SoDonDatHang</a></td>
                     <td>@don.NhaCungCap?.TenNhaCungCap</td>
                     <td>@don.NgayLap.ToLocalTime().ToString("dd/MM/yyyy")</td>
-                    <td class="text-end">@don.TongTien.ToString("N0") ₫</td>
+                    <td class="text-end">@don.TongTien.ToString("N0", HienThi.VanHoa) ₫</td>
                     <td style="min-width: 220px">
                         @if (User.IsInRole(DAChuyenNganh.Data.VaiTroHeThong.NguoiPheDuyet))
                         {
-                            <form asp-action="PheDuyet" asp-route-id="@don.Id" method="post" class="d-inline"
-                                  onsubmit="return confirm('Phê duyệt đơn hàng này?');">
-                                <button type="submit" class="btn btn-sm btn-success">Phê duyệt</button>
+                            <form asp-action="PheDuyet" asp-route-id="@don.Id" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-sm btn-success">Kiểm tra &amp; duyệt</button>
                             </form>
                             <form asp-action="TuChoi" method="post" class="d-flex gap-1 mt-2">
                                 <input type="hidden" name="Id" value="@don.Id" />

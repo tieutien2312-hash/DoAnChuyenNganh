@@ -30,7 +30,7 @@
                     <td>@hoaDon.NhaCungCap?.TenNhaCungCap</td>
                     <td>@hoaDon.DonDatHang?.SoDonDatHang</td>
                     <td>@hoaDon.NgayHoaDon.ToString("dd/MM/yyyy")</td>
-                    <td class="text-end">@hoaDon.TongTien.ToString("N0") ₫</td>
+                    <td class="text-end">@hoaDon.TongTien.ToString("N0", HienThi.VanHoa) ₫</td>
                     <td><span class="badge text-bg-light">@tenTrangThai</span></td>
                     <td class="text-end"><a asp-action="ChiTiet" asp-route-id="@hoaDon.Id" class="btn btn-sm btn-outline-primary">Chi tiết</a></td>
                 </tr>

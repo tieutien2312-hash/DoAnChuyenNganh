@@ -15,13 +15,14 @@
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/DAChuyenNganh.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/interface.css" asp-append-version="true" />
 </head>
 <body class="@(trangDangNhap ? "login-page" : null)">
     <div class="app-shell">
         <aside class="sidebar">
             <a class="brand" asp-controller="TrangChu" asp-action="DanhSach">
                 <span class="brand-mark">T</span>
-                <span>THU MUA<small>QUẢN LÝ KHÁCH SẠN</small></span>
+                <span>THU MUA<small>VẬN HÀNH KHÁCH SẠN</small></span>
             </a>
             @if (User.Identity?.IsAuthenticated == true)
             {
@@ -90,13 +91,13 @@
                 </nav>
             }
             <div class="sidebar-bottom">
-                <span>Hệ thống nội bộ</span>
-                <small>Quản lý quy trình thu mua</small>
+                <span><i class="connection-dot" aria-hidden="true"></i> Không gian nội bộ</span>
+                <small>Từ nhu cầu đến thanh toán</small>
             </div>
         </aside>
         <div class="main-shell">
             <header class="topbar">
-                <div class="topbar-title">Thu mua vật tư khách sạn</div>
+                <div class="topbar-context"><button class="nav-toggle" type="button" aria-label="Mở menu" aria-expanded="false">☰</button><div><span class="topbar-title">Quản lý thu mua</span><strong>@ViewData["Title"]</strong></div></div>
                 <div class="user-menu">
                     <button type="button" class="btn btn-sm btn-outline-secondary theme-toggle"
                             id="theme-toggle" aria-label="Chế độ tối" aria-pressed="false" hidden>

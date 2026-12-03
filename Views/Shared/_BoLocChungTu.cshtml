@@ -1,0 +1,11 @@
+@{
+    var laYeuCau = ViewContext.RouteData.Values["controller"]?.ToString()=="YeuCauMua";
+    var trangThai = new Dictionary<string,string> { ["Nhap"]="Bản nháp",["ChoPheDuyet"]="Chờ phê duyệt",["DaPheDuyet"]="Đã phê duyệt",["TuChoi"]="Từ chối" };
+    if(laYeuCau)trangThai["DaHuy"]="Đã hủy";
+    else {trangThai["DaGiaoMotPhan"]="Đã giao một phần";trangThai["DaGiaoDu"]="Đã giao đủ";}
+}
+<form method="get" class="list-filters row g-2 mb-3" role="search">
+    <div class="col-md-6"><label for="filter-keyword" class="visually-hidden">Tìm chứng từ</label><input id="filter-keyword" name="tuKhoa" maxlength="100" value="@Context.Request.Query["tuKhoa"]" class="form-control" placeholder="Tìm số chứng từ, bộ phận hoặc nhà cung cấp…" /></div>
+    <div class="col-md-3"><label for="filter-status" class="visually-hidden">Trạng thái</label><select id="filter-status" name="trangThai" class="form-select"><option value="">Tất cả trạng thái</option>@foreach(var s in trangThai){<option value="@s.Key" selected="@(Context.Request.Query["trangThai"]==s.Key)">@s.Value</option>}</select></div>
+    <div class="col-md-3 d-flex gap-2"><button class="btn btn-primary" type="submit">Lọc kết quả</button><a asp-action="DanhSach" class="btn btn-outline-secondary">Đặt lại</a></div>
+</form>

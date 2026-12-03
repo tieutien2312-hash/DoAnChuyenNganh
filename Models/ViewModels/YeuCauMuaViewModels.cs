@@ -42,7 +42,7 @@ public class DanhSachYeuCauMuaViewModel
 public class ChiTietYeuCauMuaViewModel
 {
     public YeuCauMua YeuCauMua { get; set; } = new();
-    public List<LichSuPheDuyetYeuCau> LichSu { get; set; } = [];
+    public List<LichSuXuLyViewModel> LichSu { get; set; } = [];
     public bool DuocGuiDuyet { get; set; }
     public bool DuocHuy { get; set; }
 }

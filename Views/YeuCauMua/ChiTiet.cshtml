@@ -35,7 +35,7 @@
             <tbody>
             @foreach (var chiTiet in Model.YeuCauMua.ChiTiet)
             {
-                <tr><td>@chiTiet.VatTu?.MaVatTu</td><td>@chiTiet.VatTu?.TenVatTu</td><td>@chiTiet.VatTu?.DonViTinh</td><td class="text-end">@chiTiet.SoLuong.ToString("N3")</td></tr>
+                <tr><td>@chiTiet.VatTu?.MaVatTu</td><td>@chiTiet.VatTu?.TenVatTu</td><td>@chiTiet.VatTu?.DonViTinh</td><td class="text-end">@chiTiet.SoLuong.ToString("#,0.###", HienThi.VanHoa)</td></tr>
             }
             </tbody>
         </table>
@@ -53,7 +53,7 @@
         @foreach (var muc in Model.LichSu)
         {
             <li class="list-group-item px-0">
-                <strong>@muc.HanhDong</strong> <span class="text-secondary">— @muc.ThoiDiem.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</span>
+                <strong>@HienThi.HanhDong(muc.HanhDong)</strong> <span class="text-secondary">— @muc.ThoiDiem.ToLocalTime().ToString("dd/MM/yyyy HH:mm") · @muc.TenNguoiThucHien</span>
                 @if (!string.IsNullOrWhiteSpace(muc.LyDo)) { <div>@muc.LyDo</div> }
             </li>
         }

@@ -172,7 +172,7 @@ public class NhaCungCapController : Controller
 
     private async Task KiemTraNhaCungCapAsync(NhaCungCapFormViewModel moHinh, int? boQuaId = null)
     {
-        var maNhaCungCap = moHinh.MaNhaCungCap.Trim();
+        var maNhaCungCap = (moHinh.MaNhaCungCap ?? "").Trim();
         if (await _coSoDuLieu.NhaCungCap.AnyAsync(x =>
                 x.MaNhaCungCap == maNhaCungCap && (!boQuaId.HasValue || x.Id != boQuaId.Value)))
         {

@@ -5,14 +5,23 @@
 
 <div class="page-heading">
     <div>
-        <p class="eyebrow">QUẢN LÝ THU MUA</p>
+        <p class="eyebrow">KHÔNG GIAN ĐIỀU HÀNH</p>
         <h1>Tổng quan hoạt động</h1>
+        <p class="page-description">Theo dõi yêu cầu, chứng từ và tiến độ thu mua trong cùng một quy trình.</p>
     </div>
     @if (Model.YeuCauGanDay is not null)
     {
         <a asp-controller="YeuCauMua" asp-action="ThemMoi" class="btn btn-primary">Lập yêu cầu</a>
     }
 </div>
+<section class="workflow-overview" aria-label="Quy trình thu mua">
+    <div><span class="workflow-step">01</span><strong>Yêu cầu mua</strong><small>Ghi nhận nhu cầu vật tư</small></div>
+    <div><span class="workflow-step">02</span><strong>Phê duyệt</strong><small>Xem xét và xác thực</small></div>
+    <div><span class="workflow-step">03</span><strong>Báo giá &amp; đặt hàng</strong><small>Lựa chọn nhà cung cấp</small></div>
+    <div><span class="workflow-step">04</span><strong>Tiếp nhận</strong><small>Kiểm tra hàng thực nhận</small></div>
+    <div><span class="workflow-step">05</span><strong>Đối chiếu</strong><small>Kiểm tra bộ chứng từ</small></div>
+    <div><span class="workflow-step">06</span><strong>Thanh toán</strong><small>Theo dõi số dư công nợ</small></div>
+</section>
 <div class="row g-3 mb-4">
     @foreach (var (nhan, soLuong) in Model.ChiSo)
     {

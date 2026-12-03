@@ -25,6 +25,7 @@ public class ChiTietDonDatHangViewModel
     public DonDatHang DonDatHang { get; set; } = new();
     public decimal SoLuongDaNhan { get; set; }
     public Dictionary<int, decimal> SoLuongDaNhanTheoDong { get; set; } = [];
+    public List<LichSuXuLyViewModel> LichSu { get; set; } = [];
 }
 
 public class TuChoiDonDatHangViewModel

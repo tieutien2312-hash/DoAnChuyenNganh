@@ -1,90 +1,77 @@
-# Hệ thống quản lý thu mua khách sạn
+# Quản lý thu mua vật tư khách sạn
 
-Ứng dụng ASP.NET Core MVC (.NET 8), Entity Framework Core, SQL Server và ASP.NET Core Identity.
+Ứng dụng ASP.NET Core MVC (.NET 8), EF Core/Identity 8.0.19 và SQL Server. Các chức năng bám theo FR01–FR21: yêu cầu → phê duyệt → báo giá → đơn đặt hàng → tiếp nhận → hóa đơn → đối chiếu → công nợ → thanh toán.
 
-## Khảo sát và thiết kế dữ liệu
+## Chạy bản kiểm thử
 
-Ứng dụng ban đầu là mẫu MVC mặc định, chưa có package dữ liệu, Identity, DbContext, migration hay mô hình nghiệp vụ. Bản thiết kế hiện tại dùng các bảng Identity tiêu chuẩn cho người dùng/vai trò và các bảng nghiệp vụ:
+Cần SDK build được net8.0 và SQL Server LocalDB. Mở thư mục này bằng VS Code.
 
-```text
-BoPhan 1---n YeuCauMua 1---n ChiTietYeuCauMua n---1 VatTu n---1 DanhMucVatTu
-YeuCauMua 1---n LichSuPheDuyetYeuCau
-YeuCauMua 1---n BaoGia 1---n ChiTietBaoGia n---1 VatTu
-YeuCauMua 1---0..1 DonDatHang n---1 NhaCungCap
-BaoGia 0..1---n DonDatHang 1---n ChiTietDonDatHang n---1 VatTu
-DonDatHang 1---n LichSuPheDuyetDonHang
-DonDatHang 1---n PhieuNhapHang 1---n ChiTietPhieuNhap n---1 ChiTietDonDatHang
-DonDatHang 1---n HoaDonMuaHang 1---n ChiTietHoaDonMuaHang n---1 ChiTietDonDatHang
-HoaDonMuaHang 1---n KetQuaDoiChieu
-HoaDonMuaHang 1---0..1 CongNoPhaiTra 1---n GiaoDichThanhToan
-NhaCungCap 1---n HoaDonMuaHang
-LichSuThaoTac ghi nhận dấu vết nghiệp vụ quan trọng
+```powershell
+dotnet restore .\DAChuyenNganh.csproj
+Copy-Item .\appsettings.Development.example.json .\appsettings.Development.json
+dotnet run --project .\DAChuyenNganh.csproj --launch-profile kiemthu -- --tao-du-lieu-kiem-thu=true
+dotnet run --project .\DAChuyenNganh.csproj --launch-profile kiemthu
 ```
 
-`ChiTietPhieuNhap` liên kết với dòng đơn đặt hàng để hỗ trợ nhiều đợt giao và cộng dồn số lượng đã nhận. `ChiTietHoaDonMuaHang` cũng liên kết dòng đơn đặt hàng để đối chiếu lượng/đơn giá với thực nhập. Công nợ có duy nhất một bản ghi trên mỗi hóa đơn; số đã thanh toán và số dư được tổng hợp từ giao dịch thanh toán, không lưu lặp.
+Nếu có cấu hình Development riêng, kiểm tra trước khi sao chép đè. Website ở http://localhost:5176. Profile `kiemthu` ưu tiên CSDL riêng `ThuMuaKhachSan_KiemThu`, tránh kết nối SQL cũ trong User Secrets. Seeder chỉ chạy trong Development với tên CSDL chứa `KiemThu`; migration, thêm dữ liệu còn thiếu và thoát; không xóa hoặc đặt lại giao dịch đã thử.
 
-### Ràng buộc nghiệp vụ cần duy trì
+VS Code có cấu hình F5 **Thu mua khách sạn - dữ liệu kiểm thử**. Đóng bản đang giữ cổng 5176 trước khi khởi chạy thêm một bản.
 
-- Chỉ yêu cầu mua đã duyệt mới được tạo đơn; yêu cầu đã hủy không thể duyệt.
-- Dòng yêu cầu, báo giá, đơn hàng, phiếu nhập và hóa đơn phải có số lượng dương; số lượng hỏng không được vượt số lượng thực nhận.
-- Đơn giá và tổng tiền được tính/kiểm tra phía máy chủ. Không sửa đơn đã duyệt ngoài quy trình điều chỉnh có lịch sử.
-- Tổng số lượng nhận lũy kế theo dòng đơn không được vượt số lượng đặt.
-- Chỉ xác nhận hóa đơn khi nhà cung cấp, số lượng thực nhận còn khả dụng, đơn giá và tổng tiền khớp. Hệ thống hiện không có luồng duyệt ngoại lệ; hóa đơn lệch không thể phát sinh công nợ.
-- Mỗi hóa đơn chỉ có tối đa một khoản công nợ. Thanh toán phải dương và không vượt số dư tại thời điểm ghi nhận.
-- Dùng transaction cho thay đổi liên quan nhiều bảng và concurrency token để xử lý cập nhật đồng thời.
-- Chứng từ lịch sử không xóa cứng; khóa ngoại dùng `Restrict`, mã/số chứng từ có unique index.
+## Tài khoản demo
 
-## Cấu hình và chạy
+Mật khẩu chung: `ThuMua@Test2026!`. Các địa chỉ .test là dữ liệu giả dành riêng cho thử nghiệm.
 
-1. Cài .NET 8 SDK và SQL Server hoặc SQL Server LocalDB.
-2. Cấu hình `ConnectionStrings:KetNoiMacDinh` trong `appsettings.json` hoặc dùng biến môi trường `ConnectionStrings__KetNoiMacDinh`. Không đưa mật khẩu thật vào Git.
-3. Khôi phục package và cài/cập nhật EF CLI đúng major version 8:
+| Email | Vai trò |
+| --- | --- |
+| admin@khachsan.test | Quản trị viên |
+| nhanvien@khachsan.test | Nhân viên bộ phận |
+| pheduyet@khachsan.test | Người phê duyệt |
+| thumua@khachsan.test | Nhân viên thu mua |
+| kho@khachsan.test | Nhân viên kho |
+| ketoan@khachsan.test | Kế toán |
+| quanly@khachsan.test | Quản lý khách sạn |
 
-   ```powershell
-   dotnet restore
-   dotnet tool install --global dotnet-ef --version 8.0.19
-   ```
+Quản trị không duyệt, nhập kho hoặc thanh toán thay vai trò nghiệp vụ. Các số liệu và chứng từ mẫu được mô tả trong [tài liệu kiểm thử](docs/KIEM_THU.html).
 
-   Nếu `dotnet-ef` đã được cài, dùng `dotnet tool update --global dotnet-ef --version 8.0.19`.
-4. Cập nhật cơ sở dữ liệu bằng các migration đã có:
+## Xác thực phê duyệt
 
-   ```powershell
-   dotnet ef database update
-   ```
+Hai bước duyệt yêu cầu và đơn đặt hàng đều cần Windows Hello/passkey hoặc OTP email. Server kiểm tra quyền, trạng thái, chữ ký WebAuthn hoặc OTP và bằng chứng dùng một lần gắn với người dùng, phiên, nội dung chứng từ. Thay đổi nội dung yêu cầu xác thực lại. Ghi trạng thái và lịch sử trong transaction.
 
-   Lệnh update áp dụng migration theo lịch sử EF Core; ứng dụng không tự xóa hoặc tạo lại database.
+Passkey dùng Fido2.AspNet 4.0.0, yêu cầu user verification. Vân tay, khuôn mặt hoặc PIN do thiết bị hỗ trợ. Bảng `ThietBiXacThuc` chỉ lưu credential ID, khóa công khai, bộ đếm; không lưu mẫu sinh trắc. Đăng ký cần nhập lại mật khẩu và hoàn thành xác minh trên thiết bị.
 
-5. Tạo tài khoản quản trị đầu tiên bằng User Secrets (không lưu mật khẩu trong tệp cấu hình):
+Cấu hình mẫu dùng **PickupDirectory**: thư OTP được ghi vào `.local/mail/*.eml`, nằm ngoài wwwroot và không phục vụ qua HTTP. Đây chưa phải Gmail chuyển phát thật. Hướng dẫn cấu hình SMTP/Gmail bằng User Secrets và các mục cần thử phần cứng nằm trong [KIEM_THU.html](docs/KIEM_THU.html). Khi đổi host/port, cập nhật `Passkey:Domain` và `Passkey:Origins`; triển khai thực tế cần HTTPS.
 
-   ```powershell
-   dotnet user-secrets set "KhoiTaoQuanTri:Email" "admin@example.com"
-   dotnet user-secrets set "KhoiTaoQuanTri:MatKhau" "<mat-khau-manh-tu-tao>"
-   ```
+OTP 6 số hết hạn sau 5 phút, tối đa 5 lần sai. Tối đa 3 lần gửi/5 phút, cách ít nhất 30 giây. Bằng chứng sau xác minh có hạn 2 phút và dùng một lần. Phiên xác thực lưu trong bộ nhớ một tiến trình; nhiều máy chủ cần kho dùng chung với thao tác tiêu thụ nguyên tử.
 
-   Các vai trò được khởi tạo khi ứng dụng kết nối được database. Tài khoản quản trị chỉ được bootstrap nếu chưa có email đó; cấu hình không tự nâng quyền một tài khoản hiện hữu. Xóa giá trị bootstrap sau lần chạy đầu bằng `dotnet user-secrets remove "KhoiTaoQuanTri:Email"` và `dotnet user-secrets remove "KhoiTaoQuanTri:MatKhau"`.
+## Kiểm thử và tài liệu
 
-6. Chạy ứng dụng:
+```powershell
+dotnet test .\Tests\ThuMua.Tests.csproj --logger "trx;LogFileName=kiem-thu.trx" --results-directory .\TestResults
+```
 
-   ```powershell
-   dotnet run
-   ```
+Fixture tạo CSDL `ThuMua_KiemThu_Auto_<guid>` riêng với SQL LocalDB thật. Sau khi chạy chỉ xóa đúng CSDL do fixture tạo; không dùng CSDL demo đang mở. Đồng hồ và hộp thư được thay thế để kiểm tra hạn dùng mà không chờ nhiều phút hoặc gửi thư thật. Thiết bị ảo ký ES256 đi qua bộ kiểm tra WebAuthn thật của server; Windows Hello trên phần cứng và Gmail thật cần thử riêng.
 
-Identity được cấu hình với mật khẩu tối thiểu 10 ký tự, có chữ hoa/thường, chữ số và ký tự đặc biệt; cookie HTTP-only. Quản trị viên có thể tạo các tài khoản còn lại và cấp một vai trò nghiệp vụ. Không có tài khoản/mật khẩu mặc định được nhúng trong mã nguồn.
+Lần bàn giao: **80/80 ca đạt**, gồm 16 ca đơn vị và 64 ca tích hợp; có quy trình qua 7 vai trò từ lập yêu cầu đến thanh toán hai lần. Model đã khớp migration. Đây không phải tỷ lệ bao phủ mã nguồn hoặc mọi nhánh nghiệp vụ.
 
-## Trạng thái triển khai
+- [Chương kiểm thử Word](docs/Chuong_4_Kiem_thu_he_thong.docx)
+- [Dữ liệu, cấu hình và kết quả](docs/KIEM_THU.html)
+- [Đối chiếu FR, use case, code và bảng dữ liệu](docs/DOI_CHIEU_THIET_KE.html)
+- [80 ca kiểm thử CSV](docs/CaKiemThu.csv)
+- [Tình huống dữ liệu mẫu](docs/DuLieuTheoChucNang.csv)
+- [TRX thực chạy](docs/MinhChung/KetQuaTuDong.trx)
+- [Nguồn tham khảo để đưa vào báo cáo](docs/TaiLieuThamKhao.txt)
 
-Đã triển khai đăng nhập Identity/khóa tài khoản, khởi tạo vai trò và bootstrap quản trị an toàn; quản lý bộ phận, nhóm vật tư, vật tư và nhà cung cấp; tạo/sửa/gửi/hủy yêu cầu và phê duyệt; báo giá/so sánh/lựa chọn; tạo và phê duyệt đơn; nhập nhiều đợt; hóa đơn và đối chiếu 3 bên; công nợ, thanh toán từng phần/toàn phần; dashboard và báo cáo truy vấn SQL Server.
+Xuất lại tài liệu từ TRX bằng `tools/xuat_tai_lieu_kiem_thu.py` với Python có python-docx. Chương Word là tệp riêng, không sửa báo cáo gốc. Nhóm cần đồng bộ activity/sequence/ERD theo bảng đối chiếu, thống nhất UC06 đang trùng hai nội dung và phần hóa đơn lặp ở UC08/UC13.
 
-Migration hiện có: `KhoiTao`, `ThemPhienBanYeuCau`, `RangBuocLuaChonBaoGia`, `ThemChiMucPhieuNhap`, `HoanThienChungTuHoaDon`, `ThemChiMucThanhToan`. Không có tài khoản mẫu hoặc dữ liệu nghiệp vụ mẫu được nhúng trong mã nguồn. Cần chạy `dotnet ef database update`, cấu hình tài khoản quản trị đầu tiên, rồi kiểm thử theo từng vai trò trên database của môi trường triển khai; các giao dịch production chưa được thực hiện trong môi trường phát triển này.
+## Ràng buộc nghiệp vụ
 
-Kiểm chứng trong workspace: `dotnet build` thành công không cảnh báo; sáu migration đã áp dụng vào LocalDB mới và EF Core xác nhận không còn thay đổi model chưa migration. Smoke test đăng nhập đúng/sai, dashboard, báo cáo và các trang nghiệp vụ bằng tài khoản quản trị tạm thời đã qua; tài khoản thử đã được xóa sau kiểm tra. Workspace ban đầu không có test project, vì vậy các kịch bản giao dịch đầy đủ và kiểm thử đồng thời (đặc biệt nhập nhiều đợt, đối chiếu lệch, thanh toán vượt số dư) vẫn cần chạy trong môi trường kiểm thử có dữ liệu.
+- Chỉ yêu cầu đã duyệt, báo giá được chọn còn hạn và nhà cung cấp hoạt động mới lập đơn; mỗi yêu cầu tối đa một đơn.
+- Chỉ người tạo sửa yêu cầu nháp. Từ chối cần lý do. Chứng từ lịch sử không xóa cứng.
+- Đơn đã duyệt mới nhận; nhận nhiều đợt không vượt lượng đặt. Hàng hỏng được ghi riêng và loại khỏi lượng đối chiếu.
+- Đơn, hàng đạt chất lượng và hóa đơn phải khớp để tạo công nợ. Phiên bản này chưa có duyệt ngoại lệ.
+- Mỗi hóa đơn tối đa một công nợ. Số đã trả cộng từ giao dịch; thanh toán dương, không vượt số dư.
+- Transaction, rowversion, chỉ mục duy nhất và khóa ngoại bảo vệ chuỗi dữ liệu. Quan hệ thực tế nằm trong `Data/QuanLyThuMuaDbContext.cs` và migration.
 
-## Kịch bản demo tuần 5
+## Môi trường khác
 
-Chạy `dotnet run` và mở địa chỉ hiện trong terminal. Dùng ba tài khoản đã được cấp vai trò Quản trị viên, Nhân viên bộ phận và Người phê duyệt. Admin chuẩn bị bộ phận Buồng phòng, nhóm Đồ vải khách sạn và vật tư Khăn tắm cotton.
-
-1. Nhập sai mật khẩu để xem thông báo lỗi. Đăng nhập bằng quản trị viên và mở trang **Tài khoản** để xem vai trò của người dùng.
-2. Mở cửa sổ riêng và đăng nhập bằng nhân viên bộ phận. Truy cập `/TaiKhoan/QuanLy` để thấy thông báo từ chối truy cập.
-3. Vào **Yêu cầu mua → Lập yêu cầu**, chọn Buồng phòng và Khăn tắm cotton. Thử để thiếu ngày cần hàng hoặc nhập số lượng 0, sau đó nhập dữ liệu hợp lệ và lưu bản nháp.
-4. Mở lại yêu cầu trong danh sách, kiểm tra chi tiết rồi bấm **Gửi phê duyệt**. Đăng nhập bằng người phê duyệt, vào **Phê duyệt yêu cầu** và duyệt phiếu.
-5. Mở lại chi tiết bằng tài khoản nhân viên để xem trạng thái **Đã phê duyệt**. Đăng xuất rồi mở lại trang nội bộ để kiểm tra hệ thống yêu cầu đăng nhập.
+Đặt `ConnectionStrings:KetNoiMacDinh` riêng, chạy `dotnet ef database update` vào đúng CSDL dự định. Ứng dụng chạy thông thường không tự migration. Quản trị đầu tiên có thể cấp qua cấu hình riêng `KhoiTaoQuanTri:Email` và `KhoiTaoQuanTri:MatKhau`; không tự nâng quyền tài khoản hiện hữu. Không dùng mật khẩu demo cho triển khai thật.

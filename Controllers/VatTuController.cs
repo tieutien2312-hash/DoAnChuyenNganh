@@ -154,7 +154,7 @@ public class VatTuController : Controller
 
     private async Task KiemTraVatTuAsync(VatTuFormViewModel moHinh, int? boQuaId = null)
     {
-        var maVatTu = moHinh.MaVatTu.Trim();
+        var maVatTu = (moHinh.MaVatTu ?? "").Trim();
         var biTrungMa = await _coSoDuLieu.VatTu.AnyAsync(x =>
             x.MaVatTu == maVatTu && (!boQuaId.HasValue || x.Id != boQuaId.Value));
         if (biTrungMa)

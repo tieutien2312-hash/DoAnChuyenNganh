@@ -4,11 +4,47 @@ using DAChuyenNganh.Services;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using System.Threading.RateLimiting;
+using Microsoft.AspNetCore.RateLimiting;
+using Fido2NetLib;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllersWithViews();
 builder.Services.AddScoped<BaoCaoService>();
+builder.Services.AddMemoryCache();
+builder.Services.AddDistributedMemoryCache();
+builder.Services.AddSession(options =>
+{
+    options.Cookie.HttpOnly = true;
+    options.Cookie.IsEssential = true;
+    options.Cookie.SameSite = SameSiteMode.Lax;
+    options.IdleTimeout = TimeSpan.FromMinutes(20);
+});
+builder.Services.AddHttpContextAccessor();
+builder.Services.AddSingleton(TimeProvider.System);
+builder.Services.AddSingleton<PhienXacThucStore>();
+builder.Services.AddScoped<ChungTuXacThucService>();
+builder.Services.AddScoped<IGuiMaXacThuc, GuiMaXacThuc>();
+builder.Services.AddAntiforgery(options => options.HeaderName = "X-CSRF-TOKEN");
+builder.Services.AddFido2(options =>
+{
+    options.ServerDomain = builder.Configuration["Passkey:Domain"] ?? "localhost";
+    options.ServerName = "Quản lý thu mua khách sạn";
+    options.Origins = builder.Configuration.GetSection("Passkey:Origins").Get<HashSet<string>>()
+        ?? ["http://localhost:5176", "https://localhost:7171"];
+});
+builder.Services.AddRateLimiter(options =>
+{
+    options.RejectionStatusCode = 429;
+    options.AddPolicy("xac-thuc", context => RateLimitPartition.GetFixedWindowLimiter(
+        context.User.Identity?.Name ?? context.Connection.RemoteIpAddress?.ToString() ?? "anonymous",
+        _ => new FixedWindowRateLimiterOptions
+        {
+            PermitLimit=builder.Configuration.GetValue("XacThuc:RequestsPerMinute",60),
+            Window=TimeSpan.FromMinutes(1),QueueLimit=0
+        }));
+});
 builder.Services.AddDbContext<QuanLyThuMuaDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("KetNoiMacDinh")));
 builder.Services
@@ -49,10 +85,21 @@ builder.Services.ConfigureApplicationCookie(options =>
 
 var app = builder.Build();
 
-await using (var phamVi = app.Services.CreateAsyncScope())
+if (!app.Environment.IsEnvironment("Testing"))
 {
+    await using var phamVi = app.Services.CreateAsyncScope();
     var quanLyVaiTro = phamVi.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>();
     var quanLyNguoiDung = phamVi.ServiceProvider.GetRequiredService<UserManager<NguoiDung>>();
+    if (builder.Configuration.GetValue<bool>("tao-du-lieu-kiem-thu"))
+    {
+        if (!app.Environment.IsDevelopment()) throw new InvalidOperationException("Chỉ tạo dữ liệu kiểm thử trong Development.");
+        var db = phamVi.ServiceProvider.GetRequiredService<QuanLyThuMuaDbContext>();
+        DuLieuKiemThu.KiemTraCoSoDuLieu(db);
+        await db.Database.MigrateAsync();
+        await DuLieuKiemThu.TaoAsync(db,quanLyNguoiDung,quanLyVaiTro);
+        Console.WriteLine("Đã tạo dữ liệu kiểm thử. Xem tài khoản và kịch bản tại docs/KIEM_THU.html.");
+        return;
+    }
     await KhoiTaoDuLieu.TaoVaiTroAsync(quanLyVaiTro);
     await KhoiTaoDuLieu.TaoQuanTriNeuCauHinhAsync(quanLyNguoiDung, app.Configuration);
 }
@@ -67,8 +114,10 @@ app.UseHttpsRedirection();
 app.UseStaticFiles();
 
 app.UseRouting();
+app.UseSession();
 
 app.UseAuthentication();
+app.UseRateLimiter();
 app.UseAuthorization();
 
 app.MapControllerRoute(

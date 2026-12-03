@@ -5,6 +5,7 @@ using DAChuyenNganh.Models.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using DAChuyenNganh.Services;
 
 namespace DAChuyenNganh.Controllers;
 
@@ -12,10 +13,12 @@ namespace DAChuyenNganh.Controllers;
 public class PheDuyetYeuCauController : Controller
 {
     private readonly QuanLyThuMuaDbContext _coSoDuLieu;
+    private readonly ChungTuXacThucService _xacThuc;
 
-    public PheDuyetYeuCauController(QuanLyThuMuaDbContext coSoDuLieu)
+    public PheDuyetYeuCauController(QuanLyThuMuaDbContext coSoDuLieu, ChungTuXacThucService xacThuc)
     {
         _coSoDuLieu = coSoDuLieu;
+        _xacThuc = xacThuc;
     }
 
     [HttpGet]
@@ -30,7 +33,7 @@ public class PheDuyetYeuCauController : Controller
     [Authorize(Roles = VaiTroHeThong.NguoiPheDuyet)]
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> PheDuyet(int id)
+    public async Task<IActionResult> PheDuyet(int id, string? xacThucId)
     {
         var nguoiDungId = User.FindFirstValue(ClaimTypes.NameIdentifier);
         if (string.IsNullOrWhiteSpace(nguoiDungId))
@@ -49,6 +52,11 @@ public class PheDuyetYeuCauController : Controller
             return Conflict("Chỉ yêu cầu đang chờ duyệt mới có thể được phê duyệt.");
         }
 
+        if (string.IsNullOrWhiteSpace(xacThucId))
+            return RedirectToAction("XacNhan", "XacThucPheDuyet", new { loai="YeuCau", id });
+        var phuongThuc = await _xacThuc.DungBangChungAsync(xacThucId,"YeuCau",id);
+        if (phuongThuc is null) return BadRequest("Xác thực không hợp lệ hoặc đã hết hạn. Vui lòng xác thực lại.");
+
         await using var giaoDich = await _coSoDuLieu.Database.BeginTransactionAsync();
         yeuCau.TrangThai = "DaPheDuyet";
         _coSoDuLieu.LichSuPheDuyetYeuCau.Add(new LichSuPheDuyetYeuCau
@@ -56,6 +64,7 @@ public class PheDuyetYeuCauController : Controller
             YeuCauMuaId = yeuCau.Id,
             NguoiThucHienId = nguoiDungId,
             HanhDong = "PheDuyet",
+            LyDo = "Đã xác thực bằng " + (phuongThuc == "Passkey" ? "Windows Hello/passkey." : "mã email."),
             ThoiDiem = DateTime.UtcNow
         });
         try

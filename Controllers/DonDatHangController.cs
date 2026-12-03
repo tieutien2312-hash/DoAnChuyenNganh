@@ -23,11 +23,16 @@ public class DonDatHangController : Controller
     }
 
     [HttpGet]
-    public async Task<IActionResult> DanhSach()
+    public async Task<IActionResult> DanhSach(string? tuKhoa, string? trangThai)
     {
-        var donDatHang = await DonDatHangDuocXem().AsNoTracking()
-            .Include(x => x.NhaCungCap).Include(x => x.YeuCauMua)
-            .OrderByDescending(x => x.NgayLap).ToListAsync();
+        var query=DonDatHangDuocXem().AsNoTracking().Include(x=>x.NhaCungCap).Include(x=>x.YeuCauMua).AsQueryable();
+        if (!string.IsNullOrWhiteSpace(tuKhoa))
+        {
+            tuKhoa=tuKhoa.Trim();
+            query=query.Where(x=>x.SoDonDatHang.Contains(tuKhoa) || x.NhaCungCap!.TenNhaCungCap.Contains(tuKhoa));
+        }
+        if (!string.IsNullOrWhiteSpace(trangThai)) query=query.Where(x=>x.TrangThai==trangThai);
+        var donDatHang=await query.OrderByDescending(x=>x.NgayLap).ToListAsync();
         return View(new DanhSachDonDatHangViewModel { DonDatHang = donDatHang });
     }
 
@@ -75,6 +80,8 @@ public class DonDatHangController : Controller
         {
             ModelState.AddModelError(nameof(moHinh.BaoGiaId), "Báo giá đã hết hạn.");
         }
+        else if (baoGia.NhaCungCap is not { DangHoatDong:true })
+            ModelState.AddModelError(nameof(moHinh.BaoGiaId), "Nhà cung cấp đã ngừng giao dịch.");
 
         if (await _coSoDuLieu.DonDatHang.AnyAsync(x => x.YeuCauMuaId == yeuCau.Id))
         {
@@ -169,7 +176,11 @@ public class DonDatHangController : Controller
         {
             DonDatHang = donDatHang,
             SoLuongDaNhan = soLuongDaNhanTheoDong.Values.Sum(),
-            SoLuongDaNhanTheoDong = soLuongDaNhanTheoDong
+            SoLuongDaNhanTheoDong = soLuongDaNhanTheoDong,
+            LichSu = await _coSoDuLieu.LichSuPheDuyetDonHang.AsNoTracking()
+                .Where(x=>x.DonDatHangId==id).OrderBy(x=>x.ThoiDiem).ThenBy(x=>x.Id)
+                .Select(x=>new LichSuXuLyViewModel(x.HanhDong,x.ThoiDiem,
+                    _coSoDuLieu.Users.Where(u=>u.Id==x.NguoiThucHienId).Select(u=>u.HoTen).FirstOrDefault()??x.NguoiThucHienId,x.LyDo)).ToListAsync()
         });
     }
 
