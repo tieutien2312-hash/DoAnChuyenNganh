@@ -1,0 +1,207 @@
+{
+  "checks": [
+    {
+      "role": "ketoan",
+      "login": true,
+      "url": "http://localhost:5188/"
+    },
+    {
+      "height": 768,
+      "overflow": false,
+      "page": "/DoiChieuChungTu/XemTruoc/12",
+      "scrollWidth": 1351,
+      "width": 1366
+    },
+    {
+      "height": 768,
+      "overflow": false,
+      "page": "/DoiChieuChungTu/XemTruoc/12",
+      "scrollWidth": 1009,
+      "width": 1024
+    },
+    {
+      "height": 844,
+      "overflow": false,
+      "page": "/DoiChieuChungTu/XemTruoc/12",
+      "scrollWidth": 375,
+      "width": 390
+    },
+    {
+      "role": "kho",
+      "login": true,
+      "url": "http://localhost:5188/"
+    },
+    {
+      "role": "nhanvien",
+      "login": true,
+      "url": "http://localhost:5188/"
+    },
+    {
+      "role": "pheduyet",
+      "login": true,
+      "url": "http://localhost:5188/"
+    },
+    {
+      "role": "admin",
+      "login": true,
+      "url": "http://localhost:5188/"
+    },
+    {
+      "role": "quanly",
+      "login": true,
+      "url": "http://localhost:5188/"
+    },
+    {
+      "role": "thumua",
+      "login": true,
+      "action": "Đã chọn TQ-BG-2 và kiểm tra lý do lưu trên UI ở lượt trước"
+    }
+  ],
+  "adminMenus": [
+    {
+      "menu": "Tổng quan",
+      "error": false,
+      "heading": "Tổng quan hoạt động",
+      "overflow": false,
+      "title": "Tổng quan - Tiên Quý",
+      "url": "/"
+    },
+    {
+      "menu": "Danh mục vật tư",
+      "error": false,
+      "heading": "Danh sách vật tư",
+      "overflow": false,
+      "title": "Danh mục vật tư - Tiên Quý",
+      "url": "/VatTu"
+    },
+    {
+      "menu": "Nhóm vật tư",
+      "error": false,
+      "heading": "Nhóm vật tư",
+      "overflow": false,
+      "title": "Nhóm vật tư - Tiên Quý",
+      "url": "/DanhMucVatTu"
+    },
+    {
+      "menu": "Nhà cung cấp",
+      "error": false,
+      "heading": "Danh sách nhà cung cấp",
+      "overflow": false,
+      "title": "Nhà cung cấp - Tiên Quý",
+      "url": "/NhaCungCap"
+    },
+    {
+      "menu": "Yêu cầu mua",
+      "error": false,
+      "heading": "Yêu cầu mua vật tư",
+      "overflow": false,
+      "title": "Yêu cầu mua - Tiên Quý",
+      "url": "/YeuCauMua"
+    },
+    {
+      "menu": "Phê duyệt yêu cầu",
+      "error": false,
+      "heading": "Yêu cầu chờ xử lý",
+      "overflow": false,
+      "title": "Phê duyệt yêu cầu - Tiên Quý",
+      "url": "/PheDuyetYeuCau"
+    },
+    {
+      "menu": "Đơn đặt hàng",
+      "error": false,
+      "heading": "Đơn đặt hàng",
+      "overflow": false,
+      "title": "Đơn đặt hàng - Tiên Quý",
+      "url": "/DonDatHang"
+    },
+    {
+      "menu": "Phê duyệt đơn hàng",
+      "error": false,
+      "heading": "Đơn đặt hàng chờ duyệt",
+      "overflow": false,
+      "title": "Phê duyệt đơn đặt hàng - Tiên Quý",
+      "url": "/PheDuyetDonHang"
+    },
+    {
+      "menu": "Tiếp nhận vật tư",
+      "error": false,
+      "heading": "Phiếu nhập hàng",
+      "overflow": false,
+      "title": "Tiếp nhận vật tư - Tiên Quý",
+      "url": "/NhapHang"
+    },
+    {
+      "menu": "Giao bù và hàng hỏng",
+      "error": false,
+      "heading": "Giao bù và hàng hỏng",
+      "overflow": false,
+      "title": "Giao bù và hàng hỏng - Tiên Quý",
+      "url": "/GiaoBu"
+    },
+    {
+      "menu": "Hóa đơn mua hàng",
+      "error": false,
+      "heading": "Hóa đơn mua hàng",
+      "overflow": false,
+      "title": "Hóa đơn mua hàng - Tiên Quý",
+      "url": "/HoaDonMuaHang"
+    },
+    {
+      "menu": "Đối chiếu chứng từ",
+      "error": false,
+      "heading": "Hóa đơn chờ đối chiếu",
+      "overflow": false,
+      "title": "Đối chiếu chứng từ - Tiên Quý",
+      "url": "/DoiChieuChungTu"
+    },
+    {
+      "menu": "Công nợ phải trả",
+      "error": false,
+      "heading": "Công nợ phải trả",
+      "overflow": false,
+      "title": "Công nợ phải trả - Tiên Quý",
+      "url": "/CongNo"
+    },
+    {
+      "menu": "Thanh toán",
+      "error": false,
+      "heading": "Lịch sử thanh toán",
+      "overflow": false,
+      "title": "Lịch sử thanh toán - Tiên Quý",
+      "url": "/ThanhToan"
+    },
+    {
+      "menu": "Báo cáo",
+      "error": false,
+      "heading": "Báo cáo và thống kê",
+      "overflow": false,
+      "title": "Báo cáo và thống kê - Tiên Quý",
+      "url": "/BaoCao"
+    },
+    {
+      "menu": "Bộ phận",
+      "error": false,
+      "heading": "Bộ phận khách sạn",
+      "overflow": false,
+      "title": "Bộ phận khách sạn - Tiên Quý",
+      "url": "/BoPhan"
+    },
+    {
+      "menu": "Tài khoản",
+      "error": false,
+      "heading": "Tài khoản người dùng",
+      "overflow": false,
+      "title": "Quản lý tài khoản - Tiên Quý",
+      "url": "/TaiKhoan/QuanLy"
+    },
+    {
+      "menu": "Nhật ký hệ thống",
+      "error": false,
+      "heading": "Nhật ký hệ thống",
+      "overflow": false,
+      "title": "Nhật ký hệ thống - Tiên Quý",
+      "url": "/NhatKy"
+    }
+  ],
+  "notes": "Ảnh từ bản preview đang chạy; không phải kiểm thử hồi quy SQL của source bổ sung cuối."
+}

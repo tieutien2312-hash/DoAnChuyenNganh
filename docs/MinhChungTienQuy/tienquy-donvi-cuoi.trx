@@ -1,0 +1,124 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="22224ced-a37b-42f3-a5f2-844bd38f15ed" name="Abu Dory@LAPTOP-2M0DQDG7 2026-12-17 22:27:00" runUser="LAPTOP-2M0DQDG7\Abu Dory" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-17T22:27:01.0116223+07:00" queuing="2026-12-17T22:27:01.0116227+07:00" start="2026-12-17T22:26:59.5006698+07:00" finish="2026-12-17T22:27:01.0599614+07:00" />
+  <TestSettings name="default" id="49fc7ff5-8269-4120-8cc0-fa7157db93ac">
+    <Deployment runDeploymentRoot="Abu_Dory_LAPTOP-2M0DQDG7_2026-12-17_22_27_00" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="5eb0fbb0-6b8a-449e-99e8-d775d109578c" testId="ab180b8c-50ad-ee82-347b-7aaaf123aede" testName="ThuMua.Tests.PhienXacThucTests.FR08_OTP_khoa_sau_nam_lan_sai" computerName="LAPTOP-2M0DQDG7" duration="00:00:00.0004393" startTime="2026-12-17T22:27:00.9581661+07:00" endTime="2026-12-17T22:27:00.9581661+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5eb0fbb0-6b8a-449e-99e8-d775d109578c" />
+    <UnitTestResult executionId="8d97c7a7-e370-4e8a-99bc-68dd7b82d7a0" testId="0ff7a77a-b815-3594-b9e0-a67ea71e24e3" testName="ThuMua.Tests.PhienXacThucTests.FR08_ma_xac_minh_sat_han_van_duoc_hai_phut_de_duyet" computerName="LAPTOP-2M0DQDG7" duration="00:00:00.0017330" startTime="2026-12-17T22:27:00.9079995+07:00" endTime="2026-12-17T22:27:00.9079997+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="8d97c7a7-e370-4e8a-99bc-68dd7b82d7a0" />
+    <UnitTestResult executionId="eb26f597-c4db-48ff-b66e-a76287d53478" testId="f73027e1-3e14-86e3-2fbf-675e0272bfa4" testName="ThuMua.Tests.PhienXacThucTests.FR08_dang_ky_thiet_bi_khong_phai_bang_chung_phe_duyet" computerName="LAPTOP-2M0DQDG7" duration="00:00:00.0002648" startTime="2026-12-17T22:27:00.9582113+07:00" endTime="2026-12-17T22:27:00.9582114+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="eb26f597-c4db-48ff-b66e-a76287d53478" />
+    <UnitTestResult executionId="9e67b886-1d88-4a94-be45-f4a9af935f97" testId="bdefff92-8dbb-702d-0d1d-8f4a06eae16b" testName="ThuMua.Tests.PhienXacThucTests.FR08_ma_cu_mat_hieu_luc_khi_gui_ma_moi" computerName="LAPTOP-2M0DQDG7" duration="00:00:00.0004510" startTime="2026-12-17T22:27:00.9580101+07:00" endTime="2026-12-17T22:27:00.9580102+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9e67b886-1d88-4a94-be45-f4a9af935f97" />
+    <UnitTestResult executionId="3fbfc223-e076-4209-8705-cd3b7a3edc93" testId="f1f64bc2-600b-1d6b-8901-a2b1f3ee3171" testName="ThuMua.Tests.PhienXacThucTests.FR08_gioi_han_gui_email_va_khoi_phuc_sau_nam_phut" computerName="LAPTOP-2M0DQDG7" duration="00:00:00.0264154" startTime="2026-12-17T22:27:00.8625808+07:00" endTime="2026-12-17T22:27:00.8625991+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3fbfc223-e076-4209-8705-cd3b7a3edc93" />
+    <UnitTestResult executionId="15aefaab-41ae-4afe-976e-9e64670ee22d" testId="03e8aa8e-9e0f-dec7-09e2-48cb0e80cbc5" testName="ThuMua.Tests.PhienXacThucTests.FR08_ma_khong_dung_cho_tai_khoan_phien_hay_chung_tu_khac(u: &quot;u1&quot;, s: &quot;session2&quot;, stamp: &quot;stamp1&quot;, hash: &quot;YeuCau-1-v1&quot;)" computerName="LAPTOP-2M0DQDG7" duration="00:00:00.0000482" startTime="2026-12-17T22:27:00.9059834+07:00" endTime="2026-12-17T22:27:00.9059835+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="15aefaab-41ae-4afe-976e-9e64670ee22d" />
+    <UnitTestResult executionId="dcedadc5-bd55-4282-9118-c04dcb6fe236" testId="db169192-f804-5b5e-4d89-ffb1d09c800c" testName="ThuMua.Tests.PhienXacThucTests.FR08_ma_khong_dung_cho_tai_khoan_phien_hay_chung_tu_khac(u: &quot;u1&quot;, s: &quot;session1&quot;, stamp: &quot;stamp1&quot;, hash: &quot;YeuCau-1-v2&quot;)" computerName="LAPTOP-2M0DQDG7" duration="00:00:00.0000726" startTime="2026-12-17T22:27:00.9061187+07:00" endTime="2026-12-17T22:27:00.9061189+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="dcedadc5-bd55-4282-9118-c04dcb6fe236" />
+    <UnitTestResult executionId="016ce273-41e2-484f-8480-d85df3c92705" testId="f06ce033-2228-9c27-4791-a7902ca73b91" testName="ThuMua.Tests.PhienXacThucTests.FR08_ma_khong_dung_cho_tai_khoan_phien_hay_chung_tu_khac(u: &quot;u1&quot;, s: &quot;session1&quot;, stamp: &quot;stamp2&quot;, hash: &quot;YeuCau-1-v1&quot;)" computerName="LAPTOP-2M0DQDG7" duration="00:00:00.0001218" startTime="2026-12-17T22:27:00.9058818+07:00" endTime="2026-12-17T22:27:00.9058819+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="016ce273-41e2-484f-8480-d85df3c92705" />
+    <UnitTestResult executionId="d3defcb0-ffb7-489f-975c-0330ed7d66d3" testId="59b4dde5-c7e2-387e-a431-d76f7ca00bd7" testName="ThuMua.Tests.PhienXacThucTests.FR08_OTP_het_han_sau_nam_phut" computerName="LAPTOP-2M0DQDG7" duration="00:00:00.0001709" startTime="2026-12-17T22:27:00.9082187+07:00" endTime="2026-12-17T22:27:00.9082189+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d3defcb0-ffb7-489f-975c-0330ed7d66d3" />
+    <UnitTestResult executionId="792947a3-d812-4350-8d9f-25683f3269ff" testId="7e7e79e4-dc41-b995-ae19-70f101ce5434" testName="ThuMua.Tests.PhienXacThucTests.FR08_ma_khong_dung_cho_tai_khoan_phien_hay_chung_tu_khac(u: &quot;u2&quot;, s: &quot;session1&quot;, stamp: &quot;stamp1&quot;, hash: &quot;YeuCau-1-v1&quot;)" computerName="LAPTOP-2M0DQDG7" duration="00:00:00.0427199" startTime="2026-12-17T22:27:00.9048750+07:00" endTime="2026-12-17T22:27:00.9048752+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="792947a3-d812-4350-8d9f-25683f3269ff" />
+    <UnitTestResult executionId="dc49783f-fe60-424e-9c10-0f99da669b4f" testId="fa3af109-5c25-b556-b95d-a27e405e7e31" testName="ThuMua.Tests.PhienXacThucTests.FR08_ma_khong_dung_cho_tai_khoan_phien_hay_chung_tu_khac(u: &quot;u1&quot;, s: &quot;session1&quot;, stamp: &quot;stamp1&quot;, hash: &quot;DonHang-1-v1&quot;)" computerName="LAPTOP-2M0DQDG7" duration="00:00:00.0007230" startTime="2026-12-17T22:27:00.9056715+07:00" endTime="2026-12-17T22:27:00.9056716+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="dc49783f-fe60-424e-9c10-0f99da669b4f" />
+    <UnitTestResult executionId="e4ddfcb7-4867-4588-aa61-54c39ab6dfc8" testId="895fc22e-7294-8395-f4d0-54875c92786d" testName="ThuMua.Tests.PhienXacThucTests.FR08_bang_chung_da_xac_thuc_het_han_sau_hai_phut" computerName="LAPTOP-2M0DQDG7" duration="00:00:00.0001736" startTime="2026-12-17T22:27:00.9577381+07:00" endTime="2026-12-17T22:27:00.9577382+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e4ddfcb7-4867-4588-aa61-54c39ab6dfc8" />
+    <UnitTestResult executionId="1d59ff40-114d-45fd-bb71-0a9982e1aadc" testId="a270802b-5a90-5872-9350-bd9a6c4d57c2" testName="ThuMua.Tests.PhienXacThucTests.FR08_passkey_khong_hoi_sinh_phien_het_han_trong_luc_kiem_tra" computerName="LAPTOP-2M0DQDG7" duration="00:00:00.0007129" startTime="2026-12-17T22:27:00.9089757+07:00" endTime="2026-12-17T22:27:00.9089759+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1d59ff40-114d-45fd-bb71-0a9982e1aadc" />
+    <UnitTestResult executionId="7f57edcf-746d-4ab7-a066-175fe1cbade6" testId="3c2acf4e-ada7-ff22-0f64-0dfbaffc4068" testName="ThuMua.Tests.PhienXacThucTests.FR08_thach_thuc_passkey_chi_duoc_kiem_tra_mot_lan" computerName="LAPTOP-2M0DQDG7" duration="00:00:00.0003558" startTime="2026-12-17T22:27:00.9579311+07:00" endTime="2026-12-17T22:27:00.9579311+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7f57edcf-746d-4ab7-a066-175fe1cbade6" />
+    <UnitTestResult executionId="70e0391b-0d43-4eaa-a4ff-b7a75d0c4f4e" testId="72f3b12b-5402-bfda-df32-fc1a70f72eb9" testName="ThuMua.Tests.PhienXacThucTests.FR08_duyet_dong_thoi_chi_mot_yeu_cau_duoc_nhan_bang_chung" computerName="LAPTOP-2M0DQDG7" duration="00:00:00.0111018" startTime="2026-12-17T22:27:00.9581121+07:00" endTime="2026-12-17T22:27:00.9581121+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="70e0391b-0d43-4eaa-a4ff-b7a75d0c4f4e" />
+    <UnitTestResult executionId="04b6ebdd-a0b3-4f7c-bb84-1a5f96832f00" testId="813b7b9f-d2ea-fb3f-3856-7d81d1771c85" testName="ThuMua.Tests.PhienXacThucTests.FR08_OTP_dung_chi_duoc_dung_mot_lan" computerName="LAPTOP-2M0DQDG7" duration="00:00:00.0003482" startTime="2026-12-17T22:27:00.9580583+07:00" endTime="2026-12-17T22:27:00.9580584+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="04b6ebdd-a0b3-4f7c-bb84-1a5f96832f00" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="ThuMua.Tests.PhienXacThucTests.FR08_ma_khong_dung_cho_tai_khoan_phien_hay_chung_tu_khac(u: &quot;u1&quot;, s: &quot;session1&quot;, stamp: &quot;stamp2&quot;, hash: &quot;YeuCau-1-v1&quot;)" storage="d:\đồ án chuyên ngành\doanchuyennganh\tests\bin\debug\net8.0\thumua.tests.dll" id="f06ce033-2228-9c27-4791-a7902ca73b91">
+      <Execution id="016ce273-41e2-484f-8480-d85df3c92705" />
+      <TestMethod codeBase="D:\Đồ Án Chuyên Ngành\DoAnChuyenNganh\Tests\bin\Debug\net8.0\ThuMua.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ThuMua.Tests.PhienXacThucTests" name="FR08_ma_khong_dung_cho_tai_khoan_phien_hay_chung_tu_khac" />
+    </UnitTest>
+    <UnitTest name="ThuMua.Tests.PhienXacThucTests.FR08_thach_thuc_passkey_chi_duoc_kiem_tra_mot_lan" storage="d:\đồ án chuyên ngành\doanchuyennganh\tests\bin\debug\net8.0\thumua.tests.dll" id="3c2acf4e-ada7-ff22-0f64-0dfbaffc4068">
+      <Execution id="7f57edcf-746d-4ab7-a066-175fe1cbade6" />
+      <TestMethod codeBase="D:\Đồ Án Chuyên Ngành\DoAnChuyenNganh\Tests\bin\Debug\net8.0\ThuMua.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ThuMua.Tests.PhienXacThucTests" name="FR08_thach_thuc_passkey_chi_duoc_kiem_tra_mot_lan" />
+    </UnitTest>
+    <UnitTest name="ThuMua.Tests.PhienXacThucTests.FR08_ma_khong_dung_cho_tai_khoan_phien_hay_chung_tu_khac(u: &quot;u1&quot;, s: &quot;session1&quot;, stamp: &quot;stamp1&quot;, hash: &quot;YeuCau-1-v2&quot;)" storage="d:\đồ án chuyên ngành\doanchuyennganh\tests\bin\debug\net8.0\thumua.tests.dll" id="db169192-f804-5b5e-4d89-ffb1d09c800c">
+      <Execution id="dcedadc5-bd55-4282-9118-c04dcb6fe236" />
+      <TestMethod codeBase="D:\Đồ Án Chuyên Ngành\DoAnChuyenNganh\Tests\bin\Debug\net8.0\ThuMua.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ThuMua.Tests.PhienXacThucTests" name="FR08_ma_khong_dung_cho_tai_khoan_phien_hay_chung_tu_khac" />
+    </UnitTest>
+    <UnitTest name="ThuMua.Tests.PhienXacThucTests.FR08_OTP_khoa_sau_nam_lan_sai" storage="d:\đồ án chuyên ngành\doanchuyennganh\tests\bin\debug\net8.0\thumua.tests.dll" id="ab180b8c-50ad-ee82-347b-7aaaf123aede">
+      <Execution id="5eb0fbb0-6b8a-449e-99e8-d775d109578c" />
+      <TestMethod codeBase="D:\Đồ Án Chuyên Ngành\DoAnChuyenNganh\Tests\bin\Debug\net8.0\ThuMua.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ThuMua.Tests.PhienXacThucTests" name="FR08_OTP_khoa_sau_nam_lan_sai" />
+    </UnitTest>
+    <UnitTest name="ThuMua.Tests.PhienXacThucTests.FR08_gioi_han_gui_email_va_khoi_phuc_sau_nam_phut" storage="d:\đồ án chuyên ngành\doanchuyennganh\tests\bin\debug\net8.0\thumua.tests.dll" id="f1f64bc2-600b-1d6b-8901-a2b1f3ee3171">
+      <Execution id="3fbfc223-e076-4209-8705-cd3b7a3edc93" />
+      <TestMethod codeBase="D:\Đồ Án Chuyên Ngành\DoAnChuyenNganh\Tests\bin\Debug\net8.0\ThuMua.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ThuMua.Tests.PhienXacThucTests" name="FR08_gioi_han_gui_email_va_khoi_phuc_sau_nam_phut" />
+    </UnitTest>
+    <UnitTest name="ThuMua.Tests.PhienXacThucTests.FR08_bang_chung_da_xac_thuc_het_han_sau_hai_phut" storage="d:\đồ án chuyên ngành\doanchuyennganh\tests\bin\debug\net8.0\thumua.tests.dll" id="895fc22e-7294-8395-f4d0-54875c92786d">
+      <Execution id="e4ddfcb7-4867-4588-aa61-54c39ab6dfc8" />
+      <TestMethod codeBase="D:\Đồ Án Chuyên Ngành\DoAnChuyenNganh\Tests\bin\Debug\net8.0\ThuMua.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ThuMua.Tests.PhienXacThucTests" name="FR08_bang_chung_da_xac_thuc_het_han_sau_hai_phut" />
+    </UnitTest>
+    <UnitTest name="ThuMua.Tests.PhienXacThucTests.FR08_ma_khong_dung_cho_tai_khoan_phien_hay_chung_tu_khac(u: &quot;u1&quot;, s: &quot;session1&quot;, stamp: &quot;stamp1&quot;, hash: &quot;DonHang-1-v1&quot;)" storage="d:\đồ án chuyên ngành\doanchuyennganh\tests\bin\debug\net8.0\thumua.tests.dll" id="fa3af109-5c25-b556-b95d-a27e405e7e31">
+      <Execution id="dc49783f-fe60-424e-9c10-0f99da669b4f" />
+      <TestMethod codeBase="D:\Đồ Án Chuyên Ngành\DoAnChuyenNganh\Tests\bin\Debug\net8.0\ThuMua.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ThuMua.Tests.PhienXacThucTests" name="FR08_ma_khong_dung_cho_tai_khoan_phien_hay_chung_tu_khac" />
+    </UnitTest>
+    <UnitTest name="ThuMua.Tests.PhienXacThucTests.FR08_ma_khong_dung_cho_tai_khoan_phien_hay_chung_tu_khac(u: &quot;u1&quot;, s: &quot;session2&quot;, stamp: &quot;stamp1&quot;, hash: &quot;YeuCau-1-v1&quot;)" storage="d:\đồ án chuyên ngành\doanchuyennganh\tests\bin\debug\net8.0\thumua.tests.dll" id="03e8aa8e-9e0f-dec7-09e2-48cb0e80cbc5">
+      <Execution id="15aefaab-41ae-4afe-976e-9e64670ee22d" />
+      <TestMethod codeBase="D:\Đồ Án Chuyên Ngành\DoAnChuyenNganh\Tests\bin\Debug\net8.0\ThuMua.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ThuMua.Tests.PhienXacThucTests" name="FR08_ma_khong_dung_cho_tai_khoan_phien_hay_chung_tu_khac" />
+    </UnitTest>
+    <UnitTest name="ThuMua.Tests.PhienXacThucTests.FR08_ma_xac_minh_sat_han_van_duoc_hai_phut_de_duyet" storage="d:\đồ án chuyên ngành\doanchuyennganh\tests\bin\debug\net8.0\thumua.tests.dll" id="0ff7a77a-b815-3594-b9e0-a67ea71e24e3">
+      <Execution id="8d97c7a7-e370-4e8a-99bc-68dd7b82d7a0" />
+      <TestMethod codeBase="D:\Đồ Án Chuyên Ngành\DoAnChuyenNganh\Tests\bin\Debug\net8.0\ThuMua.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ThuMua.Tests.PhienXacThucTests" name="FR08_ma_xac_minh_sat_han_van_duoc_hai_phut_de_duyet" />
+    </UnitTest>
+    <UnitTest name="ThuMua.Tests.PhienXacThucTests.FR08_ma_cu_mat_hieu_luc_khi_gui_ma_moi" storage="d:\đồ án chuyên ngành\doanchuyennganh\tests\bin\debug\net8.0\thumua.tests.dll" id="bdefff92-8dbb-702d-0d1d-8f4a06eae16b">
+      <Execution id="9e67b886-1d88-4a94-be45-f4a9af935f97" />
+      <TestMethod codeBase="D:\Đồ Án Chuyên Ngành\DoAnChuyenNganh\Tests\bin\Debug\net8.0\ThuMua.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ThuMua.Tests.PhienXacThucTests" name="FR08_ma_cu_mat_hieu_luc_khi_gui_ma_moi" />
+    </UnitTest>
+    <UnitTest name="ThuMua.Tests.PhienXacThucTests.FR08_OTP_het_han_sau_nam_phut" storage="d:\đồ án chuyên ngành\doanchuyennganh\tests\bin\debug\net8.0\thumua.tests.dll" id="59b4dde5-c7e2-387e-a431-d76f7ca00bd7">
+      <Execution id="d3defcb0-ffb7-489f-975c-0330ed7d66d3" />
+      <TestMethod codeBase="D:\Đồ Án Chuyên Ngành\DoAnChuyenNganh\Tests\bin\Debug\net8.0\ThuMua.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ThuMua.Tests.PhienXacThucTests" name="FR08_OTP_het_han_sau_nam_phut" />
+    </UnitTest>
+    <UnitTest name="ThuMua.Tests.PhienXacThucTests.FR08_duyet_dong_thoi_chi_mot_yeu_cau_duoc_nhan_bang_chung" storage="d:\đồ án chuyên ngành\doanchuyennganh\tests\bin\debug\net8.0\thumua.tests.dll" id="72f3b12b-5402-bfda-df32-fc1a70f72eb9">
+      <Execution id="70e0391b-0d43-4eaa-a4ff-b7a75d0c4f4e" />
+      <TestMethod codeBase="D:\Đồ Án Chuyên Ngành\DoAnChuyenNganh\Tests\bin\Debug\net8.0\ThuMua.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ThuMua.Tests.PhienXacThucTests" name="FR08_duyet_dong_thoi_chi_mot_yeu_cau_duoc_nhan_bang_chung" />
+    </UnitTest>
+    <UnitTest name="ThuMua.Tests.PhienXacThucTests.FR08_OTP_dung_chi_duoc_dung_mot_lan" storage="d:\đồ án chuyên ngành\doanchuyennganh\tests\bin\debug\net8.0\thumua.tests.dll" id="813b7b9f-d2ea-fb3f-3856-7d81d1771c85">
+      <Execution id="04b6ebdd-a0b3-4f7c-bb84-1a5f96832f00" />
+      <TestMethod codeBase="D:\Đồ Án Chuyên Ngành\DoAnChuyenNganh\Tests\bin\Debug\net8.0\ThuMua.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ThuMua.Tests.PhienXacThucTests" name="FR08_OTP_dung_chi_duoc_dung_mot_lan" />
+    </UnitTest>
+    <UnitTest name="ThuMua.Tests.PhienXacThucTests.FR08_dang_ky_thiet_bi_khong_phai_bang_chung_phe_duyet" storage="d:\đồ án chuyên ngành\doanchuyennganh\tests\bin\debug\net8.0\thumua.tests.dll" id="f73027e1-3e14-86e3-2fbf-675e0272bfa4">
+      <Execution id="eb26f597-c4db-48ff-b66e-a76287d53478" />
+      <TestMethod codeBase="D:\Đồ Án Chuyên Ngành\DoAnChuyenNganh\Tests\bin\Debug\net8.0\ThuMua.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ThuMua.Tests.PhienXacThucTests" name="FR08_dang_ky_thiet_bi_khong_phai_bang_chung_phe_duyet" />
+    </UnitTest>
+    <UnitTest name="ThuMua.Tests.PhienXacThucTests.FR08_passkey_khong_hoi_sinh_phien_het_han_trong_luc_kiem_tra" storage="d:\đồ án chuyên ngành\doanchuyennganh\tests\bin\debug\net8.0\thumua.tests.dll" id="a270802b-5a90-5872-9350-bd9a6c4d57c2">
+      <Execution id="1d59ff40-114d-45fd-bb71-0a9982e1aadc" />
+      <TestMethod codeBase="D:\Đồ Án Chuyên Ngành\DoAnChuyenNganh\Tests\bin\Debug\net8.0\ThuMua.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ThuMua.Tests.PhienXacThucTests" name="FR08_passkey_khong_hoi_sinh_phien_het_han_trong_luc_kiem_tra" />
+    </UnitTest>
+    <UnitTest name="ThuMua.Tests.PhienXacThucTests.FR08_ma_khong_dung_cho_tai_khoan_phien_hay_chung_tu_khac(u: &quot;u2&quot;, s: &quot;session1&quot;, stamp: &quot;stamp1&quot;, hash: &quot;YeuCau-1-v1&quot;)" storage="d:\đồ án chuyên ngành\doanchuyennganh\tests\bin\debug\net8.0\thumua.tests.dll" id="7e7e79e4-dc41-b995-ae19-70f101ce5434">
+      <Execution id="792947a3-d812-4350-8d9f-25683f3269ff" />
+      <TestMethod codeBase="D:\Đồ Án Chuyên Ngành\DoAnChuyenNganh\Tests\bin\Debug\net8.0\ThuMua.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="ThuMua.Tests.PhienXacThucTests" name="FR08_ma_khong_dung_cho_tai_khoan_phien_hay_chung_tu_khac" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="ab180b8c-50ad-ee82-347b-7aaaf123aede" executionId="5eb0fbb0-6b8a-449e-99e8-d775d109578c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0ff7a77a-b815-3594-b9e0-a67ea71e24e3" executionId="8d97c7a7-e370-4e8a-99bc-68dd7b82d7a0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f73027e1-3e14-86e3-2fbf-675e0272bfa4" executionId="eb26f597-c4db-48ff-b66e-a76287d53478" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="bdefff92-8dbb-702d-0d1d-8f4a06eae16b" executionId="9e67b886-1d88-4a94-be45-f4a9af935f97" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f1f64bc2-600b-1d6b-8901-a2b1f3ee3171" executionId="3fbfc223-e076-4209-8705-cd3b7a3edc93" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="03e8aa8e-9e0f-dec7-09e2-48cb0e80cbc5" executionId="15aefaab-41ae-4afe-976e-9e64670ee22d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="db169192-f804-5b5e-4d89-ffb1d09c800c" executionId="dcedadc5-bd55-4282-9118-c04dcb6fe236" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f06ce033-2228-9c27-4791-a7902ca73b91" executionId="016ce273-41e2-484f-8480-d85df3c92705" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="59b4dde5-c7e2-387e-a431-d76f7ca00bd7" executionId="d3defcb0-ffb7-489f-975c-0330ed7d66d3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7e7e79e4-dc41-b995-ae19-70f101ce5434" executionId="792947a3-d812-4350-8d9f-25683f3269ff" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="fa3af109-5c25-b556-b95d-a27e405e7e31" executionId="dc49783f-fe60-424e-9c10-0f99da669b4f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="895fc22e-7294-8395-f4d0-54875c92786d" executionId="e4ddfcb7-4867-4588-aa61-54c39ab6dfc8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a270802b-5a90-5872-9350-bd9a6c4d57c2" executionId="1d59ff40-114d-45fd-bb71-0a9982e1aadc" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3c2acf4e-ada7-ff22-0f64-0dfbaffc4068" executionId="7f57edcf-746d-4ab7-a066-175fe1cbade6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="72f3b12b-5402-bfda-df32-fc1a70f72eb9" executionId="70e0391b-0d43-4eaa-a4ff-b7a75d0c4f4e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="813b7b9f-d2ea-fb3f-3856-7d81d1771c85" executionId="04b6ebdd-a0b3-4f7c-bb84-1a5f96832f00" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="16" executed="16" passed="16" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 8.0.25)&#xD;
+[xUnit.net 00:00:00.28]   Discovering: ThuMua.Tests&#xD;
+[xUnit.net 00:00:00.45]   Discovered:  ThuMua.Tests&#xD;
+[xUnit.net 00:00:00.46]   Starting:    ThuMua.Tests&#xD;
+[xUnit.net 00:00:00.65]   Finished:    ThuMua.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

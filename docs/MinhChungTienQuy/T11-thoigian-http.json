@@ -1,0 +1,29 @@
+{
+  "May": "LAPTOP-2M0DQDG7",
+  "Database": "ThuMuaVatTuKhachSan_Test_KiemThu_262e1c87fff340f88680c96f90255244",
+  "SoDon": 32,
+  "Tai": "1 ng\u01B0\u1EDDi d\u00F9ng tu\u1EA7n t\u1EF1; TestServer \u002B SQL Server localhost; kh\u00F4ng ph\u1EA3i tr\u00ECnh duy\u1EC7t hay nghi\u00EAn c\u1EE9u ng\u01B0\u1EDDi d\u00F9ng",
+  "DuLieu": [
+    {
+      "Route": "/TrangChu/DanhSach",
+      "SoLan": 15,
+      "TrungViMs": 121.8389,
+      "P95Ms": 206.8081,
+      "LonNhatMs": 206.8081
+    },
+    {
+      "Route": "/DonDatHang/DanhSach?trang=1",
+      "SoLan": 15,
+      "TrungViMs": 11.0043,
+      "P95Ms": 17.186,
+      "LonNhatMs": 17.186
+    },
+    {
+      "Route": "/TraCuu/DanhSach?tuKhoa=KT",
+      "SoLan": 15,
+      "TrungViMs": 13.1889,
+      "P95Ms": 16.7152,
+      "LonNhatMs": 16.7152
+    }
+  ]
+}

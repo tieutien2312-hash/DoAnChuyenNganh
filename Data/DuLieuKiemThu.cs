@@ -6,7 +6,9 @@ namespace DAChuyenNganh.Data;
 
 public static class DuLieuKiemThu
 {
-    public const string MatKhau = "ThuMua@Test2026!";
+    // Giá trị chỉ tồn tại trong tiến trình; bản demo CLI bắt buộc có cấu hình riêng.
+    public static string MatKhau { get; } = Environment.GetEnvironmentVariable("Demo__MatKhau")
+        ?? Convert.ToHexString(System.Security.Cryptography.RandomNumberGenerator.GetBytes(24))+"aA1!";
     public static readonly (string Ma,string Ten,string VaiTro)[] TaiKhoan =
     [
         ("admin","Quản trị viên",VaiTroHeThong.QuanTriVien),
@@ -25,18 +27,18 @@ public static class DuLieuKiemThu
             throw new InvalidOperationException("Dữ liệu mẫu chỉ được thêm vào CSDL có tên chứa KiemThu. Không dùng CSDL thật.");
     }
 
-    public static async Task TaoAsync(QuanLyThuMuaDbContext db,UserManager<NguoiDung> users,RoleManager<IdentityRole> roles)
+    public static async Task TaoAsync(QuanLyThuMuaDbContext db,UserManager<NguoiDung> users,RoleManager<IdentityRole> roles,string? matKhau=null)
     {
         KiemTraCoSoDuLieu(db);
         await KhoiTaoDuLieu.TaoVaiTroAsync(roles);
         var ids=new Dictionary<string,string>();
         foreach(var (ma,ten,vaiTro) in TaiKhoan)
         {
-            var user=await users.FindByIdAsync("kt-"+ma);
+            var user=await users.FindByEmailAsync(ma+"@khachsan.test");
             if(user is null)
             {
                 user=new NguoiDung {Id="kt-"+ma,Email=ma+"@khachsan.test",UserName=ma+"@khachsan.test",HoTen=ten,EmailConfirmed=true,DangHoatDong=true};
-                var result=await users.CreateAsync(user,MatKhau);
+                var result=await users.CreateAsync(user,matKhau??MatKhau);
                 if(!result.Succeeded)throw new InvalidOperationException(string.Join("; ",result.Errors.Select(x=>x.Description)));
                 var roleResult=await users.AddToRoleAsync(user,vaiTro);
                 if(!roleResult.Succeeded)throw new InvalidOperationException("Không gán được vai trò kiểm thử.");
@@ -53,6 +55,7 @@ public static class DuLieuKiemThu
         var departments=new[] {"Buồng phòng","Nhà hàng","Kỹ thuật"}.Select((ten,i)=>new BoPhan {MaBoPhan="KT-BP-"+(i+1),TenBoPhan=ten}).ToArray();
         var groups=new[] {"Đồ vải khách sạn","Vật tư vệ sinh","Thiết bị vận hành"}.Select((ten,i)=>new DanhMucVatTu {MaDanhMuc="KT-NHOM-"+(i+1),TenDanhMuc=ten}).ToArray();
         db.AddRange(departments);db.AddRange(groups);await db.SaveChangesAsync();
+        var employee=await users.FindByIdAsync(ids["nhanvien"]);if(employee is not null && employee.BoPhanId is null){employee.BoPhanId=departments[0].Id;await db.SaveChangesAsync();}
         var items=new[]
         {
             new VatTu {MaVatTu="KT-VT-01",TenVatTu="Khăn tắm cotton 70 × 140 cm",DonViTinh="Cái",DanhMucVatTuId=groups[0].Id},
@@ -123,7 +126,7 @@ public static class DuLieuKiemThu
         db.Add(request);await db.SaveChangesAsync();
         var quote=new BaoGia {SoBaoGia="KT-BG-DH-08",YeuCauMuaId=request.Id,NhaCungCapId=supplier.Id,NgayBaoGia=day,NgayHetHan=day.AddDays(15),DuocChon=true,LyDoLuaChon="Đúng quy cách.",ChiTiet=[new ChiTietBaoGia {VatTuId=item.Id,SoLuong=20,DonGia=75000}]};
         db.Add(quote);await db.SaveChangesAsync();
-        var order=new DonDatHang {SoDonDatHang="KT-DDH-08",YeuCauMuaId=request.Id,BaoGiaId=quote.Id,NhaCungCapId=supplier.Id,NguoiTaoId="kt-thumua",TrangThai="DaGiaoDu",TongTien=1500000,ChiTiet=[new ChiTietDonDatHang {VatTuId=item.Id,SoLuong=20,DonGia=75000}]};
+        var order=new DonDatHang {SoDonDatHang="KT-DDH-08",YeuCauMuaId=request.Id,BaoGiaId=quote.Id,NhaCungCapId=supplier.Id,NguoiTaoId="kt-thumua",TrangThai="DaGiaoMotPhan",TongTien=1500000,ChiTiet=[new ChiTietDonDatHang {VatTuId=item.Id,SoLuong=20,DonGia=75000}]};
         db.Add(order);await db.SaveChangesAsync();var line=order.ChiTiet.Single();
         db.Add(new PhieuNhapHang {SoPhieuNhap="KT-PN-08",DonDatHangId=order.Id,NguoiNhanId="kt-kho",NgayNhap=day,ChiTiet=[new ChiTietPhieuNhap {ChiTietDonDatHangId=line.Id,SoLuongThucNhan=20,SoLuongHong=2,TinhTrang="18 đạt, 2 hỏng"}]});
         db.Add(new HoaDonMuaHang {SoHoaDon="KT-HD-08",DonDatHangId=order.Id,NhaCungCapId=supplier.Id,NgayHoaDon=day,HanThanhToan=day.AddDays(10),TongTien=1500000,TrangThai="ChoDoiChieu",ChiTiet=[new ChiTietHoaDonMuaHang {ChiTietDonDatHangId=line.Id,SoLuong=20,DonGia=75000}]});

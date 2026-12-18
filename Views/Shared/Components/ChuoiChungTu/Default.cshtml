@@ -1,0 +1,2 @@
+@model List<DAChuyenNganh.Models.ViewModels.MatXich>
+<section class="content-card mb-3 document-chain" aria-label="Chuỗi chứng từ liên quan"><h2 class="h6">Chuỗi chứng từ</h2><div class="d-flex flex-wrap gap-2">@foreach(var x in Model){<div class="chain-item"><small>@x.Buoc</small>@if(x.Url is not null){<a href="@x.Url">@x.So</a>}else{<strong>@x.So</strong>}</div>}</div></section>

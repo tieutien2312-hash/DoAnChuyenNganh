@@ -101,8 +101,18 @@ public sealed class ToanVenDuLieuTests(WebFixture f) : IClassFixture<WebFixture>
             Assert.Contains(schema["KhoaNgoai"],r=>r["BangCon"]?.ToString()==child && r["BangCha"]?.ToString()==parent);
         Assert.Contains(schema["CHECK"],r=>r["Ten"]?.ToString()=="CK_GiaoDichThanhToan_SoTien");
         Assert.Contains(schema["ChiMuc"],r=>r["Bang"]?.ToString()=="CongNoPhaiTra" && r["Cot"]?.ToString()=="HoaDonMuaHangId" && Equals(r["DuyNhat"],true));
+        var rounding=await f.Db(async db=>{
+            var rows=new List<object>();
+            foreach(var (qty,price) in new[]{(0.005m,1.00m),(1.255m,1.00m),(2.345m,1.25m)}){
+                var qtyParam=new SqlParameter("@sl",System.Data.SqlDbType.Decimal){Precision=18,Scale=3,Value=qty};
+                var priceParam=new SqlParameter("@gia",System.Data.SqlDbType.Decimal){Precision=18,Scale=2,Value=price};
+                var sql=await db.Database.SqlQueryRaw<decimal>("SELECT CAST(ROUND(@sl*@gia,2) AS decimal(18,2)) AS [Value]",qtyParam,priceParam).SingleAsync();
+                var csharp=DAChuyenNganh.Services.QuyUoc.ThanhTien(qty,price);Assert.Equal(csharp,sql);rows.Add(new{SoLuong=qty,DonGia=price,CSharp=csharp,SQL=sql});
+            }return rows;
+        });
         var folder=Path.Combine(BaoCaoFixture.Root,"TestResults");Directory.CreateDirectory(folder);
         await File.WriteAllTextAsync(Path.Combine(folder,"LuocDoSQL.json"),JsonSerializer.Serialize(schema,new JsonSerializerOptions {WriteIndented=true}));
+        await File.WriteAllTextAsync(Path.Combine(folder,"LamTronSQL.json"),JsonSerializer.Serialize(rounding,new JsonSerializerOptions {WriteIndented=true}));
     }
     [Fact] public async Task DATA_SCRIPT_SQL_tao_CSDL_moi_va_chay_lai_an_toan()
     {
@@ -130,9 +140,8 @@ public sealed class ToanVenDuLieuTests(WebFixture f) : IClassFixture<WebFixture>
         {
             if(made && name.StartsWith("ThuMua_KiemThu_Script_",StringComparison.Ordinal))
             {
-                SqlConnection.ClearAllPools();builder.InitialCatalog=name;
-                await using var cleanup=new QuanLyThuMuaDbContext(new DbContextOptionsBuilder<QuanLyThuMuaDbContext>().UseSqlServer(builder.ConnectionString).Options);
-                Assert.Equal(name,cleanup.Database.GetDbConnection().Database);await cleanup.Database.EnsureDeletedAsync();
+                // Giữ database riêng của ca script để có thể mở SSMS kiểm tra.
+                Assert.StartsWith("ThuMua_KiemThu_Script_",name);
             }
         }
     }

@@ -22,6 +22,8 @@ public class BaoGiaFormViewModel
 
     [Range(0, 3650, ErrorMessage = "Thời gian giao không hợp lệ.")]
     public int? ThoiGianGiaoHangNgay { get; set; }
+    [StringLength(300)] public string? DieuKienThanhToan { get; set; }
+    [StringLength(300)] public string? DieuKienGiaoNhan { get; set; }
 
     public List<ChiTietBaoGiaInputViewModel> ChiTiet { get; set; } = [];
     public List<SelectListItem> NhaCungCap { get; set; } = [];

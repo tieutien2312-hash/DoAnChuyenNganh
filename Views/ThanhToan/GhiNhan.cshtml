@@ -10,7 +10,8 @@
         <dt class="col-sm-3">Số dư hiện tại</dt><dd class="col-sm-9 fw-bold">@Model.ConNo.ToString("N0", HienThi.VanHoa) ₫</dd>
     </dl>
     <hr />
-    <form asp-action="GhiNhan" method="post" class="row g-3">
+    <form asp-action="GhiNhan" method="post" class="row g-3" data-confirm="Xác nhận ghi nhận khoản thanh toán này?">
+        <input asp-for="KhoaYeuCau" type="hidden" />
         <input asp-for="CongNoPhaiTraId" type="hidden" />
         <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
         <div class="col-md-6">

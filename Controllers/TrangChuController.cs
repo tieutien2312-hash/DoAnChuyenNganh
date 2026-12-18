@@ -4,6 +4,7 @@ using DAChuyenNganh.Models.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using DAChuyenNganh.Services;
 
 namespace DAChuyenNganh.Controllers;
 
@@ -17,8 +18,13 @@ public class TrangChuController : Controller
         _coSoDuLieu = coSoDuLieu;
     }
 
-    public async Task<IActionResult> DanhSach()
+    public async Task<IActionResult> DanhSach(DateTime? tuNgay=null,DateTime? denNgay=null)
     {
+        if(User.IsInRole(VaiTroHeThong.QuanLyKhachSan) || User.IsInRole(VaiTroHeThong.KeToan)) {
+            var to=denNgay?.Date??QuyUoc.HomNay;var first=new DateTime(to.Year,to.Month,1);var from=tuNgay?.Date??first.AddMonths(-Math.Min(5,(first.Year-1)*12+first.Month-1));
+            if(from>to || (to-from).TotalDays>366) {TempData["Loi"]="Chọn khoảng ngày đúng thứ tự, tối đa 366 ngày.";to=QuyUoc.HomNay;from=new DateTime(to.Year,to.Month,1).AddMonths(-5);}
+            return View("DieuHanh",await HttpContext.RequestServices.GetRequiredService<DieuHanhService>().LayAsync(from,to));
+        }
         var moHinh = new TrangChuViewModel();
         var laQuanTriVien = User.IsInRole(VaiTroHeThong.QuanTriVien);
         var laNhanVienThuMua = User.IsInRole(VaiTroHeThong.NhanVienThuMua);

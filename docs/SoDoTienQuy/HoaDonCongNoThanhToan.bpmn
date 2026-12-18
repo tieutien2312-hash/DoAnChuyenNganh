@@ -1,0 +1,212 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Def_HoaDonCongNoThanhToan" targetNamespace="urn:nhom6:tienquy:20261217" exporter="Nhom6" exporterVersion="20261217">
+  <bpmn:process id="HoaDonCongNoThanhToan" name="Hóa đơn, đối chiếu và thanh toán" isExecutable="false">
+    <bpmn:documentation>Mô hình đề xuất đồng bộ bản triển khai 17/12/2026; không phải khảo sát doanh nghiệp thật. Các quyết định lưu bằng transaction và được kiểm tra lại phía server.</bpmn:documentation>
+    <bpmn:laneSet id="HoaDonCongNoThanhToan_lanes">
+      <bpmn:lane id="HoaDonCongNoThanhToan_lane_0" name="Kế toán">
+        <bpmn:flowNodeRef>hd_start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>hd_nhap</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>hd_xem</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>hd_sai</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>hd_tra</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="HoaDonCongNoThanhToan_lane_1" name="Hệ thống">
+        <bpmn:flowNodeRef>hd_lock</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>hd_gate</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>hd_no</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>hd_khoa</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>hd_du</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="HoaDonCongNoThanhToan_lane_2" name="Quản lý">
+        <bpmn:flowNodeRef>hd_bc</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>hd_end</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="hd_start" name="NCC gửi hóa đơn">
+      <bpmn:outgoing>HoaDonCongNoThanhToan_f0</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="hd_nhap" name="Nhập tổng kê khai và dòng">
+      <bpmn:incoming>HoaDonCongNoThanhToan_f0</bpmn:incoming>
+      <bpmn:outgoing>HoaDonCongNoThanhToan_f1</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="hd_xem" name="Xem đối chiếu ba bên">
+      <bpmn:incoming>HoaDonCongNoThanhToan_f1</bpmn:incoming>
+      <bpmn:outgoing>HoaDonCongNoThanhToan_f2</bpmn:outgoing>
+      <bpmn:incoming>HoaDonCongNoThanhToan_f5</bpmn:incoming>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="hd_lock" name="Khóa đơn, đọc lại khả dụng từng dòng">
+      <bpmn:incoming>HoaDonCongNoThanhToan_f2</bpmn:incoming>
+      <bpmn:outgoing>HoaDonCongNoThanhToan_f3</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="hd_gate" name="Đúng nguồn, giá, lượng, tổng?">
+      <bpmn:incoming>HoaDonCongNoThanhToan_f3</bpmn:incoming>
+      <bpmn:outgoing>HoaDonCongNoThanhToan_f4</bpmn:outgoing>
+      <bpmn:outgoing>HoaDonCongNoThanhToan_f6</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="hd_sai" name="Lưu sai; sửa/hủy/thay thế hoặc chờ kho bù">
+      <bpmn:incoming>HoaDonCongNoThanhToan_f4</bpmn:incoming>
+      <bpmn:outgoing>HoaDonCongNoThanhToan_f5</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="hd_no" name="Ghi kết quả, một nợ và audit; commit">
+      <bpmn:incoming>HoaDonCongNoThanhToan_f6</bpmn:incoming>
+      <bpmn:outgoing>HoaDonCongNoThanhToan_f7</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="hd_tra" name="Ghi nhận từng lần trả">
+      <bpmn:incoming>HoaDonCongNoThanhToan_f7</bpmn:incoming>
+      <bpmn:outgoing>HoaDonCongNoThanhToan_f8</bpmn:outgoing>
+      <bpmn:incoming>HoaDonCongNoThanhToan_f10</bpmn:incoming>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="hd_khoa" name="Khóa nợ; kiểm số dư, mã/nonce; ghi audit">
+      <bpmn:incoming>HoaDonCongNoThanhToan_f8</bpmn:incoming>
+      <bpmn:outgoing>HoaDonCongNoThanhToan_f9</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="hd_du" name="Còn nợ?">
+      <bpmn:incoming>HoaDonCongNoThanhToan_f9</bpmn:incoming>
+      <bpmn:outgoing>HoaDonCongNoThanhToan_f10</bpmn:outgoing>
+      <bpmn:outgoing>HoaDonCongNoThanhToan_f11</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="hd_bc" name="Theo dõi báo cáo, cảnh báo và nguồn">
+      <bpmn:incoming>HoaDonCongNoThanhToan_f11</bpmn:incoming>
+      <bpmn:outgoing>HoaDonCongNoThanhToan_f12</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="hd_end" name="Tất toán">
+      <bpmn:incoming>HoaDonCongNoThanhToan_f12</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="HoaDonCongNoThanhToan_f0" sourceRef="hd_start" targetRef="hd_nhap" />
+    <bpmn:sequenceFlow id="HoaDonCongNoThanhToan_f1" sourceRef="hd_nhap" targetRef="hd_xem" />
+    <bpmn:sequenceFlow id="HoaDonCongNoThanhToan_f2" sourceRef="hd_xem" targetRef="hd_lock" name="Xác nhận" />
+    <bpmn:sequenceFlow id="HoaDonCongNoThanhToan_f3" sourceRef="hd_lock" targetRef="hd_gate" />
+    <bpmn:sequenceFlow id="HoaDonCongNoThanhToan_f4" sourceRef="hd_gate" targetRef="hd_sai" name="Sai; không có nợ" />
+    <bpmn:sequenceFlow id="HoaDonCongNoThanhToan_f5" sourceRef="hd_sai" targetRef="hd_xem" name="Chủ động đối chiếu lại" />
+    <bpmn:sequenceFlow id="HoaDonCongNoThanhToan_f6" sourceRef="hd_gate" targetRef="hd_no" name="Hợp lệ" />
+    <bpmn:sequenceFlow id="HoaDonCongNoThanhToan_f7" sourceRef="hd_no" targetRef="hd_tra" />
+    <bpmn:sequenceFlow id="HoaDonCongNoThanhToan_f8" sourceRef="hd_tra" targetRef="hd_khoa" />
+    <bpmn:sequenceFlow id="HoaDonCongNoThanhToan_f9" sourceRef="hd_khoa" targetRef="hd_du" name="Commit; lỗi rollback" />
+    <bpmn:sequenceFlow id="HoaDonCongNoThanhToan_f10" sourceRef="hd_du" targetRef="hd_tra" name="Có" />
+    <bpmn:sequenceFlow id="HoaDonCongNoThanhToan_f11" sourceRef="hd_du" targetRef="hd_bc" name="Không" />
+    <bpmn:sequenceFlow id="HoaDonCongNoThanhToan_f12" sourceRef="hd_bc" targetRef="hd_end" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="HoaDonCongNoThanhToan_diagram">
+    <bpmndi:BPMNPlane id="HoaDonCongNoThanhToan_plane" bpmnElement="HoaDonCongNoThanhToan">
+      <bpmndi:BPMNShape id="HoaDonCongNoThanhToan_lane_shape0" bpmnElement="HoaDonCongNoThanhToan_lane_0" isHorizontal="true">
+        <dc:Bounds x="20" y="30" width="2086" height="165" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="HoaDonCongNoThanhToan_lane_shape1" bpmnElement="HoaDonCongNoThanhToan_lane_1" isHorizontal="true">
+        <dc:Bounds x="20" y="195" width="2086" height="165" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="HoaDonCongNoThanhToan_lane_shape2" bpmnElement="HoaDonCongNoThanhToan_lane_2" isHorizontal="true">
+        <dc:Bounds x="20" y="360" width="2086" height="165" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="hd_start_shape" bpmnElement="hd_start">
+        <dc:Bounds x="90" y="70" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="hd_nhap_shape" bpmnElement="hd_nhap">
+        <dc:Bounds x="280" y="70" width="146" height="68" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="hd_xem_shape" bpmnElement="hd_xem">
+        <dc:Bounds x="470" y="70" width="146" height="68" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="hd_lock_shape" bpmnElement="hd_lock">
+        <dc:Bounds x="660" y="235" width="146" height="68" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="hd_gate_shape" bpmnElement="hd_gate">
+        <dc:Bounds x="850" y="235" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="hd_sai_shape" bpmnElement="hd_sai">
+        <dc:Bounds x="1040" y="70" width="146" height="68" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="hd_no_shape" bpmnElement="hd_no">
+        <dc:Bounds x="1040" y="235" width="146" height="68" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="hd_tra_shape" bpmnElement="hd_tra">
+        <dc:Bounds x="1230" y="70" width="146" height="68" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="hd_khoa_shape" bpmnElement="hd_khoa">
+        <dc:Bounds x="1420" y="235" width="146" height="68" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="hd_du_shape" bpmnElement="hd_du">
+        <dc:Bounds x="1610" y="235" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="hd_bc_shape" bpmnElement="hd_bc">
+        <dc:Bounds x="1800" y="400" width="146" height="68" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="hd_end_shape" bpmnElement="hd_end">
+        <dc:Bounds x="1990" y="400" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="HoaDonCongNoThanhToan_edge0" bpmnElement="HoaDonCongNoThanhToan_f0">
+        <di:waypoint x="126" y="88.0" />
+        <di:waypoint x="305" y="88.0" />
+        <di:waypoint x="305" y="104.0" />
+        <di:waypoint x="280" y="104.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="HoaDonCongNoThanhToan_edge1" bpmnElement="HoaDonCongNoThanhToan_f1">
+        <di:waypoint x="426" y="104.0" />
+        <di:waypoint x="470" y="104.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="HoaDonCongNoThanhToan_edge2" bpmnElement="HoaDonCongNoThanhToan_f2">
+        <di:waypoint x="616" y="104.0" />
+        <di:waypoint x="685" y="104.0" />
+        <di:waypoint x="685" y="269.0" />
+        <di:waypoint x="660" y="269.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="HoaDonCongNoThanhToan_edge3" bpmnElement="HoaDonCongNoThanhToan_f3">
+        <di:waypoint x="806" y="269.0" />
+        <di:waypoint x="875" y="269.0" />
+        <di:waypoint x="875" y="260.0" />
+        <di:waypoint x="850" y="260.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="HoaDonCongNoThanhToan_edge4" bpmnElement="HoaDonCongNoThanhToan_f4">
+        <di:waypoint x="900" y="260.0" />
+        <di:waypoint x="1065" y="260.0" />
+        <di:waypoint x="1065" y="104.0" />
+        <di:waypoint x="1040" y="104.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="HoaDonCongNoThanhToan_edge5" bpmnElement="HoaDonCongNoThanhToan_f5">
+        <di:waypoint x="1186" y="104.0" />
+        <di:waypoint x="470" y="104.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="HoaDonCongNoThanhToan_edge6" bpmnElement="HoaDonCongNoThanhToan_f6">
+        <di:waypoint x="900" y="260.0" />
+        <di:waypoint x="1065" y="260.0" />
+        <di:waypoint x="1065" y="269.0" />
+        <di:waypoint x="1040" y="269.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="HoaDonCongNoThanhToan_edge7" bpmnElement="HoaDonCongNoThanhToan_f7">
+        <di:waypoint x="1186" y="269.0" />
+        <di:waypoint x="1255" y="269.0" />
+        <di:waypoint x="1255" y="104.0" />
+        <di:waypoint x="1230" y="104.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="HoaDonCongNoThanhToan_edge8" bpmnElement="HoaDonCongNoThanhToan_f8">
+        <di:waypoint x="1376" y="104.0" />
+        <di:waypoint x="1445" y="104.0" />
+        <di:waypoint x="1445" y="269.0" />
+        <di:waypoint x="1420" y="269.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="HoaDonCongNoThanhToan_edge9" bpmnElement="HoaDonCongNoThanhToan_f9">
+        <di:waypoint x="1566" y="269.0" />
+        <di:waypoint x="1635" y="269.0" />
+        <di:waypoint x="1635" y="260.0" />
+        <di:waypoint x="1610" y="260.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="HoaDonCongNoThanhToan_edge10" bpmnElement="HoaDonCongNoThanhToan_f10">
+        <di:waypoint x="1660" y="260.0" />
+        <di:waypoint x="1685" y="260.0" />
+        <di:waypoint x="1685" y="104.0" />
+        <di:waypoint x="1230" y="104.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="HoaDonCongNoThanhToan_edge11" bpmnElement="HoaDonCongNoThanhToan_f11">
+        <di:waypoint x="1660" y="260.0" />
+        <di:waypoint x="1825" y="260.0" />
+        <di:waypoint x="1825" y="434.0" />
+        <di:waypoint x="1800" y="434.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="HoaDonCongNoThanhToan_edge12" bpmnElement="HoaDonCongNoThanhToan_f12">
+        <di:waypoint x="1946" y="434.0" />
+        <di:waypoint x="2015" y="434.0" />
+        <di:waypoint x="2015" y="418.0" />
+        <di:waypoint x="1990" y="418.0" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

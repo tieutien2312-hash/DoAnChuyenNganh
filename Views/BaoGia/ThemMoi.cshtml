@@ -36,6 +36,7 @@
         </div>
     </section>
     <section class="content-card">
+        <div class="row g-3 mb-3"><div class="col-md-6"><label asp-for="DieuKienThanhToan" class="form-label">Điều kiện thanh toán</label><input asp-for="DieuKienThanhToan" class="form-control" placeholder="Ví dụ: sau 30 ngày"/></div><div class="col-md-6"><label asp-for="DieuKienGiaoNhan" class="form-label">Điều kiện giao nhận</label><input asp-for="DieuKienGiaoNhan" class="form-control" placeholder="Quy cách, địa điểm, giao từng đợt…"/></div></div>
         <h2 class="h5 mb-3">Đơn giá theo yêu cầu</h2>
         <div asp-validation-for="ChiTiet" class="text-danger mb-2"></div>
         <div class="table-responsive">

@@ -1,0 +1,154 @@
+﻿Tên kiểm thử,Kết quả từ TRX,Thời gian,Ngày thực chạy
+"ThuMua.Tests.BaoCaoTests.FR03_FR19_bao_cao_chi_cho_dung_vai_tro(role: ""nhanvien"")",Passed,00:00:00.1394519,2026-12-17T22:54:16.6831165+07:00
+"ThuMua.Tests.ChucNangTests.FR04_FR19_cac_man_hinh_mo_duoc_voi_vai_tro_phu_hop(role: ""thumua"", route: ""/NhaCungCap/DanhSach"")",Passed,00:00:00.1707740,2026-12-17T22:54:28.8601188+07:00
+ThuMua.Tests.ToanVenDuLieuTests.DATA_TRANSACTION_rollback_khong_luu_nua_chung_tu,Passed,00:00:00.0388770,2026-12-17T22:54:20.8695342+07:00
+ThuMua.Tests.PhienXacThucTests.FR08_OTP_dung_chi_duoc_dung_mot_lan,Passed,00:00:00.0003473,2026-12-17T22:53:39.7972919+07:00
+ThuMua.Tests.ChucNangTests.FR08_chung_tu_thay_doi_phai_xac_thuc_lai,Passed,00:00:00.1606103,2026-12-17T22:54:26.8023866+07:00
+"ThuMua.Tests.ChucNangTests.FR01_bay_vai_tro_dang_nhap_va_mo_tong_quan(role: ""thumua"")",Passed,00:00:00.1389729,2026-12-17T22:54:25.8458285+07:00
+ThuMua.Tests.PhienXacThucTests.FR08_duyet_dong_thoi_chi_mot_yeu_cau_duoc_nhan_bang_chung,Passed,00:00:00.0092766,2026-12-17T22:53:39.7973818+07:00
+"ThuMua.Tests.ChucNangTests.FR04_FR19_cac_man_hinh_mo_duoc_voi_vai_tro_phu_hop(role: ""thumua"", route: ""/DanhMucVatTu/DanhSach"")",Passed,00:00:00.1650549,2026-12-17T22:54:27.4791298+07:00
+ThuMua.Tests.PhienXacThucTests.FR08_OTP_khoa_sau_nam_lan_sai,Passed,00:00:00.0005192,2026-12-17T22:53:39.7974437+07:00
+ThuMua.Tests.ChucNangTests.FR08_khong_dung_bang_chung_cua_chung_tu_khac,Passed,00:00:00.1627936,2026-12-17T22:54:38.2876964+07:00
+ThuMua.Tests.ChucNangTests.FR06_den_FR21_quy_trinh_xuyen_suot_bay_vai_tro_va_cac_khoa_ngoai,Passed,00:00:02.2948747,2026-12-17T22:54:33.8610587+07:00
+"ThuMua.Tests.PhienXacThucTests.FR08_ma_khong_dung_cho_tai_khoan_phien_hay_chung_tu_khac(u: ""u1"", s: ""session1"", stamp: ""stamp2"", hash: ""YeuCau-1-v1"")",Passed,00:00:00.0000530,2026-12-17T22:53:39.7502599+07:00
+"ThuMua.Tests.Tuan8Tests.T07_tien_ngay_va_ma_giao_dich_sai_khong_ghi(kind: ""ngaycu"")",Passed,00:00:00.5560105,2026-12-17T22:53:55.9962810+07:00
+"ThuMua.Tests.Tuan8Tests.T05_nhan_hang_sai_mien_khong_ghi_phieu(qty: ""1"", damaged: ""2"")",Passed,00:00:00.0380333,2026-12-17T22:53:49.9077411+07:00
+"ThuMua.Tests.BaoCaoTests.FR19_ngay_bien_va_du_lieu_sai_khong_loi_may_chu(query: ""?tuNgay=9999-12-01&denNgay=9999-12-31"")",Passed,00:00:00.4427896,2026-12-17T22:54:15.3044947+07:00
+ThuMua.Tests.ChucNangTests.FR06_FR07_huy_yeu_cau_nhap_giu_lich_su_va_khong_gui_lai,Passed,00:00:00.1752271,2026-12-17T22:54:38.7016176+07:00
+ThuMua.Tests.ChucNangTests.FR11_yeu_cau_chua_duyet_khong_lap_don,Passed,00:00:00.0946721,2026-12-17T22:54:37.8355962+07:00
+"ThuMua.Tests.ChucNangTests.FR04_FR19_cac_man_hinh_mo_duoc_voi_vai_tro_phu_hop(role: ""kho"", route: ""/NhapHang/DanhSach"")",Passed,00:00:00.1563860,2026-12-17T22:54:30.1854264+07:00
+"ThuMua.Tests.ChucNangTests.FR03_nhan_vien_khong_mo_chuc_nang_ngoai_quyen(route: ""/NhapHang/DanhSach"")",Passed,00:00:00.1262432,2026-12-17T22:54:34.7430825+07:00
+"ThuMua.Tests.ChucNangTests.FR01_bay_vai_tro_dang_nhap_va_mo_tong_quan(role: ""ketoan"")",Passed,00:00:00.4504049,2026-12-17T22:54:26.2966588+07:00
+ThuMua.Tests.ChucNangTests.FR19_chan_khoang_bao_cao_nguoc,Passed,00:00:00.3157479,2026-12-17T22:54:31.2013717+07:00
+ThuMua.Tests.ToanVenDuLieuTests.DATA_SCRIPT_SQL_tao_CSDL_moi_va_chay_lai_an_toan,Passed,00:00:01.1468403,2026-12-17T22:54:20.7966798+07:00
+ThuMua.Tests.ChucNangTests.FR08_admin_khong_thay_nguoi_phe_duyet,Passed,00:00:00.1175953,2026-12-17T22:54:37.6033404+07:00
+"ThuMua.Tests.ChucNangTests.FR04_FR19_cac_man_hinh_mo_duoc_voi_vai_tro_phu_hop(role: ""ketoan"", route: ""/CongNo/DanhSach"")",Passed,00:00:00.3158718,2026-12-17T22:54:29.5661288+07:00
+"ThuMua.Tests.Tuan8Tests.T05_nhan_hang_sai_mien_khong_ghi_phieu(qty: ""-1"", damaged: ""0"")",Passed,00:00:00.0680785,2026-12-17T22:53:49.7479542+07:00
+ThuMua.Tests.DienThoaiTests.MOBILE_PASSKEY_HTTPS_dang_ky_va_duyet_bang_thiet_bi,Passed,00:00:00.2601799,2026-12-17T22:54:41.6877823+07:00
+"ThuMua.Tests.Tuan8Tests.T04_yeu_cau_sai_khong_duoc_tao(kind: ""leChiec"")",Passed,00:00:00.2063476,2026-12-17T22:53:50.9822074+07:00
+ThuMua.Tests.ChucNangTests.FR13_chan_nhan_vuot_so_luong_dat,Passed,00:00:00.2524542,2026-12-17T22:54:24.0949176+07:00
+"ThuMua.Tests.ChucNangTests.FR04_FR19_cac_man_hinh_mo_duoc_voi_vai_tro_phu_hop(role: ""thumua"", route: ""/YeuCauMua/DanhSach"")",Passed,00:00:00.1997932,2026-12-17T22:54:27.0027528+07:00
+"ThuMua.Tests.ChucNangTests.FR04_FR19_cac_man_hinh_mo_duoc_voi_vai_tro_phu_hop(role: ""ketoan"", route: ""/ThanhToan/DanhSach"")",Passed,00:00:00.3102171,2026-12-17T22:54:27.3135899+07:00
+ThuMua.Tests.Tuan8Tests.T04_khong_tu_duyet_yeu_cau_hoac_don_do_minh_lap,Passed,00:00:00.2047643,2026-12-17T22:54:08.4882061+07:00
+"ThuMua.Tests.ChucNangTests.FR06_chan_so_luong_khong_duong(qty: ""0"")",Passed,00:00:00.1787983,2026-12-17T22:54:30.4919896+07:00
+"ThuMua.Tests.Tuan8Tests.T07_tien_ngay_va_ma_giao_dich_sai_khong_ghi(kind: ""trungma"")",Passed,00:00:00.6930920,2026-12-17T22:53:53.1710536+07:00
+ThuMua.Tests.Tuan8Tests.T07_hai_hoa_don_dong_thoi_khong_dung_chung_hang_tot,Passed,00:00:00.2107024,2026-12-17T22:54:07.8960294+07:00
+"ThuMua.Tests.ChucNangTests.FR04_FR19_cac_man_hinh_mo_duoc_voi_vai_tro_phu_hop(role: ""pheduyet"", route: ""/PheDuyetDonHang/DanhSach"")",Passed,00:00:00.1521955,2026-12-17T22:54:29.8698195+07:00
+ThuMua.Tests.Tuan8Tests.T04_don_tu_choi_sua_phien_ban_cung_ID_va_gui_lai_tu_dau,Passed,00:00:00.3717371,2026-12-17T22:54:07.4775365+07:00
+"ThuMua.Tests.BaoCaoTests.FR19_ngay_bien_va_du_lieu_sai_khong_loi_may_chu(query: ""?tuNgay=2020-01-01&denNgay=2026-12-04"")",Passed,00:00:00.6162597,2026-12-17T22:54:14.8610334+07:00
+ThuMua.Tests.ChucNangTests.FR09_bao_gia_het_han_khong_duoc_chon,Passed,00:00:00.1328158,2026-12-17T22:54:36.8498924+07:00
+ThuMua.Tests.T08DocLapTests.T08_no800k_kytruoc_phatsinh2tr_tra1tr2_du_no1tr6_SQL_khop,Passed,00:00:02.5929349,2026-12-17T22:54:11.6999972+07:00
+ThuMua.Tests.BaoCaoTests.FR18_FR19_cong_no_khong_nhan_doi_khi_thanh_toan_nhieu_lan,Passed,00:00:00.0163470,2026-12-17T22:54:17.3538857+07:00
+ThuMua.Tests.ChucNangTests.FR01_mat_khau_sai_khong_dang_nhap,Passed,00:00:00.1104390,2026-12-17T22:54:36.9609405+07:00
+ThuMua.Tests.Tuan8Tests.T06_giu_tong_ke_khai_sai_va_khong_tao_no,Passed,00:00:00.6360578,2026-12-17T22:53:57.8441399+07:00
+ThuMua.Tests.Tuan8Tests.T10_loi_sau_thanh_toan_khong_ghi_tien_hoac_nhat_ky_gia,Passed,00:00:00.6417613,2026-12-17T22:53:56.6387714+07:00
+"ThuMua.Tests.ChucNangTests.FR04_FR19_cac_man_hinh_mo_duoc_voi_vai_tro_phu_hop(role: ""ketoan"", route: ""/HoaDonMuaHang/DanhSach"")",Passed,00:00:00.3125299,2026-12-17T22:54:27.9850673+07:00
+ThuMua.Tests.DienThoaiTests.MOBILE_OTP_host_mang_noi_bo_duyet_dung_phien,Passed,00:00:00.1486915,2026-12-17T22:54:42.0052182+07:00
+ThuMua.Tests.DienThoaiTests.MOBILE_PASSKEY_chan_thiet_bi_co_RP_hash_sai,Passed,00:00:00.1677359,2026-12-17T22:54:41.8561107+07:00
+ThuMua.Tests.Tuan8Tests.T09_quan_ly_chi_doc_khong_tu_ghi_no_thanh_toan,Passed,00:00:00.5677213,2026-12-17T22:53:57.2072692+07:00
+"ThuMua.Tests.Tuan8Tests.T05_nhan_hang_sai_mien_khong_ghi_phieu(qty: ""21"", damaged: ""0"")",Passed,00:00:00.0675877,2026-12-17T22:53:49.8162628+07:00
+ThuMua.Tests.Tuan8Tests.T07_hai_phien_tra600k_khi_con800k_chi_mot_lan_duoc_ghi,Passed,00:00:01.1348609,2026-12-17T22:54:00.1430621+07:00
+ThuMua.Tests.ToanVenDuLieuTests.DATA_CHECK_SQL_chan_so_luong_khong_duong(quantity: -1),Passed,00:00:00.0278485,2026-12-17T22:54:21.2800851+07:00
+ThuMua.Tests.ChucNangTests.FR08_tu_choi_can_ly_do_va_khong_duyet_lai,Passed,00:00:00.1513130,2026-12-17T22:54:36.2301329+07:00
+ThuMua.Tests.ToanVenDuLieuTests.DATA_ROWVERSION_chan_hai_phien_ghi_de_noi_dung,Passed,00:00:00.0310252,2026-12-17T22:54:20.9013864+07:00
+ThuMua.Tests.ChucNangTests.FR17_thanh_toan_vuot_so_du_khong_duoc_ghi_nhan,Passed,00:00:00.3150751,2026-12-17T22:54:37.4850816+07:00
+"ThuMua.Tests.ChucNangTests.FR09_FR14_bo_trong_so_chung_tu_khong_loi_may_chu(controller: ""BaoGia"")",Passed,00:00:00.2029685,2026-12-17T22:54:35.0747776+07:00
+ThuMua.Tests.PhienXacThucTests.FR08_dang_ky_thiet_bi_khong_phai_bang_chung_phe_duyet,Passed,00:00:00.0003043,2026-12-17T22:53:39.7974927+07:00
+ThuMua.Tests.ToanVenDuLieuTests.DATA_UNIQUE_SQL_chan_so_yeu_cau_trung,Passed,00:00:00.0225493,2026-12-17T22:54:21.3034233+07:00
+ThuMua.Tests.Tuan8Tests.T07_hai_phien_lap_don_cung_yeu_cau_chi_tao_mot_don,Passed,00:00:00.5143852,2026-12-17T22:53:52.0726494+07:00
+ThuMua.Tests.BaoCaoTests.FR19_tach_nha_cung_cap_trung_ten,Passed,00:00:00.0216595,2026-12-17T22:54:17.3761054+07:00
+"ThuMua.Tests.ChucNangTests.FR04_FR19_cac_man_hinh_mo_duoc_voi_vai_tro_phu_hop(role: ""thumua"", route: ""/DonDatHang/DanhSach"")",Passed,00:00:00.1870979,2026-12-17T22:54:28.1726926+07:00
+ThuMua.Tests.ChucNangTests.FR03_tao_va_khoa_tai_khoan,Passed,00:00:00.3564325,2026-12-17T22:54:39.0586332+07:00
+ThuMua.Tests.Tuan8Tests.T02_R32_nhan20_hong2_giao_bu_doi_chieu_lai_giu_lich_su,Passed,00:00:00.3956509,2026-12-17T22:54:05.6302068+07:00
+ThuMua.Tests.ChucNangTests.FR15_hoa_don_lech_gia_khong_phat_sinh_cong_no,Passed,00:00:00.3758793,2026-12-17T22:54:34.2375391+07:00
+"ThuMua.Tests.BaoCaoTests.FR03_FR19_bao_cao_chi_cho_dung_vai_tro(role: ""kho"")",Passed,00:00:00.1168397,2026-12-17T22:54:16.5430995+07:00
+"ThuMua.Tests.BaoCaoTests.FR03_FR19_bao_cao_chi_cho_dung_vai_tro(role: ""pheduyet"")",Passed,00:00:00.1268490,2026-12-17T22:54:16.2593389+07:00
+ThuMua.Tests.ChucNangTests.FR13_FR15_hang_hong_khong_duoc_tinh_vao_so_luong_doi_chieu,Passed,00:00:00.3633207,2026-12-17T22:54:31.5653041+07:00
+ThuMua.Tests.Tuan8Tests.T07_tra_sau_tat_toan_bi_chan,Passed,00:00:00.6154601,2026-12-17T22:54:01.8766587+07:00
+"ThuMua.Tests.Tuan8Tests.T07_tien_ngay_va_ma_giao_dich_sai_khong_ghi(kind: ""vuot"")",Passed,00:00:00.5808520,2026-12-17T22:53:54.8741899+07:00
+"ThuMua.Tests.ChucNangTests.FR01_bay_vai_tro_dang_nhap_va_mo_tong_quan(role: ""kho"")",Passed,00:00:00.1349853,2026-12-17T22:54:25.2925283+07:00
+"ThuMua.Tests.Tuan8Tests.T05_chon_bao_gia_sai_nguon_hieu_luc_bi_chan(kind: ""vuotLuong"")",Passed,00:00:00.2341680,2026-12-17T22:53:58.5393537+07:00
+"ThuMua.Tests.ChucNangTests.FR04_FR19_cac_man_hinh_mo_duoc_voi_vai_tro_phu_hop(role: ""thumua"", route: ""/VatTu/DanhSach"")",Passed,00:00:00.1895752,2026-12-17T22:54:28.6886998+07:00
+ThuMua.Tests.ChucNangTests.FR08_passkey_chu_ky_that_duyet_dung_chung_tu,Passed,00:00:00.2804203,2026-12-17T22:54:36.7163649+07:00
+"ThuMua.Tests.ChucNangTests.FR04_FR05_bo_trong_ma_tra_loi_nhap_lieu_khong_loi_may_chu(role: ""admin"", controller: ""DanhMucVatTu"", field: ""MaDanhMuc"")",Passed,00:00:00.1373595,2026-12-17T22:54:36.0782548+07:00
+ThuMua.Tests.PhienXacThucTests.FR08_passkey_khong_hoi_sinh_phien_het_han_trong_luc_kiem_tra,Passed,00:00:00.0006708,2026-12-17T22:53:39.7534541+07:00
+ThuMua.Tests.Tuan8Tests.T06_SQL_chan_dong_phieu_thuoc_don_khac,Passed,00:00:00.1919468,2026-12-17T22:53:51.5574960+07:00
+"ThuMua.Tests.PhienXacThucTests.FR08_ma_khong_dung_cho_tai_khoan_phien_hay_chung_tu_khac(u: ""u2"", s: ""session1"", stamp: ""stamp1"", hash: ""YeuCau-1-v1"")",Passed,00:00:00.0337919,2026-12-17T22:53:39.7496423+07:00
+"ThuMua.Tests.PhienXacThucTests.FR08_ma_khong_dung_cho_tai_khoan_phien_hay_chung_tu_khac(u: ""u1"", s: ""session1"", stamp: ""stamp1"", hash: ""DonHang-1-v1"")",Passed,00:00:00.0004491,2026-12-17T22:53:39.7502129+07:00
+ThuMua.Tests.ChucNangTests.FR10_so_sanh_hien_gia_cua_cac_nha_cung_cap,Passed,00:00:00.2044561,2026-12-17T22:54:36.4352161+07:00
+"ThuMua.Tests.ChucNangTests.FR04_FR19_cac_man_hinh_mo_duoc_voi_vai_tro_phu_hop(role: ""ketoan"", route: ""/DoiChieuChungTu/DanhSach"")",Passed,00:00:00.3252501,2026-12-17T22:54:28.4985323+07:00
+ThuMua.Tests.PhienXacThucTests.FR08_bang_chung_da_xac_thuc_het_han_sau_hai_phut,Passed,00:00:00.0002263,2026-12-17T22:53:39.7969900+07:00
+"ThuMua.Tests.ChucNangTests.FR03_nhan_vien_khong_mo_chuc_nang_ngoai_quyen(route: ""/PheDuyetYeuCau/DanhSach"")",Passed,00:00:00.1263086,2026-12-17T22:54:34.3644629+07:00
+"ThuMua.Tests.Tuan8Tests.T05_nhan_hang_sai_mien_khong_ghi_phieu(qty: ""20"", damaged: ""1.5"")",Passed,00:00:00.0302717,2026-12-17T22:53:49.9666234+07:00
+"ThuMua.Tests.ChucNangTests.FR04_FR19_cac_man_hinh_mo_duoc_voi_vai_tro_phu_hop(role: ""admin"", route: ""/BoPhan/DanhSach"")",Passed,00:00:00.1576830,2026-12-17T22:54:30.0283200+07:00
+"ThuMua.Tests.BaoCaoTests.FR19_ngay_bien_va_du_lieu_sai_khong_loi_may_chu(query: ""?denNgay=0001-01-01"")",Passed,00:00:00.4030739,2026-12-17T22:54:16.0638034+07:00
+"ThuMua.Tests.ChucNangTests.FR04_FR05_bo_trong_ma_tra_loi_nhap_lieu_khong_loi_may_chu(role: ""thumua"", controller: ""NhaCungCap"", field: ""MaNhaCungCap"")",Passed,00:00:00.1928471,2026-12-17T22:54:35.7975898+07:00
+"ThuMua.Tests.Tuan8Tests.T05_nhan_hang_sai_mien_khong_ghi_phieu(qty: ""0"", damaged: ""1"")",Passed,00:00:00.0272054,2026-12-17T22:53:49.9356893+07:00
+ThuMua.Tests.ToanVenDuLieuTests.DATA_FK_SQL_chan_dong_tham_chieu_vat_tu_khong_ton_tai,Passed,00:00:00.0345463,2026-12-17T22:54:19.6491902+07:00
+ThuMua.Tests.BaoCaoTests.FR19_giao_dien_hien_dung_so_lieu_va_pham_vi,Passed,00:00:00.2784482,2026-12-17T22:54:17.3368630+07:00
+ThuMua.Tests.Tuan8Tests.T11_CSV_dung_bo_loc_BOM_va_chan_cong_thuc,Passed,00:00:00.7810781,2026-12-17T22:54:06.4121639+07:00
+"ThuMua.Tests.ChucNangTests.FR04_FR05_bo_trong_ma_tra_loi_nhap_lieu_khong_loi_may_chu(role: ""admin"", controller: ""VatTu"", field: ""MaVatTu"")",Passed,00:00:00.1939563,2026-12-17T22:54:35.6042101+07:00
+"ThuMua.Tests.Tuan8Tests.T05_nhan_hang_sai_mien_khong_ghi_phieu(qty: ""0"", damaged: ""0"")",Passed,00:00:00.0520310,2026-12-17T22:53:49.8690639+07:00
+ThuMua.Tests.ChucNangTests.FR04_tao_sua_ngung_vat_tu_va_chan_trung_ma,Passed,00:00:00.2371228,2026-12-17T22:54:38.5255636+07:00
+"ThuMua.Tests.Tuan8Tests.T05_chon_bao_gia_sai_nguon_hieu_luc_bi_chan(kind: ""thieuDong"")",Passed,00:00:00.2314501,2026-12-17T22:53:58.3041655+07:00
+"ThuMua.Tests.PhienXacThucTests.FR08_ma_khong_dung_cho_tai_khoan_phien_hay_chung_tu_khac(u: ""u1"", s: ""session1"", stamp: ""stamp1"", hash: ""YeuCau-1-v2"")",Passed,00:00:00.0000301,2026-12-17T22:53:39.7504118+07:00
+ThuMua.Tests.ChucNangTests.Du_lieu_kiem_thu_chay_lai_khong_nhan_doi,Passed,00:00:00.0218210,2026-12-17T22:54:37.6257909+07:00
+"ThuMua.Tests.Tuan8Tests.T04_yeu_cau_sai_khong_duoc_tao(kind: ""vattungung"")",Passed,00:00:00.1900469,2026-12-17T22:53:51.3647367+07:00
+"ThuMua.Tests.PhienXacThucTests.FR08_ma_khong_dung_cho_tai_khoan_phien_hay_chung_tu_khac(u: ""u1"", s: ""session2"", stamp: ""stamp1"", hash: ""YeuCau-1-v1"")",Passed,00:00:00.0000407,2026-12-17T22:53:39.7503140+07:00
+ThuMua.Tests.ChucNangTests.FR20_loc_yeu_cau_theo_ma_va_trang_thai,Passed,00:00:00.1141410,2026-12-17T22:54:37.7403883+07:00
+ThuMua.Tests.ChucNangTests.FR02_dang_xuat_thu_hoi_phien,Passed,00:00:00.1270172,2026-12-17T22:54:34.8708136+07:00
+ThuMua.Tests.DienThoaiTests.MOBILE_bang_chung_khong_chuyen_sang_phien_thiet_bi_khac,Passed,00:00:00.3276166,2026-12-17T22:54:41.4270973+07:00
+ThuMua.Tests.BaoCaoTests.FR19_chi_tinh_hoa_don_hop_le_va_du_ngay_cuoi,Passed,00:00:00.0672100,2026-12-17T22:54:16.1317874+07:00
+"ThuMua.Tests.ChucNangTests.FR03_nhan_vien_khong_mo_chuc_nang_ngoai_quyen(route: ""/TaiKhoan/QuanLy"")",Passed,00:00:00.1279509,2026-12-17T22:54:34.4930216+07:00
+"ThuMua.Tests.Tuan8Tests.T07_tien_ngay_va_ma_giao_dich_sai_khong_ghi(kind: ""tuonglai"")",Passed,00:00:00.5563266,2026-12-17T22:53:54.2924797+07:00
+"ThuMua.Tests.ChucNangTests.FR01_bay_vai_tro_dang_nhap_va_mo_tong_quan(role: ""admin"")",Passed,00:00:00.1455707,2026-12-17T22:54:25.5574330+07:00
+ThuMua.Tests.ChucNangTests.FR08_OTP_khong_hop_le_khong_tao_bang_chung,Passed,00:00:00.1716488,2026-12-17T22:54:39.2312372+07:00
+ThuMua.Tests.PhienXacThucTests.FR08_ma_cu_mat_hieu_luc_khi_gui_ma_moi,Passed,00:00:00.0009229,2026-12-17T22:53:39.7972441+07:00
+ThuMua.Tests.PhienXacThucTests.FR08_gioi_han_gui_email_va_khoi_phuc_sau_nam_phut,Passed,00:00:00.0104681,2026-12-17T22:53:39.7163831+07:00
+ThuMua.Tests.Tuan8Tests.T05_gia_gui_len_tu_client_khong_thay_gia_nguon,Passed,00:00:00.2671810,2026-12-17T22:53:59.0073895+07:00
+ThuMua.Tests.Tuan8Tests.T06_thay_the_hoa_don_sai_giu_tham_chieu_goc,Passed,00:00:00.6923261,2026-12-17T22:54:07.1050498+07:00
+"ThuMua.Tests.BaoCaoTests.FR03_FR19_bao_cao_chi_cho_dung_vai_tro(role: ""thumua"")",Passed,00:00:00.1656418,2026-12-17T22:54:16.4256413+07:00
+"ThuMua.Tests.Tuan8Tests.T04_yeu_cau_sai_khong_duoc_tao(kind: ""ngay"")",Passed,00:00:00.2063622,2026-12-17T22:53:50.7752189+07:00
+ThuMua.Tests.ChucNangTests.FR05_tao_sua_ngung_nha_cung_cap_va_chan_trung_ma,Passed,00:00:00.2075576,2026-12-17T22:54:37.1692594+07:00
+"ThuMua.Tests.ChucNangTests.FR04_FR19_cac_man_hinh_mo_duoc_voi_vai_tro_phu_hop(role: ""quanly"", route: ""/BaoCao/DanhSach"")",Passed,00:00:00.3887243,2026-12-17T22:54:29.2496544+07:00
+ThuMua.Tests.Tuan8Tests.T09_khoa_tai_khoan_lam_mat_quyen_phien_dang_mo,Passed,00:00:00.7393367,2026-12-17T22:54:01.2602870+07:00
+ThuMua.Tests.ChucNangTests.FR08_passkey_can_mat_khau_truoc_khi_dang_ky,Passed,00:00:00.2224681,2026-12-17T22:54:30.8848765+07:00
+"ThuMua.Tests.Tuan8Tests.T05_chon_bao_gia_sai_nguon_hieu_luc_bi_chan(kind: ""nccNgung"")",Passed,00:00:00.1992325,2026-12-17T22:53:58.7394442+07:00
+"ThuMua.Tests.ChucNangTests.FR03_nhan_vien_khong_mo_chuc_nang_ngoai_quyen(route: ""/TaiKhoan/TaoTaiKhoan"")",Passed,00:00:00.1224051,2026-12-17T22:54:34.6161608+07:00
+"ThuMua.Tests.BaoCaoTests.FR19_ngay_bien_va_du_lieu_sai_khong_loi_may_chu(query: ""?tuNgay=khong-phai-ngay&denNgay=2024-01-31"")",Passed,00:00:00.3549642,2026-12-17T22:54:15.6601282+07:00
+ThuMua.Tests.Tuan8Tests.T10_loi_sau_tao_no_rollback_toan_bo_va_thu_lai_mot_lan,Passed,00:00:00.2062968,2026-12-17T22:54:07.6845587+07:00
+ThuMua.Tests.Tuan8Tests.T11_phan_trang_tim_kiem_va_thoi_gian_HTTP_mau15,Passed,00:00:03.2037131,2026-12-17T22:54:05.0810639+07:00
+"ThuMua.Tests.Tuan8Tests.T04_yeu_cau_sai_khong_duoc_tao(kind: ""trungdong"")",Passed,00:00:00.3919977,2026-12-17T22:53:50.3593239+07:00
+ThuMua.Tests.ChucNangTests.FR08_goi_truc_tiep_khong_the_bo_qua_xac_thuc,Passed,00:00:00.1350583,2026-12-17T22:54:38.1243177+07:00
+"ThuMua.Tests.ChucNangTests.FR01_bay_vai_tro_dang_nhap_va_mo_tong_quan(role: ""pheduyet"")",Passed,00:00:00.1181471,2026-12-17T22:54:25.4111498+07:00
+ThuMua.Tests.ChucNangTests.FR07_nhan_vien_chi_xem_yeu_cau_cua_minh,Passed,00:00:00.1526111,2026-12-17T22:54:37.9886894+07:00
+ThuMua.Tests.Tuan8Tests.T07_duyet_cung_bang_chung_dong_thoi_chi_ghi_mot_quyet_dinh,Passed,00:00:00.3763896,2026-12-17T22:54:00.5203099+07:00
+ThuMua.Tests.ToanVenDuLieuTests.DATA_SCHEMA_luoc_do_SQL_khop_chuoi_nghiep_vu,Passed,00:00:00.3129390,2026-12-17T22:54:21.2150152+07:00
+ThuMua.Tests.Tuan8Tests.T06_so_hoa_don_trung_cung_NCC_bi_chan_khac_NCC_duoc_luu,Passed,00:00:00.6045433,2026-12-17T22:54:09.0934251+07:00
+"ThuMua.Tests.ChucNangTests.FR04_FR19_cac_man_hinh_mo_duoc_voi_vai_tro_phu_hop(role: ""pheduyet"", route: ""/PheDuyetYeuCau/DanhSach"")",Passed,00:00:00.1502717,2026-12-17T22:54:29.7170069+07:00
+"ThuMua.Tests.Tuan8Tests.T05_nhan_hang_sai_mien_khong_ghi_phieu(qty: ""1.5"", damaged: ""0"")",Passed,00:00:00.0842650,2026-12-17T22:53:49.6792130+07:00
+ThuMua.Tests.ToanVenDuLieuTests.DATA_RESTRICT_SQL_giu_chung_tu_da_co_don_hang,Passed,00:00:00.0325287,2026-12-17T22:54:20.8297919+07:00
+ThuMua.Tests.PhienXacThucTests.FR08_OTP_het_han_sau_nam_phut,Passed,00:00:00.0002719,2026-12-17T22:53:39.7526843+07:00
+ThuMua.Tests.PhienXacThucTests.FR08_ma_xac_minh_sat_han_van_duoc_hai_phut_de_duyet,Passed,00:00:00.0018001,2026-12-17T22:53:39.7523288+07:00
+"ThuMua.Tests.ChucNangTests.FR09_FR14_bo_trong_so_chung_tu_khong_loi_may_chu(controller: ""HoaDonMuaHang"")",Passed,00:00:00.3342247,2026-12-17T22:54:35.4095678+07:00
+ThuMua.Tests.ChucNangTests.FR08_OTP_dung_cap_nhat_trang_thai_va_lich_su,Passed,00:00:00.3005758,2026-12-17T22:54:23.8417909+07:00
+ThuMua.Tests.PhienXacThucTests.FR08_thach_thuc_passkey_chi_duoc_kiem_tra_mot_lan,Passed,00:00:00.0002984,2026-12-17T22:53:39.7971900+07:00
+ThuMua.Tests.Tuan8Tests.T02_hang_bu_hong_tieu_hao_bien_ban_va_can_can_cu_moi,Passed,00:00:00.4034528,2026-12-17T22:53:52.4769435+07:00
+"ThuMua.Tests.ChucNangTests.FR04_FR19_cac_man_hinh_mo_duoc_voi_vai_tro_phu_hop(role: ""admin"", route: ""/TaiKhoan/QuanLy"")",Passed,00:00:00.1920676,2026-12-17T22:54:27.6718546+07:00
+"ThuMua.Tests.ChucNangTests.FR01_bay_vai_tro_dang_nhap_va_mo_tong_quan(role: ""quanly"")",Passed,00:00:00.3439583,2026-12-17T22:54:26.6411556+07:00
+"ThuMua.Tests.ChucNangTests.FR08_passkey_chan_sai_origin_hoac_khong_xac_minh_nguoi_dung(origin: ""https://gia-mao.test"", uv: True)",Passed,00:00:00.2979373,2026-12-17T22:54:25.1569047+07:00
+"ThuMua.Tests.ChucNangTests.FR04_FR05_bo_trong_ma_tra_loi_nhap_lieu_khong_loi_may_chu(role: ""admin"", controller: ""BoPhan"", field: ""MaBoPhan"")",Passed,00:00:00.1421027,2026-12-17T22:54:35.9404079+07:00
+"ThuMua.Tests.Tuan8Tests.T05_chon_bao_gia_sai_nguon_hieu_luc_bi_chan(kind: ""tuonglai"")",Passed,00:00:00.2270182,2026-12-17T22:53:58.0719316+07:00
+"ThuMua.Tests.Tuan8Tests.T07_tien_ngay_va_ma_giao_dich_sai_khong_ghi(kind: ""-1"")",Passed,00:00:00.5634430,2026-12-17T22:53:53.7351292+07:00
+"ThuMua.Tests.ChucNangTests.FR06_chan_so_luong_khong_duong(qty: ""-1"")",Passed,00:00:00.1689151,2026-12-17T22:54:30.6615817+07:00
+ThuMua.Tests.BaoCaoTests.FR19_bao_cao_va_SQL_khop_tat_ca_chi_so,Passed,00:00:00.3736066,2026-12-17T22:54:17.0574478+07:00
+ThuMua.Tests.Tuan8Tests.T06_sua_hoa_don_sai_giu_lich_su_chot_no_thi_khoa_sua_huy,Passed,00:00:02.4420221,2026-12-17T22:53:49.5942147+07:00
+ThuMua.Tests.Tuan8Tests.T03_luong_tot_khong_duoc_dung_lai_va_kiem_tra_tung_dong,Passed,00:00:00.3860392,2026-12-17T22:54:08.2827734+07:00
+"ThuMua.Tests.ChucNangTests.FR08_passkey_chan_sai_origin_hoac_khong_xac_minh_nguoi_dung(origin: ""http://localhost:5176"", uv: False)",Passed,00:00:00.7620435,2026-12-17T22:54:24.8582995+07:00
+"ThuMua.Tests.Tuan8Tests.T04_yeu_cau_sai_khong_duoc_tao(kind: ""lydo"")",Passed,00:00:00.1910245,2026-12-17T22:53:51.1739528+07:00
+ThuMua.Tests.ChucNangTests.FR08_thieu_antiforgery_bi_tu_choi,Passed,00:00:00.1266801,2026-12-17T22:54:30.3126401+07:00
+"ThuMua.Tests.ChucNangTests.FR01_bay_vai_tro_dang_nhap_va_mo_tong_quan(role: ""nhanvien"")",Passed,00:00:00.1481204,2026-12-17T22:54:25.7060860+07:00
+"ThuMua.Tests.Tuan8Tests.T07_tien_ngay_va_ma_giao_dich_sai_khong_ghi(kind: ""0"")",Passed,00:00:00.5646686,2026-12-17T22:53:55.4395835+07:00
+ThuMua.Tests.ToanVenDuLieuTests.DATA_CHECK_SQL_chan_so_luong_khong_duong(quantity: 0),Passed,00:00:00.0360553,2026-12-17T22:54:21.2515697+07:00
+ThuMua.Tests.Tuan8Tests.T07_nhan_hang_dong_thoi_va_gui_lai_cung_nonce,Passed,00:00:00.1520879,2026-12-17T22:54:05.2339088+07:00
+"ThuMua.Tests.Tuan8Tests.T04_yeu_cau_sai_khong_duoc_tao(kind: ""nhomngung"")",Passed,00:00:00.2077918,2026-12-17T22:53:50.5678161+07:00

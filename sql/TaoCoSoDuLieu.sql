@@ -1135,3 +1135,369 @@ GO
 
 COMMIT;
 GO
+
+BEGIN TRANSACTION;
+GO
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261217110743_TienQuyGiaoBuVaTruyVet'
+)
+BEGIN
+    ALTER TABLE [PhieuNhapHang] ADD [BienBanGiaoBuId] int NULL;
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261217110743_TienQuyGiaoBuVaTruyVet'
+)
+BEGIN
+    ALTER TABLE [PhieuNhapHang] ADD [KhoaYeuCau] nvarchar(64) NULL;
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261217110743_TienQuyGiaoBuVaTruyVet'
+)
+BEGIN
+    ALTER TABLE [PhieuNhapHang] ADD [SoPhieuGiaoNcc] nvarchar(80) NULL;
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261217110743_TienQuyGiaoBuVaTruyVet'
+)
+BEGIN
+    ALTER TABLE [LichSuThaoTac] ADD [DuLieuSau] nvarchar(max) NULL;
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261217110743_TienQuyGiaoBuVaTruyVet'
+)
+BEGIN
+    ALTER TABLE [LichSuThaoTac] ADD [DuLieuTruoc] nvarchar(max) NULL;
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261217110743_TienQuyGiaoBuVaTruyVet'
+)
+BEGIN
+    ALTER TABLE [KetQuaDoiChieu] ADD [ChiTietJson] nvarchar(max) NULL;
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261217110743_TienQuyGiaoBuVaTruyVet'
+)
+BEGIN
+    ALTER TABLE [KetQuaDoiChieu] ADD [NguoiThucHienId] nvarchar(450) NULL;
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261217110743_TienQuyGiaoBuVaTruyVet'
+)
+BEGIN
+    ALTER TABLE [HoaDonMuaHang] ADD [HoaDonGocId] int NULL;
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261217110743_TienQuyGiaoBuVaTruyVet'
+)
+BEGIN
+    ALTER TABLE [HoaDonMuaHang] ADD [LyDoHuy] nvarchar(500) NULL;
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261217110743_TienQuyGiaoBuVaTruyVet'
+)
+BEGIN
+    ALTER TABLE [GiaoDichThanhToan] ADD [KhoaYeuCau] nvarchar(64) NULL;
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261217110743_TienQuyGiaoBuVaTruyVet'
+)
+BEGIN
+    ALTER TABLE [DonDatHang] ADD [NgayDuKienGiao] datetime2 NULL;
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261217110743_TienQuyGiaoBuVaTruyVet'
+)
+BEGIN
+    ALTER TABLE [DonDatHang] ADD [PhienBanNoiDung] int NOT NULL DEFAULT 0;
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261217110743_TienQuyGiaoBuVaTruyVet'
+)
+BEGIN
+    ALTER TABLE [BaoGia] ADD [DieuKienGiaoNhan] nvarchar(300) NULL;
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261217110743_TienQuyGiaoBuVaTruyVet'
+)
+BEGIN
+    ALTER TABLE [BaoGia] ADD [DieuKienThanhToan] nvarchar(300) NULL;
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261217110743_TienQuyGiaoBuVaTruyVet'
+)
+BEGIN
+    ALTER TABLE [BaoGia] ADD [NguoiLuaChonId] nvarchar(450) NULL;
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261217110743_TienQuyGiaoBuVaTruyVet'
+)
+BEGIN
+    ALTER TABLE [BaoGia] ADD [ThoiDiemLuaChon] datetime2 NULL;
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261217110743_TienQuyGiaoBuVaTruyVet'
+)
+BEGIN
+    ALTER TABLE [AspNetUsers] ADD [BoPhanId] int NULL;
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261217110743_TienQuyGiaoBuVaTruyVet'
+)
+BEGIN
+    CREATE TABLE [BienBanGiaoBu] (
+        [Id] int NOT NULL IDENTITY,
+        [SoBienBan] nvarchar(30) NOT NULL,
+        [ChiTietPhieuNhapGocId] int NOT NULL,
+        [SoLuongDuocBu] decimal(18,3) NOT NULL,
+        [LyDo] nvarchar(500) NOT NULL,
+        [NguoiLapId] nvarchar(450) NOT NULL,
+        [ThoiDiem] datetime2 NOT NULL,
+        [TrangThai] nvarchar(30) NOT NULL,
+        [RowVersion] rowversion NOT NULL,
+        CONSTRAINT [PK_BienBanGiaoBu] PRIMARY KEY ([Id]),
+        CONSTRAINT [CK_BienBanGiaoBu_Luong] CHECK (SoLuongDuocBu > 0),
+        CONSTRAINT [FK_BienBanGiaoBu_ChiTietPhieuNhap_ChiTietPhieuNhapGocId] FOREIGN KEY ([ChiTietPhieuNhapGocId]) REFERENCES [ChiTietPhieuNhap] ([Id]) ON DELETE NO ACTION
+    );
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261217110743_TienQuyGiaoBuVaTruyVet'
+)
+BEGIN
+    CREATE INDEX [IX_PhieuNhapHang_BienBanGiaoBuId] ON [PhieuNhapHang] ([BienBanGiaoBuId]);
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261217110743_TienQuyGiaoBuVaTruyVet'
+)
+BEGIN
+    EXEC(N'CREATE UNIQUE INDEX [IX_PhieuNhapHang_KhoaYeuCau] ON [PhieuNhapHang] ([KhoaYeuCau]) WHERE [KhoaYeuCau] IS NOT NULL');
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261217110743_TienQuyGiaoBuVaTruyVet'
+)
+BEGIN
+    EXEC(N'CREATE UNIQUE INDEX [IX_HoaDonMuaHang_HoaDonGocId] ON [HoaDonMuaHang] ([HoaDonGocId]) WHERE [HoaDonGocId] IS NOT NULL');
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261217110743_TienQuyGiaoBuVaTruyVet'
+)
+BEGIN
+    CREATE INDEX [IX_HoaDonMuaHang_TrangThai_NgayHoaDon] ON [HoaDonMuaHang] ([TrangThai], [NgayHoaDon]);
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261217110743_TienQuyGiaoBuVaTruyVet'
+)
+BEGIN
+    EXEC(N'CREATE UNIQUE INDEX [IX_GiaoDichThanhToan_KhoaYeuCau] ON [GiaoDichThanhToan] ([KhoaYeuCau]) WHERE [KhoaYeuCau] IS NOT NULL');
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261217110743_TienQuyGiaoBuVaTruyVet'
+)
+BEGIN
+    CREATE INDEX [IX_DonDatHang_TrangThai_NgayDuKienGiao] ON [DonDatHang] ([TrangThai], [NgayDuKienGiao]);
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261217110743_TienQuyGiaoBuVaTruyVet'
+)
+BEGIN
+    CREATE INDEX [IX_AspNetUsers_BoPhanId] ON [AspNetUsers] ([BoPhanId]);
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261217110743_TienQuyGiaoBuVaTruyVet'
+)
+BEGIN
+    CREATE INDEX [IX_BienBanGiaoBu_ChiTietPhieuNhapGocId] ON [BienBanGiaoBu] ([ChiTietPhieuNhapGocId]);
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261217110743_TienQuyGiaoBuVaTruyVet'
+)
+BEGIN
+    CREATE UNIQUE INDEX [IX_BienBanGiaoBu_SoBienBan] ON [BienBanGiaoBu] ([SoBienBan]);
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261217110743_TienQuyGiaoBuVaTruyVet'
+)
+BEGIN
+    ALTER TABLE [AspNetUsers] ADD CONSTRAINT [FK_AspNetUsers_BoPhan_BoPhanId] FOREIGN KEY ([BoPhanId]) REFERENCES [BoPhan] ([Id]) ON DELETE NO ACTION;
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261217110743_TienQuyGiaoBuVaTruyVet'
+)
+BEGIN
+    ALTER TABLE [HoaDonMuaHang] ADD CONSTRAINT [FK_HoaDonMuaHang_HoaDonMuaHang_HoaDonGocId] FOREIGN KEY ([HoaDonGocId]) REFERENCES [HoaDonMuaHang] ([Id]) ON DELETE NO ACTION;
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261217110743_TienQuyGiaoBuVaTruyVet'
+)
+BEGIN
+    ALTER TABLE [PhieuNhapHang] ADD CONSTRAINT [FK_PhieuNhapHang_BienBanGiaoBu_BienBanGiaoBuId] FOREIGN KEY ([BienBanGiaoBuId]) REFERENCES [BienBanGiaoBu] ([Id]) ON DELETE NO ACTION;
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261217110743_TienQuyGiaoBuVaTruyVet'
+)
+BEGIN
+    INSERT INTO [__EFMigrationsHistory] ([MigrationId], [ProductVersion])
+    VALUES (N'20261217110743_TienQuyGiaoBuVaTruyVet', N'8.0.19');
+END;
+GO
+
+COMMIT;
+GO
+
+BEGIN TRANSACTION;
+GO
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261217111650_RangBuocDongChungTuDungDon'
+)
+BEGIN
+    EXEC(N'CREATE OR ALTER TRIGGER dbo.TR_ChiTietPhieuNhap_DungDon ON dbo.ChiTietPhieuNhap AFTER INSERT,UPDATE AS BEGIN SET NOCOUNT ON; IF EXISTS(SELECT 1 FROM inserted i JOIN dbo.PhieuNhapHang p ON p.Id=i.PhieuNhapHangId JOIN dbo.ChiTietDonDatHang d ON d.Id=i.ChiTietDonDatHangId WHERE p.DonDatHangId<>d.DonDatHangId) THROW 51001,N''Dong chung tu khong thuoc dung don dat hang'',1; END');
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261217111650_RangBuocDongChungTuDungDon'
+)
+BEGIN
+    EXEC(N'CREATE OR ALTER TRIGGER dbo.TR_ChiTietHoaDon_DungDon ON dbo.ChiTietHoaDonMuaHang AFTER INSERT,UPDATE AS BEGIN SET NOCOUNT ON; IF EXISTS(SELECT 1 FROM inserted i JOIN dbo.HoaDonMuaHang p ON p.Id=i.HoaDonMuaHangId JOIN dbo.ChiTietDonDatHang d ON d.Id=i.ChiTietDonDatHangId WHERE p.DonDatHangId<>d.DonDatHangId) THROW 51001,N''Dong chung tu khong thuoc dung don dat hang'',1; END');
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261217111650_RangBuocDongChungTuDungDon'
+)
+BEGIN
+    EXEC(N'CREATE OR ALTER TRIGGER dbo.TR_PhieuNhap_DungDon ON dbo.PhieuNhapHang AFTER UPDATE AS BEGIN SET NOCOUNT ON; IF EXISTS(SELECT 1 FROM inserted i JOIN dbo.ChiTietPhieuNhap c ON c.PhieuNhapHangId=i.Id JOIN dbo.ChiTietDonDatHang d ON d.Id=c.ChiTietDonDatHangId WHERE i.DonDatHangId<>d.DonDatHangId) THROW 51001,N''Khong the chuyen chung tu sang don khac'',1; END');
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261217111650_RangBuocDongChungTuDungDon'
+)
+BEGIN
+    EXEC(N'CREATE OR ALTER TRIGGER dbo.TR_HoaDon_DungDon ON dbo.HoaDonMuaHang AFTER UPDATE AS BEGIN SET NOCOUNT ON; IF EXISTS(SELECT 1 FROM inserted i JOIN dbo.ChiTietHoaDonMuaHang c ON c.HoaDonMuaHangId=i.Id JOIN dbo.ChiTietDonDatHang d ON d.Id=c.ChiTietDonDatHangId WHERE i.DonDatHangId<>d.DonDatHangId) THROW 51001,N''Khong the chuyen chung tu sang don khac'',1; END');
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261217111650_RangBuocDongChungTuDungDon'
+)
+BEGIN
+    DECLARE @var0 sysname;
+    SELECT @var0 = [d].[name]
+    FROM [sys].[default_constraints] [d]
+    INNER JOIN [sys].[columns] [c] ON [d].[parent_column_id] = [c].[column_id] AND [d].[parent_object_id] = [c].[object_id]
+    WHERE ([d].[parent_object_id] = OBJECT_ID(N'[DonDatHang]') AND [c].[name] = N'PhienBanNoiDung');
+    IF @var0 IS NOT NULL EXEC(N'ALTER TABLE [DonDatHang] DROP CONSTRAINT [' + @var0 + '];');
+    ALTER TABLE [DonDatHang] ADD DEFAULT 1 FOR [PhienBanNoiDung];
+END;
+GO
+
+IF NOT EXISTS (
+    SELECT * FROM [__EFMigrationsHistory]
+    WHERE [MigrationId] = N'20261217111650_RangBuocDongChungTuDungDon'
+)
+BEGIN
+    INSERT INTO [__EFMigrationsHistory] ([MigrationId], [ProductVersion])
+    VALUES (N'20261217111650_RangBuocDongChungTuDungDon', N'8.0.19');
+END;
+GO
+
+COMMIT;
+GO

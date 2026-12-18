@@ -29,6 +29,7 @@ public class ChiTietCongNoViewModel
 
 public class GhiNhanThanhToanViewModel
 {
+    [Required,StringLength(64)] public string KhoaYeuCau { get; set; } = Guid.NewGuid().ToString("N");
     public int CongNoPhaiTraId { get; set; }
     public string? SoHoaDon { get; set; }
     public string? TenNhaCungCap { get; set; }

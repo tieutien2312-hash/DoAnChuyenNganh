@@ -7,10 +7,11 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
+using DAChuyenNganh.Services;
 
 namespace DAChuyenNganh.Controllers;
 
-[Authorize(Roles = VaiTroHeThong.NhanVienThuMua)]
+[Authorize(Roles = "NhanVienThuMua,QuanLyKhachSan,KeToan,QuanTriVien")]
 public class BaoGiaController : Controller
 {
     private readonly QuanLyThuMuaDbContext _coSoDuLieu;
@@ -24,7 +25,7 @@ public class BaoGiaController : Controller
     public async Task<IActionResult> DanhSach(int yeuCauMuaId)
     {
         var yeuCau = await _coSoDuLieu.YeuCauMua.AsNoTracking()
-            .Include(x => x.BoPhan)
+            .Include(x => x.BoPhan).Include(x=>x.ChiTiet).ThenInclude(x=>x.VatTu)
             .SingleOrDefaultAsync(x => x.Id == yeuCauMuaId && x.TrangThai == "DaPheDuyet");
         if (yeuCau is null)
         {
@@ -48,6 +49,7 @@ public class BaoGiaController : Controller
     }
 
     [HttpGet]
+    [Authorize(Roles=VaiTroHeThong.NhanVienThuMua)]
     public async Task<IActionResult> ThemMoi(int yeuCauMuaId)
     {
         var yeuCau = await _coSoDuLieu.YeuCauMua.AsNoTracking()
@@ -74,6 +76,7 @@ public class BaoGiaController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
+    [Authorize(Roles=VaiTroHeThong.NhanVienThuMua)]
     public async Task<IActionResult> ThemMoi(BaoGiaFormViewModel moHinh)
     {
         var yeuCau = await _coSoDuLieu.YeuCauMua.AsNoTracking()
@@ -129,6 +132,7 @@ public class BaoGiaController : Controller
             NgayBaoGia = moHinh.NgayBaoGia.Date,
             NgayHetHan = moHinh.NgayHetHan?.Date,
             ThoiGianGiaoHangNgay = moHinh.ThoiGianGiaoHangNgay,
+            DieuKienThanhToan=moHinh.DieuKienThanhToan?.Trim(),DieuKienGiaoNhan=moHinh.DieuKienGiaoNhan?.Trim(),
             ChiTiet = moHinh.ChiTiet.Select(x => new ChiTietBaoGia
             {
                 VatTuId = x.VatTuId,
@@ -153,6 +157,7 @@ public class BaoGiaController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
+    [Authorize(Roles=VaiTroHeThong.NhanVienThuMua)]
     public async Task<IActionResult> LuaChon(LuaChonBaoGiaViewModel moHinh)
     {
         if (!ModelState.IsValid)
@@ -182,6 +187,12 @@ public class BaoGiaController : Controller
         }
 
         await using var giaoDich = await _coSoDuLieu.Database.BeginTransactionAsync(IsolationLevel.Serializable);
+        await QuyUoc.KhoaYeuCau(_coSoDuLieu,baoGia.YeuCauMuaId);
+        if(await _coSoDuLieu.DonDatHang.AnyAsync(x=>x.YeuCauMuaId==baoGia.YeuCauMuaId))return Conflict("Yêu cầu đã có đơn, không thay đổi báo giá nguồn của đơn đã lập.");
+        if(baoGia.NgayBaoGia.Date>QuyUoc.HomNay || !await _coSoDuLieu.NhaCungCap.AnyAsync(x=>x.Id==baoGia.NhaCungCapId && x.DangHoatDong))return Conflict("Báo giá chưa có hiệu lực hoặc nhà cung cấp đã ngừng dùng.");
+        var dongNguon=await _coSoDuLieu.ChiTietYeuCauMua.Where(x=>x.YeuCauMuaId==baoGia.YeuCauMuaId).ToDictionaryAsync(x=>x.VatTuId,x=>x.SoLuong);
+        var dongGia=await _coSoDuLieu.ChiTietBaoGia.Where(x=>x.BaoGiaId==baoGia.Id).Include(x=>x.VatTu).ToListAsync();
+        if(dongNguon.Count==0 || dongGia.Count!=dongNguon.Count || dongGia.Any(x=>!dongNguon.ContainsKey(x.VatTuId)||x.SoLuong!=dongNguon[x.VatTuId]||x.DonGia<=0||!QuyUoc.LuongHopLe(x.SoLuong,x.VatTu?.DonViTinh)))return Conflict("Báo giá cần đủ các dòng và đúng khối lượng so sánh của yêu cầu, đúng quy cách và đơn giá dương.");
         var baoGiaCungYeuCau = await _coSoDuLieu.BaoGia
             .Where(x => x.YeuCauMuaId == baoGia.YeuCauMuaId).ToListAsync();
         foreach (var muc in baoGiaCungYeuCau)
@@ -189,13 +200,13 @@ public class BaoGiaController : Controller
             if (muc.Id != baoGia.Id)
             {
                 muc.DuocChon = false;
-                muc.LyDoLuaChon = null;
             }
         }
 
         await _coSoDuLieu.SaveChangesAsync();
         baoGia.DuocChon = true;
         baoGia.LyDoLuaChon = moHinh.LyDoLuaChon.Trim();
+        baoGia.NguoiLuaChonId=nguoiDungId;baoGia.ThoiDiemLuaChon=DateTime.UtcNow;
         _coSoDuLieu.LichSuThaoTac.Add(new LichSuThaoTac
         {
             NguoiDungId = nguoiDungId,

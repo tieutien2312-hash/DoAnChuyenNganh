@@ -137,7 +137,7 @@ public sealed class BaoCaoTests(BaoCaoFixture f) : IClassFixture<BaoCaoFixture>
     {
         var p=await f.Data.Login("quanly");var response=await p.Client.GetAsync("/BaoCao/DanhSach"+query);Assert.Equal(HttpStatusCode.OK,response.StatusCode);
     }
-    [Theory][InlineData("nhanvien")][InlineData("pheduyet")][InlineData("thumua")][InlineData("kho")][InlineData("ketoan")]
+    [Theory][InlineData("nhanvien")][InlineData("pheduyet")][InlineData("thumua")][InlineData("kho")]
     public async Task FR03_FR19_bao_cao_chi_cho_dung_vai_tro(string role)
     {
         var p=await f.Data.Login(role);var response=await p.Client.GetAsync("/BaoCao/DanhSach");Assert.Equal(HttpStatusCode.Redirect,response.StatusCode);Assert.Contains("TuChoi",response.Headers.Location!.ToString());

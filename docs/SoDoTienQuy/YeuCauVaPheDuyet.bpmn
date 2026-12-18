@@ -1,0 +1,166 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Def_YeuCauVaPheDuyet" targetNamespace="urn:nhom6:tienquy:20261217" exporter="Nhom6" exporterVersion="20261217">
+  <bpmn:process id="YeuCauVaPheDuyet" name="Yêu cầu mua và phê duyệt" isExecutable="false">
+    <bpmn:documentation>Mô hình đề xuất đồng bộ bản triển khai 17/12/2026; không phải khảo sát doanh nghiệp thật. Các quyết định lưu bằng transaction và được kiểm tra lại phía server.</bpmn:documentation>
+    <bpmn:laneSet id="YeuCauVaPheDuyet_lanes">
+      <bpmn:lane id="YeuCauVaPheDuyet_lane_0" name="Nhân viên bộ phận">
+        <bpmn:flowNodeRef>yc_start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>yc_lap</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>yc_gui</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="YeuCauVaPheDuyet_lane_1" name="Người phê duyệt">
+        <bpmn:flowNodeRef>yc_auth</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>yc_gate</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>yc_no</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>yc_endno</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="YeuCauVaPheDuyet_lane_2" name="Hệ thống">
+        <bpmn:flowNodeRef>yc_check</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>yc_yes</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>yc_endyes</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="yc_start" name="Phát sinh nhu cầu">
+      <bpmn:outgoing>YeuCauVaPheDuyet_f0</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="yc_lap" name="Lập/sửa nháp đúng bộ phận">
+      <bpmn:incoming>YeuCauVaPheDuyet_f0</bpmn:incoming>
+      <bpmn:outgoing>YeuCauVaPheDuyet_f1</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="yc_gui" name="Gửi yêu cầu">
+      <bpmn:incoming>YeuCauVaPheDuyet_f1</bpmn:incoming>
+      <bpmn:outgoing>YeuCauVaPheDuyet_f2</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="yc_check" name="Kiểm tra quyền, ngày, lý do, dòng và phiên">
+      <bpmn:incoming>YeuCauVaPheDuyet_f2</bpmn:incoming>
+      <bpmn:outgoing>YeuCauVaPheDuyet_f3</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="yc_auth" name="Xem căn cứ và xác thực chứng từ">
+      <bpmn:incoming>YeuCauVaPheDuyet_f3</bpmn:incoming>
+      <bpmn:outgoing>YeuCauVaPheDuyet_f4</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="yc_gate" name="Quyết định?">
+      <bpmn:incoming>YeuCauVaPheDuyet_f4</bpmn:incoming>
+      <bpmn:outgoing>YeuCauVaPheDuyet_f5</bpmn:outgoing>
+      <bpmn:outgoing>YeuCauVaPheDuyet_f6</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="yc_no" name="Từ chối có lý do; giữ lịch sử">
+      <bpmn:incoming>YeuCauVaPheDuyet_f5</bpmn:incoming>
+      <bpmn:outgoing>YeuCauVaPheDuyet_f7</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="yc_yes" name="Duyệt và lịch sử cùng transaction">
+      <bpmn:incoming>YeuCauVaPheDuyet_f6</bpmn:incoming>
+      <bpmn:outgoing>YeuCauVaPheDuyet_f8</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:endEvent id="yc_endno" name="Bị từ chối">
+      <bpmn:incoming>YeuCauVaPheDuyet_f7</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:endEvent id="yc_endyes" name="Yêu cầu đã duyệt">
+      <bpmn:incoming>YeuCauVaPheDuyet_f8</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="YeuCauVaPheDuyet_f0" sourceRef="yc_start" targetRef="yc_lap" />
+    <bpmn:sequenceFlow id="YeuCauVaPheDuyet_f1" sourceRef="yc_lap" targetRef="yc_gui" />
+    <bpmn:sequenceFlow id="YeuCauVaPheDuyet_f2" sourceRef="yc_gui" targetRef="yc_check" />
+    <bpmn:sequenceFlow id="YeuCauVaPheDuyet_f3" sourceRef="yc_check" targetRef="yc_auth" name="Hợp lệ; lỗi trả về biểu mẫu" />
+    <bpmn:sequenceFlow id="YeuCauVaPheDuyet_f4" sourceRef="yc_auth" targetRef="yc_gate" />
+    <bpmn:sequenceFlow id="YeuCauVaPheDuyet_f5" sourceRef="yc_gate" targetRef="yc_no" name="Từ chối" />
+    <bpmn:sequenceFlow id="YeuCauVaPheDuyet_f6" sourceRef="yc_gate" targetRef="yc_yes" name="Duyệt + bằng chứng hợp lệ" />
+    <bpmn:sequenceFlow id="YeuCauVaPheDuyet_f7" sourceRef="yc_no" targetRef="yc_endno" />
+    <bpmn:sequenceFlow id="YeuCauVaPheDuyet_f8" sourceRef="yc_yes" targetRef="yc_endyes" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="YeuCauVaPheDuyet_diagram">
+    <bpmndi:BPMNPlane id="YeuCauVaPheDuyet_plane" bpmnElement="YeuCauVaPheDuyet">
+      <bpmndi:BPMNShape id="YeuCauVaPheDuyet_lane_shape0" bpmnElement="YeuCauVaPheDuyet_lane_0" isHorizontal="true">
+        <dc:Bounds x="20" y="30" width="1516" height="165" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="YeuCauVaPheDuyet_lane_shape1" bpmnElement="YeuCauVaPheDuyet_lane_1" isHorizontal="true">
+        <dc:Bounds x="20" y="195" width="1516" height="165" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="YeuCauVaPheDuyet_lane_shape2" bpmnElement="YeuCauVaPheDuyet_lane_2" isHorizontal="true">
+        <dc:Bounds x="20" y="360" width="1516" height="165" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="yc_start_shape" bpmnElement="yc_start">
+        <dc:Bounds x="90" y="70" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="yc_lap_shape" bpmnElement="yc_lap">
+        <dc:Bounds x="280" y="70" width="146" height="68" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="yc_gui_shape" bpmnElement="yc_gui">
+        <dc:Bounds x="470" y="70" width="146" height="68" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="yc_check_shape" bpmnElement="yc_check">
+        <dc:Bounds x="660" y="400" width="146" height="68" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="yc_auth_shape" bpmnElement="yc_auth">
+        <dc:Bounds x="850" y="235" width="146" height="68" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="yc_gate_shape" bpmnElement="yc_gate">
+        <dc:Bounds x="1040" y="235" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="yc_no_shape" bpmnElement="yc_no">
+        <dc:Bounds x="1230" y="235" width="146" height="68" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="yc_yes_shape" bpmnElement="yc_yes">
+        <dc:Bounds x="1230" y="400" width="146" height="68" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="yc_endno_shape" bpmnElement="yc_endno">
+        <dc:Bounds x="1420" y="235" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="yc_endyes_shape" bpmnElement="yc_endyes">
+        <dc:Bounds x="1420" y="400" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="YeuCauVaPheDuyet_edge0" bpmnElement="YeuCauVaPheDuyet_f0">
+        <di:waypoint x="126" y="88.0" />
+        <di:waypoint x="305" y="88.0" />
+        <di:waypoint x="305" y="104.0" />
+        <di:waypoint x="280" y="104.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="YeuCauVaPheDuyet_edge1" bpmnElement="YeuCauVaPheDuyet_f1">
+        <di:waypoint x="426" y="104.0" />
+        <di:waypoint x="470" y="104.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="YeuCauVaPheDuyet_edge2" bpmnElement="YeuCauVaPheDuyet_f2">
+        <di:waypoint x="616" y="104.0" />
+        <di:waypoint x="685" y="104.0" />
+        <di:waypoint x="685" y="434.0" />
+        <di:waypoint x="660" y="434.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="YeuCauVaPheDuyet_edge3" bpmnElement="YeuCauVaPheDuyet_f3">
+        <di:waypoint x="806" y="434.0" />
+        <di:waypoint x="875" y="434.0" />
+        <di:waypoint x="875" y="269.0" />
+        <di:waypoint x="850" y="269.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="YeuCauVaPheDuyet_edge4" bpmnElement="YeuCauVaPheDuyet_f4">
+        <di:waypoint x="996" y="269.0" />
+        <di:waypoint x="1065" y="269.0" />
+        <di:waypoint x="1065" y="260.0" />
+        <di:waypoint x="1040" y="260.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="YeuCauVaPheDuyet_edge5" bpmnElement="YeuCauVaPheDuyet_f5">
+        <di:waypoint x="1090" y="260.0" />
+        <di:waypoint x="1255" y="260.0" />
+        <di:waypoint x="1255" y="269.0" />
+        <di:waypoint x="1230" y="269.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="YeuCauVaPheDuyet_edge6" bpmnElement="YeuCauVaPheDuyet_f6">
+        <di:waypoint x="1090" y="260.0" />
+        <di:waypoint x="1255" y="260.0" />
+        <di:waypoint x="1255" y="434.0" />
+        <di:waypoint x="1230" y="434.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="YeuCauVaPheDuyet_edge7" bpmnElement="YeuCauVaPheDuyet_f7">
+        <di:waypoint x="1376" y="269.0" />
+        <di:waypoint x="1445" y="269.0" />
+        <di:waypoint x="1445" y="253.0" />
+        <di:waypoint x="1420" y="253.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="YeuCauVaPheDuyet_edge8" bpmnElement="YeuCauVaPheDuyet_f8">
+        <di:waypoint x="1376" y="434.0" />
+        <di:waypoint x="1445" y="434.0" />
+        <di:waypoint x="1445" y="418.0" />
+        <di:waypoint x="1420" y="418.0" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

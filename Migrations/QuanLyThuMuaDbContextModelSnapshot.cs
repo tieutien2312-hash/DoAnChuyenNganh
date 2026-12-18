@@ -30,6 +30,14 @@ namespace DAChuyenNganh.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<string>("DieuKienGiaoNhan")
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
+                    b.Property<string>("DieuKienThanhToan")
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
                     b.Property<bool>("DuocChon")
                         .HasColumnType("bit");
 
@@ -43,6 +51,10 @@ namespace DAChuyenNganh.Migrations
                     b.Property<DateTime?>("NgayHetHan")
                         .HasColumnType("datetime2");
 
+                    b.Property<string>("NguoiLuaChonId")
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
+
                     b.Property<int>("NhaCungCapId")
                         .HasColumnType("int");
 
@@ -50,6 +62,9 @@ namespace DAChuyenNganh.Migrations
                         .IsRequired()
                         .HasMaxLength(40)
                         .HasColumnType("nvarchar(40)");
+
+                    b.Property<DateTime?>("ThoiDiemLuaChon")
+                        .HasColumnType("datetime2");
 
                     b.Property<int?>("ThoiGianGiaoHangNgay")
                         .HasColumnType("int");
@@ -71,6 +86,63 @@ namespace DAChuyenNganh.Migrations
                     b.HasIndex("YeuCauMuaId", "NhaCungCapId");
 
                     b.ToTable("BaoGia", (string)null);
+                });
+
+            modelBuilder.Entity("DAChuyenNganh.Models.Entities.BienBanGiaoBu", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("ChiTietPhieuNhapGocId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("LyDo")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<string>("NguoiLapId")
+                        .IsRequired()
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<byte[]>("RowVersion")
+                        .IsConcurrencyToken()
+                        .IsRequired()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("rowversion");
+
+                    b.Property<string>("SoBienBan")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.Property<decimal>("SoLuongDuocBu")
+                        .HasPrecision(18, 3)
+                        .HasColumnType("decimal(18,3)");
+
+                    b.Property<DateTime>("ThoiDiem")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("TrangThai")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("nvarchar(30)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ChiTietPhieuNhapGocId");
+
+                    b.HasIndex("SoBienBan")
+                        .IsUnique();
+
+                    b.ToTable("BienBanGiaoBu", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_BienBanGiaoBu_Luong", "SoLuongDuocBu > 0");
+                        });
                 });
 
             modelBuilder.Entity("DAChuyenNganh.Models.Entities.BoPhan", b =>
@@ -207,10 +279,14 @@ namespace DAChuyenNganh.Migrations
 
                     b.ToTable("ChiTietHoaDonMuaHang", null, t =>
                         {
+                            t.HasTrigger("TR_ChiTietHoaDon_DungDon");
+
                             t.HasCheckConstraint("CK_ChiTietHoaDonMuaHang_DonGia", "[DonGia] >= 0");
 
                             t.HasCheckConstraint("CK_ChiTietHoaDonMuaHang_SoLuong", "[SoLuong] > 0");
                         });
+
+                    b.HasAnnotation("SqlServer:UseSqlOutputClause", false);
                 });
 
             modelBuilder.Entity("DAChuyenNganh.Models.Entities.ChiTietPhieuNhap", b =>
@@ -248,10 +324,14 @@ namespace DAChuyenNganh.Migrations
 
                     b.ToTable("ChiTietPhieuNhap", null, t =>
                         {
+                            t.HasTrigger("TR_ChiTietPhieuNhap_DungDon");
+
                             t.HasCheckConstraint("CK_ChiTietPhieuNhap_SoLuongHong", "[SoLuongHong] >= 0 AND [SoLuongHong] <= [SoLuongThucNhan]");
 
                             t.HasCheckConstraint("CK_ChiTietPhieuNhap_SoLuongThucNhan", "[SoLuongThucNhan] >= 0");
                         });
+
+                    b.HasAnnotation("SqlServer:UseSqlOutputClause", false);
                 });
 
             modelBuilder.Entity("DAChuyenNganh.Models.Entities.ChiTietYeuCauMua", b =>
@@ -369,6 +449,9 @@ namespace DAChuyenNganh.Migrations
                     b.Property<int?>("BaoGiaId")
                         .HasColumnType("int");
 
+                    b.Property<DateTime?>("NgayDuKienGiao")
+                        .HasColumnType("datetime2");
+
                     b.Property<DateTime>("NgayLap")
                         .HasColumnType("datetime2");
 
@@ -379,6 +462,11 @@ namespace DAChuyenNganh.Migrations
 
                     b.Property<int>("NhaCungCapId")
                         .HasColumnType("int");
+
+                    b.Property<int>("PhienBanNoiDung")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasDefaultValue(1);
 
                     b.Property<byte[]>("RowVersion")
                         .IsConcurrencyToken()
@@ -415,6 +503,8 @@ namespace DAChuyenNganh.Migrations
                     b.HasIndex("YeuCauMuaId")
                         .IsUnique();
 
+                    b.HasIndex("TrangThai", "NgayDuKienGiao");
+
                     b.ToTable("DonDatHang", (string)null);
                 });
 
@@ -432,6 +522,10 @@ namespace DAChuyenNganh.Migrations
                     b.Property<string>("GhiChu")
                         .HasMaxLength(500)
                         .HasColumnType("nvarchar(500)");
+
+                    b.Property<string>("KhoaYeuCau")
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)");
 
                     b.Property<string>("MaGiaoDich")
                         .HasMaxLength(80)
@@ -458,6 +552,10 @@ namespace DAChuyenNganh.Migrations
 
                     b.HasIndex("CongNoPhaiTraId");
 
+                    b.HasIndex("KhoaYeuCau")
+                        .IsUnique()
+                        .HasFilter("[KhoaYeuCau] IS NOT NULL");
+
                     b.HasIndex("MaGiaoDich")
                         .IsUnique()
                         .HasFilter("[MaGiaoDich] IS NOT NULL");
@@ -481,6 +579,13 @@ namespace DAChuyenNganh.Migrations
 
                     b.Property<DateTime>("HanThanhToan")
                         .HasColumnType("datetime2");
+
+                    b.Property<int?>("HoaDonGocId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("LyDoHuy")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
 
                     b.Property<DateTime>("NgayHoaDon")
                         .HasColumnType("datetime2");
@@ -512,10 +617,21 @@ namespace DAChuyenNganh.Migrations
 
                     b.HasIndex("DonDatHangId");
 
+                    b.HasIndex("HoaDonGocId")
+                        .IsUnique()
+                        .HasFilter("[HoaDonGocId] IS NOT NULL");
+
                     b.HasIndex("NhaCungCapId", "SoHoaDon")
                         .IsUnique();
 
-                    b.ToTable("HoaDonMuaHang", (string)null);
+                    b.HasIndex("TrangThai", "NgayHoaDon");
+
+                    b.ToTable("HoaDonMuaHang", null, t =>
+                        {
+                            t.HasTrigger("TR_HoaDon_DungDon");
+                        });
+
+                    b.HasAnnotation("SqlServer:UseSqlOutputClause", false);
                 });
 
             modelBuilder.Entity("DAChuyenNganh.Models.Entities.KetQuaDoiChieu", b =>
@@ -534,6 +650,9 @@ namespace DAChuyenNganh.Migrations
                         .HasPrecision(18, 3)
                         .HasColumnType("decimal(18,3)");
 
+                    b.Property<string>("ChiTietJson")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("GhiChu")
                         .HasMaxLength(1000)
                         .HasColumnType("nvarchar(1000)");
@@ -545,6 +664,10 @@ namespace DAChuyenNganh.Migrations
                         .HasColumnType("bit");
 
                     b.Property<string>("NguoiPheDuyetNgoaiLeId")
+                        .HasMaxLength(450)
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("NguoiThucHienId")
                         .HasMaxLength(450)
                         .HasColumnType("nvarchar(450)");
 
@@ -640,6 +763,12 @@ namespace DAChuyenNganh.Migrations
                         .HasMaxLength(1000)
                         .HasColumnType("nvarchar(1000)");
 
+                    b.Property<string>("DuLieuSau")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("DuLieuTruoc")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("HanhDong")
                         .IsRequired()
                         .HasMaxLength(100)
@@ -673,6 +802,9 @@ namespace DAChuyenNganh.Migrations
                         .HasColumnType("nvarchar(450)");
 
                     b.Property<int>("AccessFailedCount")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("BoPhanId")
                         .HasColumnType("int");
 
                     b.Property<string>("ConcurrencyStamp")
@@ -728,6 +860,8 @@ namespace DAChuyenNganh.Migrations
                         .HasColumnType("nvarchar(256)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("BoPhanId");
 
                     b.HasIndex("NormalizedEmail")
                         .HasDatabaseName("EmailIndex");
@@ -801,12 +935,19 @@ namespace DAChuyenNganh.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<int?>("BienBanGiaoBuId")
+                        .HasColumnType("int");
+
                     b.Property<int>("DonDatHangId")
                         .HasColumnType("int");
 
                     b.Property<string>("GhiChu")
                         .HasMaxLength(500)
                         .HasColumnType("nvarchar(500)");
+
+                    b.Property<string>("KhoaYeuCau")
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)");
 
                     b.Property<DateTime>("NgayNhap")
                         .HasColumnType("datetime2");
@@ -816,6 +957,10 @@ namespace DAChuyenNganh.Migrations
                         .HasMaxLength(450)
                         .HasColumnType("nvarchar(450)");
 
+                    b.Property<string>("SoPhieuGiaoNcc")
+                        .HasMaxLength(80)
+                        .HasColumnType("nvarchar(80)");
+
                     b.Property<string>("SoPhieuNhap")
                         .IsRequired()
                         .HasMaxLength(30)
@@ -823,12 +968,23 @@ namespace DAChuyenNganh.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("BienBanGiaoBuId");
+
                     b.HasIndex("DonDatHangId");
+
+                    b.HasIndex("KhoaYeuCau")
+                        .IsUnique()
+                        .HasFilter("[KhoaYeuCau] IS NOT NULL");
 
                     b.HasIndex("SoPhieuNhap")
                         .IsUnique();
 
-                    b.ToTable("PhieuNhapHang", (string)null);
+                    b.ToTable("PhieuNhapHang", null, t =>
+                        {
+                            t.HasTrigger("TR_PhieuNhap_DungDon");
+                        });
+
+                    b.HasAnnotation("SqlServer:UseSqlOutputClause", false);
                 });
 
             modelBuilder.Entity("DAChuyenNganh.Models.Entities.ThietBiXacThuc", b =>
@@ -1123,6 +1279,17 @@ namespace DAChuyenNganh.Migrations
                     b.Navigation("YeuCauMua");
                 });
 
+            modelBuilder.Entity("DAChuyenNganh.Models.Entities.BienBanGiaoBu", b =>
+                {
+                    b.HasOne("DAChuyenNganh.Models.Entities.ChiTietPhieuNhap", "ChiTietPhieuNhapGoc")
+                        .WithMany()
+                        .HasForeignKey("ChiTietPhieuNhapGocId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("ChiTietPhieuNhapGoc");
+                });
+
             modelBuilder.Entity("DAChuyenNganh.Models.Entities.ChiTietBaoGia", b =>
                 {
                     b.HasOne("DAChuyenNganh.Models.Entities.BaoGia", "BaoGia")
@@ -1282,6 +1449,11 @@ namespace DAChuyenNganh.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
+                    b.HasOne("DAChuyenNganh.Models.Entities.HoaDonMuaHang", null)
+                        .WithMany()
+                        .HasForeignKey("HoaDonGocId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.HasOne("DAChuyenNganh.Models.Entities.NhaCungCap", "NhaCungCap")
                         .WithMany()
                         .HasForeignKey("NhaCungCapId")
@@ -1324,13 +1496,28 @@ namespace DAChuyenNganh.Migrations
                     b.Navigation("YeuCauMua");
                 });
 
+            modelBuilder.Entity("DAChuyenNganh.Models.Entities.NguoiDung", b =>
+                {
+                    b.HasOne("DAChuyenNganh.Models.Entities.BoPhan", null)
+                        .WithMany()
+                        .HasForeignKey("BoPhanId")
+                        .OnDelete(DeleteBehavior.Restrict);
+                });
+
             modelBuilder.Entity("DAChuyenNganh.Models.Entities.PhieuNhapHang", b =>
                 {
+                    b.HasOne("DAChuyenNganh.Models.Entities.BienBanGiaoBu", "BienBanGiaoBu")
+                        .WithMany()
+                        .HasForeignKey("BienBanGiaoBuId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.HasOne("DAChuyenNganh.Models.Entities.DonDatHang", "DonDatHang")
                         .WithMany()
                         .HasForeignKey("DonDatHangId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
+
+                    b.Navigation("BienBanGiaoBu");
 
                     b.Navigation("DonDatHang");
                 });

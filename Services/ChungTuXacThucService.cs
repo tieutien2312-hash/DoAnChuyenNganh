@@ -21,7 +21,7 @@ public sealed class ChungTuXacThucService(QuanLyThuMuaDbContext db,
             var d = await db.YeuCauMua.AsNoTracking().Include(x=>x.BoPhan)
                 .Include(x=>x.ChiTiet).ThenInclude(x=>x.VatTu)
                 .SingleOrDefaultAsync(x=>x.Id==id && x.TrangThai=="ChoPheDuyet");
-            if (d is null) return null;
+            if (d is null || d.NguoiTaoId==users.GetUserId(accessor.HttpContext!.User)) return null;
             vm.SoChungTu=d.SoYeuCau; vm.DoiTuong=d.BoPhan!.TenBoPhan; vm.GhiChu=d.GhiChu;
             vm.ChiTiet=d.ChiTiet.OrderBy(x=>x.Id).Select(x=>new DongXacNhan(x.VatTu!.TenVatTu,x.SoLuong,x.VatTu.DonViTinh,null)).ToList();
             source = new { loai,id,d.SoYeuCau,d.BoPhanId,d.NguoiTaoId,d.NgayCanHang,d.GhiChu,d.RowVersion,vm.ChiTiet };
@@ -31,7 +31,7 @@ public sealed class ChungTuXacThucService(QuanLyThuMuaDbContext db,
             var d=await db.DonDatHang.AsNoTracking().Include(x=>x.NhaCungCap)
                 .Include(x=>x.ChiTiet).ThenInclude(x=>x.VatTu)
                 .SingleOrDefaultAsync(x=>x.Id==id && x.TrangThai=="ChoPheDuyet");
-            if (d is null) return null;
+            if (d is null || d.NguoiTaoId==users.GetUserId(accessor.HttpContext!.User)) return null;
             vm.SoChungTu=d.SoDonDatHang; vm.DoiTuong=d.NhaCungCap!.TenNhaCungCap; vm.TongTien=d.TongTien;
             vm.ChiTiet=d.ChiTiet.OrderBy(x=>x.Id).Select(x=>new DongXacNhan(x.VatTu!.TenVatTu,x.SoLuong,x.VatTu.DonViTinh,x.DonGia)).ToList();
             source = new { loai,id,d.SoDonDatHang,d.YeuCauMuaId,d.NhaCungCapId,d.BaoGiaId,d.TongTien,d.RowVersion,vm.ChiTiet };

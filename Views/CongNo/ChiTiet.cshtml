@@ -49,3 +49,6 @@
         </table>
     </div>
 </section>
+@await Component.InvokeAsync("ChuoiChungTu",new{donId=Model.CongNo.HoaDonMuaHang!.DonDatHangId})
+<button class="btn btn-outline-primary mt-3" data-print type="button">In công nợ và thanh toán</button>
+<partial name="_ChuKyChungTu" />

@@ -2,6 +2,14 @@ namespace DAChuyenNganh.Models.ViewModels;
 
 public class BaoCaoViewModel
 {
+    public int? BoPhanId {get;set;}
+    public int? NhaCungCapId {get;set;}
+    public int? NhomId {get;set;}
+    public List<Microsoft.AspNetCore.Mvc.Rendering.SelectListItem> BoPhan {get;set;}=[];
+    public List<Microsoft.AspNetCore.Mvc.Rendering.SelectListItem> NhaCungCap {get;set;}=[];
+    public List<Microsoft.AspNetCore.Mvc.Rendering.SelectListItem> Nhom {get;set;}=[];
+    public List<ChiPhiPhanTich> TheoBoPhan {get;set;}=[];
+    public List<ChiPhiPhanTich> TheoNhom {get;set;}=[];
     public DateTime TuNgay { get; set; }
     public DateTime DenNgay { get; set; }
     public int SoYeuCau { get; set; }
@@ -25,6 +33,7 @@ public class BaoCaoTheoThangViewModel
     public int Thang { get; set; }
     public decimal TongTien { get; set; }
 }
+public record ChiPhiPhanTich(int Id,string Ma,string Ten,decimal SoTien);
 
 public class BaoCaoTheoNhaCungCapViewModel
 {

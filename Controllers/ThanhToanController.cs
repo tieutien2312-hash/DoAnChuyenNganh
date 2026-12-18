@@ -6,10 +6,11 @@ using DAChuyenNganh.Models.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using DAChuyenNganh.Services;
 
 namespace DAChuyenNganh.Controllers;
 
-[Authorize(Roles = "QuanTriVien,KeToan")]
+[Authorize(Roles = "QuanTriVien,KeToan,QuanLyKhachSan")]
 public class ThanhToanController : Controller
 {
     private static readonly HashSet<string> PhuongThucHopLe =
@@ -23,12 +24,14 @@ public class ThanhToanController : Controller
     }
 
     [HttpGet]
-    public async Task<IActionResult> DanhSach()
+    public async Task<IActionResult> DanhSach(string? tuKhoa=null,DateTime? tuNgay=null,DateTime? denNgay=null)
     {
-        var giaoDich = await _coSoDuLieu.GiaoDichThanhToan.AsNoTracking()
+        var q = _coSoDuLieu.GiaoDichThanhToan.AsNoTracking()
             .Include(x => x.CongNoPhaiTra).ThenInclude(x => x!.HoaDonMuaHang)
-            .Include(x => x.CongNoPhaiTra).ThenInclude(x => x!.NhaCungCap)
-            .OrderByDescending(x => x.NgayThanhToan).ToListAsync();
+            .Include(x => x.CongNoPhaiTra).ThenInclude(x => x!.NhaCungCap).AsQueryable();
+        if(!string.IsNullOrWhiteSpace(tuKhoa))q=q.Where(x=>(x.MaGiaoDich!=null&&x.MaGiaoDich.Contains(tuKhoa))||x.CongNoPhaiTra!.HoaDonMuaHang!.SoHoaDon.Contains(tuKhoa)||x.CongNoPhaiTra.NhaCungCap!.TenNhaCungCap.Contains(tuKhoa));
+        if(tuNgay.HasValue)q=q.Where(x=>x.NgayThanhToan>=tuNgay.Value.Date);if(denNgay.HasValue&&denNgay.Value.Date<DateTime.MaxValue.Date){var end=denNgay.Value.Date.AddDays(1);q=q.Where(x=>x.NgayThanhToan<end);}
+        var giaoDich=await q.OrderByDescending(x => x.NgayThanhToan).ThenByDescending(x=>x.Id).TrangAsync(this);
         return View(giaoDich);
     }
 
@@ -81,6 +84,12 @@ public class ThanhToanController : Controller
         }
 
         await using var giaoDich = await _coSoDuLieu.Database.BeginTransactionAsync(IsolationLevel.Serializable);
+        await QuyUoc.KhoaNo(_coSoDuLieu,moHinh.CongNoPhaiTraId);
+        var daGhi=await _coSoDuLieu.GiaoDichThanhToan.SingleOrDefaultAsync(x=>x.KhoaYeuCau==moHinh.KhoaYeuCau);
+        if(daGhi is not null) {
+            if(daGhi.CongNoPhaiTraId!=moHinh.CongNoPhaiTraId || daGhi.NguoiGhiNhanId!=nguoiDungId)return Conflict("Mã thao tác không thuộc khoản nợ hiện tại.");
+            return RedirectToAction("ChiTiet","CongNo",new{id=daGhi.CongNoPhaiTraId});
+        }
         var congNo = await _coSoDuLieu.CongNoPhaiTra
             .Include(x => x.HoaDonMuaHang)
             .SingleOrDefaultAsync(x => x.Id == moHinh.CongNoPhaiTraId);
@@ -107,6 +116,8 @@ public class ThanhToanController : Controller
         {
             ModelState.AddModelError(nameof(moHinh.SoTien), $"Số tiền vượt số dư còn lại {conNo:N2} ₫.");
         }
+        if(moHinh.NgayThanhToan.Date<congNo.HoaDonMuaHang.NgayHoaDon.Date)
+            ModelState.AddModelError(nameof(moHinh.NgayThanhToan),"Ngày thanh toán không được trước ngày hóa đơn.");
 
         var maGiaoDich = string.IsNullOrWhiteSpace(moHinh.MaGiaoDich) ? null : moHinh.MaGiaoDich.Trim();
         if (maGiaoDich is not null &&
@@ -127,6 +138,7 @@ public class ThanhToanController : Controller
 
         var thanhToan = new GiaoDichThanhToan
         {
+            KhoaYeuCau=moHinh.KhoaYeuCau,
             CongNoPhaiTraId = congNo.Id,
             SoTien = moHinh.SoTien,
             NgayThanhToan = DateTime.SpecifyKind(moHinh.NgayThanhToan.Date, DateTimeKind.Utc),
@@ -136,6 +148,8 @@ public class ThanhToanController : Controller
             GhiChu = moHinh.GhiChu?.Trim()
         };
         _coSoDuLieu.GiaoDichThanhToan.Add(thanhToan);
+        await _coSoDuLieu.SaveChangesAsync();
+        HttpContext.RequestServices.GetRequiredService<DiemKiemThu>().SauKhiLuu("SauThanhToan");
         _coSoDuLieu.LichSuThaoTac.Add(new LichSuThaoTac
         {
             NguoiDungId = nguoiDungId,

@@ -8,7 +8,10 @@
         <div asp-validation-summary="All" class="col-12 text-danger"></div>
         <div class="col-md-4"><label for="tuNgay" class="form-label">Từ ngày</label><input id="tuNgay" name="tuNgay" type="date" value="@Model.TuNgay.ToString("yyyy-MM-dd")" class="form-control" /></div>
         <div class="col-md-4"><label for="denNgay" class="form-label">Đến ngày</label><input id="denNgay" name="denNgay" type="date" value="@Model.DenNgay.ToString("yyyy-MM-dd")" class="form-control" /></div>
-        <div class="col-md-4"><button type="submit" class="btn btn-primary">Lọc báo cáo</button></div>
+        <div class="col-md-4"><label asp-for="BoPhanId" class="form-label">Bộ phận</label><select asp-for="BoPhanId" asp-items="Model.BoPhan" class="form-select"><option value="">Tất cả bộ phận</option></select></div>
+        <div class="col-md-6"><label asp-for="NhaCungCapId" class="form-label">Nhà cung cấp</label><select asp-for="NhaCungCapId" asp-items="Model.NhaCungCap" class="form-select"><option value="">Tất cả nhà cung cấp</option></select></div>
+        <div class="col-md-6"><label asp-for="NhomId" class="form-label">Nhóm vật tư — phần phân tích chi phí</label><select asp-for="NhomId" asp-items="Model.Nhom" class="form-select"><option value="">Tất cả nhóm</option></select></div>
+        <div class="col-12 d-flex gap-2 flex-wrap"><button type="submit" class="btn btn-primary">Lọc báo cáo</button><a class="btn btn-outline-primary" asp-action="Xuat" asp-route-tuNgay="@Model.TuNgay.ToString("yyyy-MM-dd")" asp-route-denNgay="@Model.DenNgay.ToString("yyyy-MM-dd")" asp-route-boPhanId="@Model.BoPhanId" asp-route-nhaCungCapId="@Model.NhaCungCapId" asp-route-nhomId="@Model.NhomId">Tải CSV đúng bộ lọc</a><button class="btn btn-light" data-print type="button">In báo cáo</button></div>
     </form>
 </section>
 <div class="row g-3 mb-3">
@@ -67,3 +70,4 @@
     <div class="col-md-4"><div class="metric-card"><span>Đã thanh toán lũy kế</span><strong data-metric="TongDaThanhToan">@Model.TongDaThanhToan.ToString("N0", HienThi.VanHoa) ₫</strong></div></div>
     <div class="col-md-4"><div class="metric-card"><span>Còn nợ / quá hạn</span><strong data-metric="TongConNo">@Model.TongConNo.ToString("N0", HienThi.VanHoa) ₫</strong><small class="text-danger">Quá hạn: <span data-metric="CongNoQuaHan">@Model.CongNoQuaHan.ToString("N0", HienThi.VanHoa) ₫</span></small></div></div>
 </div>
+<partial name="_PhanTich" model="Model" />

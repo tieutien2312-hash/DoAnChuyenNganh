@@ -1,0 +1,7 @@
+@model DAChuyenNganh.Models.ViewModels.SuaDonViewModel
+@{ViewData["Title"]="Sửa phiên bản đơn";}
+<div class="page-heading"><div><p class="eyebrow">THU MUA</p><h1>Sửa @Model.SoDon</h1><p>Giữ nguyên định danh, nguồn báo giá và lịch sử quyết định. Sau khi lưu cần gửi và duyệt lại.</p></div></div>
+<form method="post" class="content-card"><input asp-for="Id" type="hidden"/><input asp-for="PhienBan" type="hidden"/><div asp-validation-summary="All" class="text-danger"></div>
+<label asp-for="NgayDuKienGiao" class="form-label">Dự kiến giao</label><input asp-for="NgayDuKienGiao" class="form-control mb-3"/>
+<div class="table-responsive"><table class="table"><thead><tr><th>Vật tư</th><th>Số lượng mua</th><th>Đơn giá nguồn</th></tr></thead><tbody>@for(var i=0;i<Model.Dong.Count;i++){<tr><td>@Model.Dong[i].Ten<input asp-for="Dong[i].Id" type="hidden"/></td><td><input asp-for="Dong[i].SoLuong" class="form-control" aria-label="Số lượng @Model.Dong[i].Ten"/></td><td>@Model.Dong[i].DonGia.ToString("N0",HienThi.VanHoa) ₫</td></tr>}</tbody></table></div>
+<label asp-for="LyDo" class="form-label">Lý do sửa và lý do đặt thiếu nếu có</label><textarea asp-for="LyDo" class="form-control mb-3" required></textarea><button class="btn btn-primary">Lưu phiên bản nháp mới</button> <a asp-action="ChiTiet" asp-route-id="@Model.Id" class="btn btn-light">Quay lại</a></form>

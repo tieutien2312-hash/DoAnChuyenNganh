@@ -28,6 +28,8 @@ public class QuanLyTaiKhoanViewModel
 
 public class CapNhatTaiKhoanViewModel
 {
+    public int? BoPhanId {get;set;}
+    public List<Microsoft.AspNetCore.Mvc.Rendering.SelectListItem> BoPhan {get;set;}=[];
     [Required]
     public string PhienBan { get; set; } = string.Empty;
 

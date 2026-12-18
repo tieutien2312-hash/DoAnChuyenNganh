@@ -1,0 +1,97 @@
+{
+  "ThoiDiem": "2026-12-17T22:39:22.5968614+07:00",
+  "CoSoDuLieu": [
+    {
+      "Ten": "ThuMuaVatTuKhachSan",
+      "TapKetQua": [
+        [
+          {
+            "MayChu": "LAPTOP-2M0DQDG7",
+            "Ten": "ThuMuaVatTuKhachSan",
+            "PhienBan": "16.0.1000.6",
+            "YeuCau": 2,
+            "Don": 0,
+            "HoaDon": 0,
+            "Migration": 6
+          }
+        ],
+        [
+          {
+            "LuocDo": "dbo",
+            "SoBang": 28
+          },
+          {
+            "LuocDo": "Tuan4",
+            "SoBang": 25
+          }
+        ]
+      ]
+    },
+    {
+      "Ten": "ThuMuaVatTuKhachSan_KiemThu_TienQuy_20261217",
+      "TapKetQua": [
+        [
+          {
+            "MayChu": "LAPTOP-2M0DQDG7",
+            "Ten": "ThuMuaVatTuKhachSan_KiemThu_TienQuy_20261217",
+            "PhienBan": "16.0.1000.6",
+            "YeuCau": 20,
+            "Don": 14,
+            "HoaDon": 12,
+            "Migration": 9
+          }
+        ],
+        [
+          {
+            "LuocDo": "dbo",
+            "SoBang": 30
+          }
+        ],
+        [
+          {
+            "Email": "admin@khachsan.test",
+            "DangHoatDong": true,
+            "TenBoPhan": null,
+            "VaiTro": "QuanTriVien"
+          },
+          {
+            "Email": "ketoan@khachsan.test",
+            "DangHoatDong": true,
+            "TenBoPhan": null,
+            "VaiTro": "KeToan"
+          },
+          {
+            "Email": "kho@khachsan.test",
+            "DangHoatDong": true,
+            "TenBoPhan": null,
+            "VaiTro": "NhanVienKho"
+          },
+          {
+            "Email": "nhanvien@khachsan.test",
+            "DangHoatDong": true,
+            "TenBoPhan": "Buồng phòng",
+            "VaiTro": "NhanVienBoPhan"
+          },
+          {
+            "Email": "pheduyet@khachsan.test",
+            "DangHoatDong": true,
+            "TenBoPhan": null,
+            "VaiTro": "NguoiPheDuyet"
+          },
+          {
+            "Email": "quanly@khachsan.test",
+            "DangHoatDong": true,
+            "TenBoPhan": null,
+            "VaiTro": "QuanLyKhachSan"
+          },
+          {
+            "Email": "thumua@khachsan.test",
+            "DangHoatDong": true,
+            "TenBoPhan": null,
+            "VaiTro": "NhanVienThuMua"
+          }
+        ]
+      ]
+    }
+  ]
+}

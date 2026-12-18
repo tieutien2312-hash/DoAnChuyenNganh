@@ -1,4 +1,5 @@
 @model DAChuyenNganh.Models.ViewModels.DangNhapViewModel
+@inject IConfiguration ThuongHieu
 @{
     ViewData["Title"] = "Đăng nhập";
     ViewData["TrangDangNhap"] = true;
@@ -7,10 +8,12 @@
 
 <div class="login-shell">
 <aside class="login-story">
+    <div class="brand"><svg class="arch-mark" width="38" height="42" viewBox="0 0 38 42" aria-hidden="true"><path d="M3 39V19a16 16 0 0 1 32 0v20M9 39V19a10 10 0 0 1 20 0v20M0 39h38" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="brand-title">@(ThuongHieu["ThuongHieu:Ten"]??"Tiên Quý")<small>Thu mua vật tư</small></span></div>
     <div class="login-photo"><img src="~/images/phong-khach-san-pexels-6782338.jpg" alt="Phòng nghỉ có ánh sáng tự nhiên và tông màu kem nhẹ" width="1124" height="750" fetchpriority="high" /><a class="photo-credit" href="https://www.pexels.com/photo/bedroom-in-light-colors-with-soft-bed-6782338/" target="_blank" rel="noopener noreferrer">Ảnh: Max Vakhtbovych / Pexels</a></div>
     <div class="login-story-copy"><p class="eyebrow">VẬN HÀNH KHÁCH SẠN</p><h2>Mỗi nhu cầu, một quy trình rõ ràng.</h2><p>Kết nối yêu cầu vật tư, chứng từ mua hàng và công nợ trong cùng một không gian làm việc.</p><span class="story-detail">Yêu cầu mua <i>·</i> Chứng từ <i>·</i> Thanh toán</span></div>
 </aside>
 <section class="login-panel" aria-labelledby="tieuDeDangNhap">
+    <div class="mobile-brand">Tiên Quý <small>Thu mua vật tư</small></div>
     <p class="eyebrow login-welcome">CHÀO MỪNG TRỞ LẠI</p>
     <div class="login-heading">
         <span class="brand-mark" aria-hidden="true">T</span>
@@ -30,7 +33,7 @@
         </div>
         <div class="mb-3">
             <label asp-for="MatKhau" class="form-label">Mật khẩu</label>
-            <input asp-for="MatKhau" class="form-control" autocomplete="current-password" />
+            <div class="password-wrap"><input asp-for="MatKhau" class="form-control" autocomplete="current-password" /><button type="button" class="password-toggle" data-toggle-password="MatKhau" aria-pressed="false">Hiện</button></div>
             <span asp-validation-for="MatKhau" class="text-danger"></span>
         </div>
         <div class="form-check mb-4">

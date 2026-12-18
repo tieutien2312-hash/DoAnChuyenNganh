@@ -1,4 +1,5 @@
 using System.Data;
+using DAChuyenNganh.Services;
 using DAChuyenNganh.Data;
 using DAChuyenNganh.Models.Entities;
 using DAChuyenNganh.Models.ViewModels;
@@ -82,23 +83,29 @@ public class TaiKhoanController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> DangXuat()
     {
+        TempData.Clear();
         await _quanLyDangNhap.SignOutAsync();
         return RedirectToAction(nameof(DangNhap));
     }
 
     [Authorize(Roles = VaiTroHeThong.QuanTriVien)]
     [HttpGet]
-    public async Task<IActionResult> QuanLy()
+    public async Task<IActionResult> QuanLy(string? tuKhoa,string? vaiTro,bool? hoatDong,int? boPhanId)
     {
-        var danhSach = await _quanLyNguoiDung.Users.AsNoTracking().OrderBy(x => x.Email).ToListAsync();
+        var q=_quanLyNguoiDung.Users.AsNoTracking();
+        if(!string.IsNullOrWhiteSpace(tuKhoa))q=q.Where(x=>x.Email!.Contains(tuKhoa)||x.HoTen.Contains(tuKhoa));
+        if(hoatDong.HasValue)q=q.Where(x=>x.DangHoatDong==hoatDong);
+        if(boPhanId.HasValue)q=q.Where(x=>x.BoPhanId==boPhanId);
+        if(!string.IsNullOrWhiteSpace(vaiTro))q=q.Where(x=>_coSoDuLieu.UserRoles.Any(ur=>ur.UserId==x.Id&&_coSoDuLieu.Roles.Any(r=>r.Id==ur.RoleId&&r.Name==vaiTro)));
+        var danhSach = await q.OrderBy(x => x.Email).TrangAsync(this);
+        var ids=danhSach.Select(x=>x.Id).ToList();var roles=await (from ur in _coSoDuLieu.UserRoles join role in _coSoDuLieu.Roles on ur.RoleId equals role.Id where ids.Contains(ur.UserId) select new{ur.UserId,role.Name}).ToListAsync();
         var moHinh = new QuanLyTaiKhoanViewModel();
         foreach (var nguoiDung in danhSach)
         {
             moHinh.NguoiDung.Add(new NguoiDungVaiTroViewModel
             {
                 NguoiDung = nguoiDung,
-                VaiTro = (await _quanLyNguoiDung.GetRolesAsync(nguoiDung))
-                    .Select(x => VaiTroHeThong.TenHienThi.GetValueOrDefault(x, x)).ToList()
+                VaiTro = roles.Where(x=>x.UserId==nguoiDung.Id).Select(x => VaiTroHeThong.TenHienThi.GetValueOrDefault(x.Name!, x.Name!)).ToList()
             });
         }
 
@@ -142,6 +149,7 @@ public class TaiKhoanController : Controller
             UserName = email,
             EmailConfirmed = true
         };
+        await using var taoGiaoDich=await _coSoDuLieu.Database.BeginTransactionAsync();
         var ketQuaTao = await _quanLyNguoiDung.CreateAsync(nguoiDung, moHinh.MatKhau);
         if (!ketQuaTao.Succeeded)
         {
@@ -168,6 +176,7 @@ public class TaiKhoanController : Controller
             throw new InvalidOperationException($"Không thể gán vai trò cho tài khoản: {loi}");
         }
 
+        _coSoDuLieu.LichSuThaoTac.Add(QuyUoc.NhatKy(_quanLyNguoiDung.GetUserId(User)!,"TaiKhoan","TaoTaiKhoan",nguoiDung.Id,$"Email {nguoiDung.Email}; vai trò {moHinh.VaiTro}."));await _coSoDuLieu.SaveChangesAsync();await taoGiaoDich.CommitAsync();
         TempData["ThongBao"] = "Đã tạo tài khoản và gán vai trò.";
         return RedirectToAction(nameof(QuanLy));
     }
@@ -189,6 +198,8 @@ public class TaiKhoanController : Controller
 
         return View(new CapNhatTaiKhoanViewModel
         {
+            BoPhanId=nguoiDung.BoPhanId,
+            BoPhan=await _coSoDuLieu.BoPhan.Where(x=>x.DangHoatDong).OrderBy(x=>x.TenBoPhan).Select(x=>new Microsoft.AspNetCore.Mvc.Rendering.SelectListItem(x.TenBoPhan,x.Id.ToString())).ToListAsync(),
             HoTen = nguoiDung.HoTen,
             Email = nguoiDung.Email ?? string.Empty,
             VaiTro = (await _quanLyNguoiDung.GetRolesAsync(nguoiDung)).ToArray(),
@@ -202,6 +213,8 @@ public class TaiKhoanController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> CapNhat(string? id, CapNhatTaiKhoanViewModel moHinh)
     {
+        moHinh.BoPhan=await _coSoDuLieu.BoPhan.Where(x=>x.DangHoatDong).OrderBy(x=>x.TenBoPhan).Select(x=>new Microsoft.AspNetCore.Mvc.Rendering.SelectListItem(x.TenBoPhan,x.Id.ToString())).ToListAsync();
+        if(moHinh.BoPhanId.HasValue && !moHinh.BoPhan.Any(x=>x.Value==moHinh.BoPhanId.ToString()))ModelState.AddModelError(nameof(moHinh.BoPhanId),"Chọn bộ phận đang hoạt động.");
         if (string.IsNullOrWhiteSpace(id))
         {
             return NotFound();
@@ -233,6 +246,7 @@ public class TaiKhoanController : Controller
 
         var vaiTroCu = await _quanLyNguoiDung.GetRolesAsync(nguoiDung);
         var vaiTroMoi = moHinh.VaiTro.ToHashSet(StringComparer.Ordinal);
+        if(id==_quanLyNguoiDung.GetUserId(User) && vaiTroMoi.Except(vaiTroCu).Any()) {ModelState.AddModelError("","Bạn không thể tự cấp thêm quyền cho chính mình.");return View(moHinh);}
         if (!moHinh.DangHoatDong || !vaiTroMoi.Contains(VaiTroHeThong.QuanTriVien))
         {
             if (id == _quanLyNguoiDung.GetUserId(User))
@@ -260,6 +274,8 @@ public class TaiKhoanController : Controller
 
         var canKetThucPhien = nguoiDung.DangHoatDong != moHinh.DangHoatDong ||
                               nguoiDung.Email != email || !vaiTroMoi.SetEquals(vaiTroCu);
+        var truoc=System.Text.Json.JsonSerializer.Serialize(new{nguoiDung.HoTen,nguoiDung.Email,nguoiDung.BoPhanId,nguoiDung.DangHoatDong,VaiTro=vaiTroCu});
+        if(Request.HasFormContentType && Request.Form.ContainsKey("BoPhanId")){canKetThucPhien|=nguoiDung.BoPhanId!=moHinh.BoPhanId;nguoiDung.BoPhanId=moHinh.BoPhanId;}
         nguoiDung.HoTen = moHinh.HoTen.Trim();
         if (nguoiDung.UserName == nguoiDung.Email)
         {
@@ -293,6 +309,7 @@ public class TaiKhoanController : Controller
             return View(moHinh);
         }
 
+        var nhatKy=QuyUoc.NhatKy(_quanLyNguoiDung.GetUserId(User)!,"TaiKhoan","CapNhatTaiKhoan",nguoiDung.Id,"Cập nhật hồ sơ, vai trò hoặc trạng thái hoạt động.");nhatKy.DuLieuTruoc=truoc;nhatKy.DuLieuSau=System.Text.Json.JsonSerializer.Serialize(new{nguoiDung.HoTen,nguoiDung.Email,nguoiDung.BoPhanId,nguoiDung.DangHoatDong,VaiTro=vaiTroMoi});_coSoDuLieu.Add(nhatKy);await _coSoDuLieu.SaveChangesAsync();
         await giaoDich.CommitAsync();
         if (canKetThucPhien && id == _quanLyNguoiDung.GetUserId(User))
         {

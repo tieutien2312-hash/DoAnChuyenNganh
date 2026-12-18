@@ -68,12 +68,15 @@
         </ul>
     }
     <div class="d-flex gap-2">
-        @if (User.IsInRole(DAChuyenNganh.Data.VaiTroHeThong.KeToan) && Model.HoaDon.TrangThai != "HopLe")
+        <a class="btn btn-primary" asp-controller="DoiChieuChungTu" asp-action="XemTruoc" asp-route-id="@Model.HoaDon.Id">Xem đối chiếu 3 bên</a>
+        <button class="btn btn-outline-primary" type="button" data-print>In hóa đơn</button>
+        @if (User.IsInRole(DAChuyenNganh.Data.VaiTroHeThong.KeToan) && Model.HoaDon.TrangThai is "ChoDoiChieu" or "KhongHopLe")
         {
-            <form asp-controller="DoiChieuChungTu" asp-action="DoiChieu" asp-route-id="@Model.HoaDon.Id" method="post">
-                <button type="submit" class="btn btn-primary">Đối chiếu 3 bên</button>
-            </form>
+            <a class="btn btn-outline-primary" asp-action="ChinhSua" asp-route-id="@Model.HoaDon.Id">Sửa hóa đơn</a>
+            <a class="btn btn-light" asp-action="ChinhSua" asp-route-id="@Model.HoaDon.Id" asp-route-thayThe="true">Lập hóa đơn thay thế</a>
+            <form asp-action="Huy" asp-route-id="@Model.HoaDon.Id" method="post" data-confirm="Hủy hóa đơn chưa ghi nợ?"><input type="hidden" name="phienBan" value="@Convert.ToBase64String(Model.HoaDon.RowVersion)"/><input name="lyDo" class="form-control" placeholder="Lý do hủy hóa đơn" aria-label="Lý do hủy hóa đơn" required maxlength="500"/><button class="btn btn-outline-danger mt-2">Hủy hóa đơn</button></form>
         }
         <a asp-action="DanhSach" class="btn btn-light">Quay lại</a>
     </div>
 </section>
+@await Component.InvokeAsync("ChuoiChungTu",new{donId=Model.HoaDon.DonDatHangId})

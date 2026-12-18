@@ -1,0 +1,157 @@
+Test run for D:\Đồ Án Chuyên Ngành\DoAnChuyenNganh\Tests\bin\Debug\net8.0\ThuMua.Tests.dll (.NETCoreApp,Version=v8.0)
+VSTest version 17.11.1 (x64)
+
+The following Tests are available:
+    ThuMua.Tests.BaoCaoTests.FR19_bao_cao_va_SQL_khop_tat_ca_chi_so
+    ThuMua.Tests.BaoCaoTests.FR19_chi_tinh_hoa_don_hop_le_va_du_ngay_cuoi
+    ThuMua.Tests.BaoCaoTests.FR19_tach_nha_cung_cap_trung_ten
+    ThuMua.Tests.BaoCaoTests.FR18_FR19_cong_no_khong_nhan_doi_khi_thanh_toan_nhieu_lan
+    ThuMua.Tests.BaoCaoTests.FR19_giao_dien_hien_dung_so_lieu_va_pham_vi
+    ThuMua.Tests.BaoCaoTests.FR19_ngay_bien_va_du_lieu_sai_khong_loi_may_chu(query: "?tuNgay=9999-12-01&denNgay=9999-12-31")
+    ThuMua.Tests.BaoCaoTests.FR19_ngay_bien_va_du_lieu_sai_khong_loi_may_chu(query: "?denNgay=0001-01-01")
+    ThuMua.Tests.BaoCaoTests.FR19_ngay_bien_va_du_lieu_sai_khong_loi_may_chu(query: "?tuNgay=khong-phai-ngay&denNgay=2024-01-31")
+    ThuMua.Tests.BaoCaoTests.FR19_ngay_bien_va_du_lieu_sai_khong_loi_may_chu(query: "?tuNgay=2020-01-01&denNgay=2026-12-04")
+    ThuMua.Tests.BaoCaoTests.FR03_FR19_bao_cao_chi_cho_dung_vai_tro(role: "nhanvien")
+    ThuMua.Tests.BaoCaoTests.FR03_FR19_bao_cao_chi_cho_dung_vai_tro(role: "pheduyet")
+    ThuMua.Tests.BaoCaoTests.FR03_FR19_bao_cao_chi_cho_dung_vai_tro(role: "thumua")
+    ThuMua.Tests.BaoCaoTests.FR03_FR19_bao_cao_chi_cho_dung_vai_tro(role: "kho")
+    ThuMua.Tests.ChucNangTests.FR01_bay_vai_tro_dang_nhap_va_mo_tong_quan(role: "admin")
+    ThuMua.Tests.ChucNangTests.FR01_bay_vai_tro_dang_nhap_va_mo_tong_quan(role: "nhanvien")
+    ThuMua.Tests.ChucNangTests.FR01_bay_vai_tro_dang_nhap_va_mo_tong_quan(role: "pheduyet")
+    ThuMua.Tests.ChucNangTests.FR01_bay_vai_tro_dang_nhap_va_mo_tong_quan(role: "thumua")
+    ThuMua.Tests.ChucNangTests.FR01_bay_vai_tro_dang_nhap_va_mo_tong_quan(role: "kho")
+    ThuMua.Tests.ChucNangTests.FR01_bay_vai_tro_dang_nhap_va_mo_tong_quan(role: "ketoan")
+    ThuMua.Tests.ChucNangTests.FR01_bay_vai_tro_dang_nhap_va_mo_tong_quan(role: "quanly")
+    ThuMua.Tests.ChucNangTests.FR01_mat_khau_sai_khong_dang_nhap
+    ThuMua.Tests.ChucNangTests.FR02_dang_xuat_thu_hoi_phien
+    ThuMua.Tests.ChucNangTests.FR03_nhan_vien_khong_mo_chuc_nang_ngoai_quyen(route: "/TaiKhoan/QuanLy")
+    ThuMua.Tests.ChucNangTests.FR03_nhan_vien_khong_mo_chuc_nang_ngoai_quyen(route: "/TaiKhoan/TaoTaiKhoan")
+    ThuMua.Tests.ChucNangTests.FR03_nhan_vien_khong_mo_chuc_nang_ngoai_quyen(route: "/PheDuyetYeuCau/DanhSach")
+    ThuMua.Tests.ChucNangTests.FR03_nhan_vien_khong_mo_chuc_nang_ngoai_quyen(route: "/NhapHang/DanhSach")
+    ThuMua.Tests.ChucNangTests.FR03_tao_va_khoa_tai_khoan
+    ThuMua.Tests.ChucNangTests.FR04_FR19_cac_man_hinh_mo_duoc_voi_vai_tro_phu_hop(role: "admin", route: "/BoPhan/DanhSach")
+    ThuMua.Tests.ChucNangTests.FR04_FR19_cac_man_hinh_mo_duoc_voi_vai_tro_phu_hop(role: "admin", route: "/TaiKhoan/QuanLy")
+    ThuMua.Tests.ChucNangTests.FR04_FR19_cac_man_hinh_mo_duoc_voi_vai_tro_phu_hop(role: "thumua", route: "/VatTu/DanhSach")
+    ThuMua.Tests.ChucNangTests.FR04_FR19_cac_man_hinh_mo_duoc_voi_vai_tro_phu_hop(role: "thumua", route: "/DanhMucVatTu/DanhSach")
+    ThuMua.Tests.ChucNangTests.FR04_FR19_cac_man_hinh_mo_duoc_voi_vai_tro_phu_hop(role: "thumua", route: "/NhaCungCap/DanhSach")
+    ThuMua.Tests.ChucNangTests.FR04_FR19_cac_man_hinh_mo_duoc_voi_vai_tro_phu_hop(role: "thumua", route: "/YeuCauMua/DanhSach")
+    ThuMua.Tests.ChucNangTests.FR04_FR19_cac_man_hinh_mo_duoc_voi_vai_tro_phu_hop(role: "thumua", route: "/DonDatHang/DanhSach")
+    ThuMua.Tests.ChucNangTests.FR04_FR19_cac_man_hinh_mo_duoc_voi_vai_tro_phu_hop(role: "pheduyet", route: "/PheDuyetYeuCau/DanhSach")
+    ThuMua.Tests.ChucNangTests.FR04_FR19_cac_man_hinh_mo_duoc_voi_vai_tro_phu_hop(role: "pheduyet", route: "/PheDuyetDonHang/DanhSach")
+    ThuMua.Tests.ChucNangTests.FR04_FR19_cac_man_hinh_mo_duoc_voi_vai_tro_phu_hop(role: "kho", route: "/NhapHang/DanhSach")
+    ThuMua.Tests.ChucNangTests.FR04_FR19_cac_man_hinh_mo_duoc_voi_vai_tro_phu_hop(role: "ketoan", route: "/HoaDonMuaHang/DanhSach")
+    ThuMua.Tests.ChucNangTests.FR04_FR19_cac_man_hinh_mo_duoc_voi_vai_tro_phu_hop(role: "ketoan", route: "/DoiChieuChungTu/DanhSach")
+    ThuMua.Tests.ChucNangTests.FR04_FR19_cac_man_hinh_mo_duoc_voi_vai_tro_phu_hop(role: "ketoan", route: "/CongNo/DanhSach")
+    ThuMua.Tests.ChucNangTests.FR04_FR19_cac_man_hinh_mo_duoc_voi_vai_tro_phu_hop(role: "ketoan", route: "/ThanhToan/DanhSach")
+    ThuMua.Tests.ChucNangTests.FR04_FR19_cac_man_hinh_mo_duoc_voi_vai_tro_phu_hop(role: "quanly", route: "/BaoCao/DanhSach")
+    ThuMua.Tests.ChucNangTests.FR06_chan_so_luong_khong_duong(qty: "0")
+    ThuMua.Tests.ChucNangTests.FR06_chan_so_luong_khong_duong(qty: "-1")
+    ThuMua.Tests.ChucNangTests.FR07_nhan_vien_chi_xem_yeu_cau_cua_minh
+    ThuMua.Tests.ChucNangTests.FR08_goi_truc_tiep_khong_the_bo_qua_xac_thuc
+    ThuMua.Tests.ChucNangTests.FR08_admin_khong_thay_nguoi_phe_duyet
+    ThuMua.Tests.ChucNangTests.FR08_OTP_dung_cap_nhat_trang_thai_va_lich_su
+    ThuMua.Tests.ChucNangTests.FR08_khong_dung_bang_chung_cua_chung_tu_khac
+    ThuMua.Tests.ChucNangTests.FR08_OTP_khong_hop_le_khong_tao_bang_chung
+    ThuMua.Tests.ChucNangTests.FR08_chung_tu_thay_doi_phai_xac_thuc_lai
+    ThuMua.Tests.ChucNangTests.FR08_thieu_antiforgery_bi_tu_choi
+    ThuMua.Tests.ChucNangTests.FR08_tu_choi_can_ly_do_va_khong_duyet_lai
+    ThuMua.Tests.ChucNangTests.FR09_bao_gia_het_han_khong_duoc_chon
+    ThuMua.Tests.ChucNangTests.FR11_yeu_cau_chua_duyet_khong_lap_don
+    ThuMua.Tests.ChucNangTests.FR13_chan_nhan_vuot_so_luong_dat
+    ThuMua.Tests.ChucNangTests.FR15_hoa_don_lech_gia_khong_phat_sinh_cong_no
+    ThuMua.Tests.ChucNangTests.FR17_thanh_toan_vuot_so_du_khong_duoc_ghi_nhan
+    ThuMua.Tests.ChucNangTests.FR19_chan_khoang_bao_cao_nguoc
+    ThuMua.Tests.ChucNangTests.FR20_loc_yeu_cau_theo_ma_va_trang_thai
+    ThuMua.Tests.ChucNangTests.Du_lieu_kiem_thu_chay_lai_khong_nhan_doi
+    ThuMua.Tests.ChucNangTests.FR04_FR05_bo_trong_ma_tra_loi_nhap_lieu_khong_loi_may_chu(role: "admin", controller: "BoPhan", field: "MaBoPhan")
+    ThuMua.Tests.ChucNangTests.FR04_FR05_bo_trong_ma_tra_loi_nhap_lieu_khong_loi_may_chu(role: "admin", controller: "DanhMucVatTu", field: "MaDanhMuc")
+    ThuMua.Tests.ChucNangTests.FR04_FR05_bo_trong_ma_tra_loi_nhap_lieu_khong_loi_may_chu(role: "admin", controller: "VatTu", field: "MaVatTu")
+    ThuMua.Tests.ChucNangTests.FR04_FR05_bo_trong_ma_tra_loi_nhap_lieu_khong_loi_may_chu(role: "thumua", controller: "NhaCungCap", field: "MaNhaCungCap")
+    ThuMua.Tests.ChucNangTests.FR04_tao_sua_ngung_vat_tu_va_chan_trung_ma
+    ThuMua.Tests.ChucNangTests.FR05_tao_sua_ngung_nha_cung_cap_va_chan_trung_ma
+    ThuMua.Tests.ChucNangTests.FR09_FR14_bo_trong_so_chung_tu_khong_loi_may_chu(controller: "BaoGia")
+    ThuMua.Tests.ChucNangTests.FR09_FR14_bo_trong_so_chung_tu_khong_loi_may_chu(controller: "HoaDonMuaHang")
+    ThuMua.Tests.ChucNangTests.FR06_FR07_huy_yeu_cau_nhap_giu_lich_su_va_khong_gui_lai
+    ThuMua.Tests.ChucNangTests.FR10_so_sanh_hien_gia_cua_cac_nha_cung_cap
+    ThuMua.Tests.ChucNangTests.FR13_FR15_hang_hong_khong_duoc_tinh_vao_so_luong_doi_chieu
+    ThuMua.Tests.ChucNangTests.FR08_passkey_can_mat_khau_truoc_khi_dang_ky
+    ThuMua.Tests.ChucNangTests.FR08_passkey_chan_sai_origin_hoac_khong_xac_minh_nguoi_dung(origin: "https://gia-mao.test", uv: True)
+    ThuMua.Tests.ChucNangTests.FR08_passkey_chan_sai_origin_hoac_khong_xac_minh_nguoi_dung(origin: "http://localhost:5176", uv: False)
+    ThuMua.Tests.ChucNangTests.FR08_passkey_chu_ky_that_duyet_dung_chung_tu
+    ThuMua.Tests.ChucNangTests.FR06_den_FR21_quy_trinh_xuyen_suot_bay_vai_tro_va_cac_khoa_ngoai
+    ThuMua.Tests.DienThoaiTests.MOBILE_PASSKEY_HTTPS_dang_ky_va_duyet_bang_thiet_bi
+    ThuMua.Tests.DienThoaiTests.MOBILE_PASSKEY_chan_thiet_bi_co_RP_hash_sai
+    ThuMua.Tests.DienThoaiTests.MOBILE_OTP_host_mang_noi_bo_duyet_dung_phien
+    ThuMua.Tests.DienThoaiTests.MOBILE_bang_chung_khong_chuyen_sang_phien_thiet_bi_khac
+    ThuMua.Tests.PhienXacThucTests.FR08_OTP_dung_chi_duoc_dung_mot_lan
+    ThuMua.Tests.PhienXacThucTests.FR08_OTP_khoa_sau_nam_lan_sai
+    ThuMua.Tests.PhienXacThucTests.FR08_OTP_het_han_sau_nam_phut
+    ThuMua.Tests.PhienXacThucTests.FR08_ma_khong_dung_cho_tai_khoan_phien_hay_chung_tu_khac(u: "u2", s: "session1", stamp: "stamp1", hash: "YeuCau-1-v1")
+    ThuMua.Tests.PhienXacThucTests.FR08_ma_khong_dung_cho_tai_khoan_phien_hay_chung_tu_khac(u: "u1", s: "session2", stamp: "stamp1", hash: "YeuCau-1-v1")
+    ThuMua.Tests.PhienXacThucTests.FR08_ma_khong_dung_cho_tai_khoan_phien_hay_chung_tu_khac(u: "u1", s: "session1", stamp: "stamp2", hash: "YeuCau-1-v1")
+    ThuMua.Tests.PhienXacThucTests.FR08_ma_khong_dung_cho_tai_khoan_phien_hay_chung_tu_khac(u: "u1", s: "session1", stamp: "stamp1", hash: "DonHang-1-v1")
+    ThuMua.Tests.PhienXacThucTests.FR08_ma_khong_dung_cho_tai_khoan_phien_hay_chung_tu_khac(u: "u1", s: "session1", stamp: "stamp1", hash: "YeuCau-1-v2")
+    ThuMua.Tests.PhienXacThucTests.FR08_ma_cu_mat_hieu_luc_khi_gui_ma_moi
+    ThuMua.Tests.PhienXacThucTests.FR08_bang_chung_da_xac_thuc_het_han_sau_hai_phut
+    ThuMua.Tests.PhienXacThucTests.FR08_duyet_dong_thoi_chi_mot_yeu_cau_duoc_nhan_bang_chung
+    ThuMua.Tests.PhienXacThucTests.FR08_gioi_han_gui_email_va_khoi_phuc_sau_nam_phut
+    ThuMua.Tests.PhienXacThucTests.FR08_thach_thuc_passkey_chi_duoc_kiem_tra_mot_lan
+    ThuMua.Tests.PhienXacThucTests.FR08_dang_ky_thiet_bi_khong_phai_bang_chung_phe_duyet
+    ThuMua.Tests.PhienXacThucTests.FR08_passkey_khong_hoi_sinh_phien_het_han_trong_luc_kiem_tra
+    ThuMua.Tests.PhienXacThucTests.FR08_ma_xac_minh_sat_han_van_duoc_hai_phut_de_duyet
+    ThuMua.Tests.T08DocLapTests.T08_no800k_kytruoc_phatsinh2tr_tra1tr2_du_no1tr6_SQL_khop
+    ThuMua.Tests.ToanVenDuLieuTests.DATA_CHECK_SQL_chan_so_luong_khong_duong(quantity: 0)
+    ThuMua.Tests.ToanVenDuLieuTests.DATA_CHECK_SQL_chan_so_luong_khong_duong(quantity: -1)
+    ThuMua.Tests.ToanVenDuLieuTests.DATA_FK_SQL_chan_dong_tham_chieu_vat_tu_khong_ton_tai
+    ThuMua.Tests.ToanVenDuLieuTests.DATA_UNIQUE_SQL_chan_so_yeu_cau_trung
+    ThuMua.Tests.ToanVenDuLieuTests.DATA_RESTRICT_SQL_giu_chung_tu_da_co_don_hang
+    ThuMua.Tests.ToanVenDuLieuTests.DATA_TRANSACTION_rollback_khong_luu_nua_chung_tu
+    ThuMua.Tests.ToanVenDuLieuTests.DATA_ROWVERSION_chan_hai_phien_ghi_de_noi_dung
+    ThuMua.Tests.ToanVenDuLieuTests.DATA_SCHEMA_luoc_do_SQL_khop_chuoi_nghiep_vu
+    ThuMua.Tests.ToanVenDuLieuTests.DATA_SCRIPT_SQL_tao_CSDL_moi_va_chay_lai_an_toan
+    ThuMua.Tests.Tuan8Tests.T06_sua_hoa_don_sai_giu_lich_su_chot_no_thi_khoa_sua_huy
+    ThuMua.Tests.Tuan8Tests.T06_thay_the_hoa_don_sai_giu_tham_chieu_goc
+    ThuMua.Tests.Tuan8Tests.T04_don_tu_choi_sua_phien_ban_cung_ID_va_gui_lai_tu_dau
+    ThuMua.Tests.Tuan8Tests.T09_quan_ly_chi_doc_khong_tu_ghi_no_thanh_toan
+    ThuMua.Tests.Tuan8Tests.T11_CSV_dung_bo_loc_BOM_va_chan_cong_thuc
+    ThuMua.Tests.Tuan8Tests.T11_phan_trang_tim_kiem_va_thoi_gian_HTTP_mau15
+    ThuMua.Tests.Tuan8Tests.T05_nhan_hang_sai_mien_khong_ghi_phieu(qty: "-1", damaged: "0")
+    ThuMua.Tests.Tuan8Tests.T05_nhan_hang_sai_mien_khong_ghi_phieu(qty: "1", damaged: "2")
+    ThuMua.Tests.Tuan8Tests.T05_nhan_hang_sai_mien_khong_ghi_phieu(qty: "21", damaged: "0")
+    ThuMua.Tests.Tuan8Tests.T05_nhan_hang_sai_mien_khong_ghi_phieu(qty: "0", damaged: "0")
+    ThuMua.Tests.Tuan8Tests.T05_nhan_hang_sai_mien_khong_ghi_phieu(qty: "0", damaged: "1")
+    ThuMua.Tests.Tuan8Tests.T05_nhan_hang_sai_mien_khong_ghi_phieu(qty: "1.5", damaged: "0")
+    ThuMua.Tests.Tuan8Tests.T05_nhan_hang_sai_mien_khong_ghi_phieu(qty: "20", damaged: "1.5")
+    ThuMua.Tests.Tuan8Tests.T02_hang_bu_hong_tieu_hao_bien_ban_va_can_can_cu_moi
+    ThuMua.Tests.Tuan8Tests.T07_hai_phien_lap_don_cung_yeu_cau_chi_tao_mot_don
+    ThuMua.Tests.Tuan8Tests.T07_duyet_cung_bang_chung_dong_thoi_chi_ghi_mot_quyet_dinh
+    ThuMua.Tests.Tuan8Tests.T09_khoa_tai_khoan_lam_mat_quyen_phien_dang_mo
+    ThuMua.Tests.Tuan8Tests.T04_yeu_cau_sai_khong_duoc_tao(kind: "lydo")
+    ThuMua.Tests.Tuan8Tests.T04_yeu_cau_sai_khong_duoc_tao(kind: "ngay")
+    ThuMua.Tests.Tuan8Tests.T04_yeu_cau_sai_khong_duoc_tao(kind: "trungdong")
+    ThuMua.Tests.Tuan8Tests.T04_yeu_cau_sai_khong_duoc_tao(kind: "vattungung")
+    ThuMua.Tests.Tuan8Tests.T04_yeu_cau_sai_khong_duoc_tao(kind: "nhomngung")
+    ThuMua.Tests.Tuan8Tests.T04_yeu_cau_sai_khong_duoc_tao(kind: "leChiec")
+    ThuMua.Tests.Tuan8Tests.T04_khong_tu_duyet_yeu_cau_hoac_don_do_minh_lap
+    ThuMua.Tests.Tuan8Tests.T05_chon_bao_gia_sai_nguon_hieu_luc_bi_chan(kind: "tuonglai")
+    ThuMua.Tests.Tuan8Tests.T05_chon_bao_gia_sai_nguon_hieu_luc_bi_chan(kind: "nccNgung")
+    ThuMua.Tests.Tuan8Tests.T05_chon_bao_gia_sai_nguon_hieu_luc_bi_chan(kind: "thieuDong")
+    ThuMua.Tests.Tuan8Tests.T05_chon_bao_gia_sai_nguon_hieu_luc_bi_chan(kind: "vuotLuong")
+    ThuMua.Tests.Tuan8Tests.T05_gia_gui_len_tu_client_khong_thay_gia_nguon
+    ThuMua.Tests.Tuan8Tests.T06_so_hoa_don_trung_cung_NCC_bi_chan_khac_NCC_duoc_luu
+    ThuMua.Tests.Tuan8Tests.T06_giu_tong_ke_khai_sai_va_khong_tao_no
+    ThuMua.Tests.Tuan8Tests.T07_tien_ngay_va_ma_giao_dich_sai_khong_ghi(kind: "0")
+    ThuMua.Tests.Tuan8Tests.T07_tien_ngay_va_ma_giao_dich_sai_khong_ghi(kind: "-1")
+    ThuMua.Tests.Tuan8Tests.T07_tien_ngay_va_ma_giao_dich_sai_khong_ghi(kind: "vuot")
+    ThuMua.Tests.Tuan8Tests.T07_tien_ngay_va_ma_giao_dich_sai_khong_ghi(kind: "ngaycu")
+    ThuMua.Tests.Tuan8Tests.T07_tien_ngay_va_ma_giao_dich_sai_khong_ghi(kind: "tuonglai")
+    ThuMua.Tests.Tuan8Tests.T07_tien_ngay_va_ma_giao_dich_sai_khong_ghi(kind: "trungma")
+    ThuMua.Tests.Tuan8Tests.T07_tra_sau_tat_toan_bi_chan
+    ThuMua.Tests.Tuan8Tests.T02_R32_nhan20_hong2_giao_bu_doi_chieu_lai_giu_lich_su
+    ThuMua.Tests.Tuan8Tests.T03_luong_tot_khong_duoc_dung_lai_va_kiem_tra_tung_dong
+    ThuMua.Tests.Tuan8Tests.T07_hai_phien_tra600k_khi_con800k_chi_mot_lan_duoc_ghi
+    ThuMua.Tests.Tuan8Tests.T07_nhan_hang_dong_thoi_va_gui_lai_cung_nonce
+    ThuMua.Tests.Tuan8Tests.T07_hai_hoa_don_dong_thoi_khong_dung_chung_hang_tot
+    ThuMua.Tests.Tuan8Tests.T10_loi_sau_tao_no_rollback_toan_bo_va_thu_lai_mot_lan
+    ThuMua.Tests.Tuan8Tests.T10_loi_sau_thanh_toan_khong_ghi_tien_hoac_nhat_ky_gia
+    ThuMua.Tests.Tuan8Tests.T06_SQL_chan_dong_phieu_thuoc_don_khac

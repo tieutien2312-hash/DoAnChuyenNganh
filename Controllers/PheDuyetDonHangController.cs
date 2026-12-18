@@ -27,7 +27,7 @@ public class PheDuyetDonHangController : Controller
         var donDatHang = await _coSoDuLieu.DonDatHang.AsNoTracking()
             .Include(x => x.YeuCauMua).Include(x => x.NhaCungCap)
             .Where(x => x.TrangThai == "ChoPheDuyet")
-            .OrderBy(x => x.NgayLap).ToListAsync();
+            .OrderBy(x => x.NgayDuKienGiao).ThenBy(x=>x.Id).TrangAsync(this);
         return View(new DanhSachDonDatHangViewModel { DonDatHang = donDatHang });
     }
 
@@ -52,6 +52,7 @@ public class PheDuyetDonHangController : Controller
         {
             return Conflict("Chỉ đơn đang chờ duyệt mới có thể được phê duyệt.");
         }
+        if(donDatHang.NguoiTaoId==nguoiDungId)return Forbid();
 
         if (string.IsNullOrWhiteSpace(xacThucId))
             return RedirectToAction("XacNhan", "XacThucPheDuyet", new { loai="DonHang", id });
@@ -110,6 +111,7 @@ public class PheDuyetDonHangController : Controller
         {
             return Conflict("Chỉ đơn đang chờ duyệt mới có thể bị từ chối.");
         }
+        if(donDatHang.NguoiTaoId==nguoiDungId)return Forbid();
 
         await using var giaoDich = await _coSoDuLieu.Database.BeginTransactionAsync();
         donDatHang.TrangThai = "TuChoi";

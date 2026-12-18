@@ -1,0 +1,19 @@
+{
+  "checks": [
+    "Build: 0 lỗi, 0 cảnh báo",
+    "22/22 ca mở trang và đăng nhập đạt",
+    "KPI không đổi: 14500000,10150000,4350000,1 đơn",
+    "Ảnh nội thất tải thành công",
+    "Không tràn ngang ở 1280×720, 1440×900, 924×686, 390×844",
+    "Menu điện thoại mở và đóng bằng Escape",
+    "Menu thu gọn không cuộn ngang",
+    "Các thẻ KPI bản cuối cùng cao 163px ở viewport 1280×720"
+  ],
+  "limits": [
+    "Chưa thử điện thoại vật lý trong đợt này",
+    "153 ca là mốc trước đợt giao diện; 22 ca được chạy lại, không cộng trùng"
+  ],
+  "brand": "Tiên Quý",
+  "photo": "Max Vakhtbovych / Pexels",
+  "source": "https://www.pexels.com/photo/bedroom-in-light-colors-with-soft-bed-6782338/"
+}

@@ -32,10 +32,28 @@ public class QuanLyThuMuaDbContext : IdentityDbContext<NguoiDung>
     public DbSet<GiaoDichThanhToan> GiaoDichThanhToan => Set<GiaoDichThanhToan>();
     public DbSet<LichSuThaoTac> LichSuThaoTac => Set<LichSuThaoTac>();
     public DbSet<ThietBiXacThuc> ThietBiXacThuc => Set<ThietBiXacThuc>();
+    public DbSet<BienBanGiaoBu> BienBanGiaoBu => Set<BienBanGiaoBu>();
 
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);
+        builder.Entity<NguoiDung>().HasOne<BoPhan>().WithMany().HasForeignKey(x=>x.BoPhanId).OnDelete(DeleteBehavior.Restrict);
+        builder.Entity<BienBanGiaoBu>().ToTable("BienBanGiaoBu",t=>t.HasCheckConstraint("CK_BienBanGiaoBu_Luong","SoLuongDuocBu > 0"));
+        builder.Entity<BienBanGiaoBu>().Property(x=>x.SoLuongDuocBu).HasPrecision(18,3);
+        builder.Entity<BienBanGiaoBu>().HasIndex(x=>x.SoBienBan).IsUnique();
+        builder.Entity<BienBanGiaoBu>().HasOne(x=>x.ChiTietPhieuNhapGoc).WithMany().HasForeignKey(x=>x.ChiTietPhieuNhapGocId).OnDelete(DeleteBehavior.Restrict);
+        builder.Entity<PhieuNhapHang>().HasOne(x=>x.BienBanGiaoBu).WithMany().HasForeignKey(x=>x.BienBanGiaoBuId).OnDelete(DeleteBehavior.Restrict);
+        builder.Entity<PhieuNhapHang>().HasIndex(x=>x.KhoaYeuCau).IsUnique().HasFilter("[KhoaYeuCau] IS NOT NULL");
+        builder.Entity<GiaoDichThanhToan>().HasIndex(x=>x.KhoaYeuCau).IsUnique().HasFilter("[KhoaYeuCau] IS NOT NULL");
+        builder.Entity<HoaDonMuaHang>().HasOne<HoaDonMuaHang>().WithMany().HasForeignKey(x=>x.HoaDonGocId).OnDelete(DeleteBehavior.Restrict);
+        builder.Entity<HoaDonMuaHang>().HasIndex(x=>x.HoaDonGocId).IsUnique().HasFilter("[HoaDonGocId] IS NOT NULL");
+        builder.Entity<DonDatHang>().HasIndex(x=>new{x.TrangThai,x.NgayDuKienGiao});
+        builder.Entity<DonDatHang>().Property(x=>x.PhienBanNoiDung).HasDefaultValue(1);
+        builder.Entity<PhieuNhapHang>().ToTable(t=>t.HasTrigger("TR_PhieuNhap_DungDon"));
+        builder.Entity<HoaDonMuaHang>().ToTable(t=>t.HasTrigger("TR_HoaDon_DungDon"));
+        builder.Entity<ChiTietPhieuNhap>().ToTable(t=>t.HasTrigger("TR_ChiTietPhieuNhap_DungDon"));
+        builder.Entity<ChiTietHoaDonMuaHang>().ToTable(t=>t.HasTrigger("TR_ChiTietHoaDon_DungDon"));
+        builder.Entity<HoaDonMuaHang>().HasIndex(x=>new{x.TrangThai,x.NgayHoaDon});
 
         builder.Entity<ThietBiXacThuc>().ToTable("ThietBiXacThuc");
         builder.Entity<ThietBiXacThuc>().Property(x => x.MaKhoa).IsUnicode(false);

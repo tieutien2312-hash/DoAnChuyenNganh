@@ -17,7 +17,8 @@
         {
             <div class="alert alert-warning">Chưa có báo giá nào được lựa chọn. Hãy quay lại so sánh báo giá trước.</div>
         }
-        <button type="submit" class="btn btn-primary" disabled="@(Model.BaoGia.Count == 0)">Tạo và gửi phê duyệt</button>
+        <button type="submit" class="btn btn-primary" disabled="@(Model.BaoGia.Count == 0)">Lưu đơn nháp</button>
+        <button type="submit" name="GuiNgay" value="true" class="btn btn-outline-primary" disabled="@(Model.BaoGia.Count == 0)">Tạo và gửi phê duyệt</button>
         <a asp-controller="BaoGia" asp-action="DanhSach" asp-route-yeuCauMuaId="@Model.YeuCauMuaId" class="btn btn-light">Quay lại</a>
     </form>
 </div>

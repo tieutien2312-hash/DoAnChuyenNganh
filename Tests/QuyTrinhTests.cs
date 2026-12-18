@@ -16,7 +16,7 @@ public partial class ChucNangTests
         await Status(await employee.Form("/YeuCauMua/ThemMoi",new()
         {
             ["BoPhanId"]=department.ToString(),["NgayCanHang"]=Date(7),["GhiChu"]=marker,
-            ["ChiTiet[0].VatTuId"]=item.ToString(),["ChiTiet[0].SoLuong"]="2"
+            ["ChiTiet[0].VatTuId"]=item.ToString(),["ChiTiet[0].SoLuong"]="20"
         }),HttpStatusCode.Redirect);
         var request=await f.Db(db=>db.YeuCauMua.SingleAsync(x=>x.GhiChu==marker));
         Assert.Equal("Nhap",request.TrangThai);
@@ -25,17 +25,19 @@ public partial class ChucNangTests
         var proof=await f.EmailProof(approver,"YeuCau",request.Id);
         await Status(await approver.Form("/PheDuyetYeuCau/PheDuyet/"+request.Id,new(){["xacThucId"]=proof}),HttpStatusCode.Redirect);
         var buyer=await f.Login("thumua");
+        var supplierCheaper=await f.Db(db=>db.NhaCungCap.Where(x=>x.Id!=supplier).Select(x=>x.Id).FirstAsync());
+        await Status(await buyer.Form("/BaoGia/ThemMoi",new(){["YeuCauMuaId"]=request.Id.ToString(),["NhaCungCapId"]=supplierCheaper.ToString(),["SoBaoGia"]=marker+"-RE",["NgayBaoGia"]=Date(),["NgayHetHan"]=Date(10),["ThoiGianGiaoHangNgay"]="8",["ChiTiet[0].VatTuId"]=item.ToString(),["ChiTiet[0].SoLuong"]="20",["ChiTiet[0].DonGia"]="96000"}),HttpStatusCode.Redirect);
         await Status(await buyer.Form("/BaoGia/ThemMoi",new()
         {
             ["YeuCauMuaId"]=request.Id.ToString(),["NhaCungCapId"]=supplier.ToString(),["SoBaoGia"]=marker,
             ["NgayBaoGia"]=Date(),["NgayHetHan"]=Date(10),["ThoiGianGiaoHangNgay"]="2",
-            ["ChiTiet[0].VatTuId"]=item.ToString(),["ChiTiet[0].SoLuong"]="2",["ChiTiet[0].DonGia"]="100000"
+            ["ChiTiet[0].VatTuId"]=item.ToString(),["ChiTiet[0].SoLuong"]="20",["ChiTiet[0].DonGia"]="100000"
         }),HttpStatusCode.Redirect);
         var quote=await f.Db(db=>db.BaoGia.SingleAsync(x=>x.SoBaoGia==marker));
         await Status(await buyer.Form("/BaoGia/LuaChon",new(){["BaoGiaId"]=quote.Id.ToString(),["LyDoLuaChon"]="Đúng quy cách và thời gian giao hàng"}),HttpStatusCode.Redirect);
-        await Status(await buyer.Form("/DonDatHang/ThemMoi",new(){["YeuCauMuaId"]=request.Id.ToString(),["BaoGiaId"]=quote.Id.ToString()}),HttpStatusCode.Redirect);
+        await Status(await buyer.Form("/DonDatHang/ThemMoi",new(){["YeuCauMuaId"]=request.Id.ToString(),["BaoGiaId"]=quote.Id.ToString(),["GuiNgay"]="true"}),HttpStatusCode.Redirect);
         var order=await f.Db(db=>db.DonDatHang.Include(x=>x.ChiTiet).SingleAsync(x=>x.YeuCauMuaId==request.Id));
-        Assert.Equal(200000m,order.TongTien);
+        Assert.Equal(2000000m,order.TongTien);
         proof=await f.EmailProof(approver,"DonHang",order.Id);
         await Status(await approver.Form("/PheDuyetDonHang/PheDuyet/"+order.Id,new(){["xacThucId"]=proof}),HttpStatusCode.Redirect);
         Assert.Contains("Đã xác thực bằng mã email",WebUtility.HtmlDecode(await approver.Client.GetStringAsync("/DonDatHang/ChiTiet/"+order.Id)));
@@ -45,29 +47,29 @@ public partial class ChucNangTests
             await Status(await warehouse.Form("/NhapHang/ThemMoi",new()
             {
                 ["DonDatHangId"]=order.Id.ToString(),["NgayNhap"]=Date(),["ChiTiet[0].ChiTietDonDatHangId"]=detail,
-                ["ChiTiet[0].SoLuongThucNhan"]="1",["ChiTiet[0].SoLuongHong"]="0",["ChiTiet[0].TinhTrang"]="Đạt"
+                ["ChiTiet[0].SoLuongThucNhan"]=round==0?"8":"12",["ChiTiet[0].SoLuongHong"]="0",["ChiTiet[0].TinhTrang"]="Đạt"
             }),HttpStatusCode.Redirect);
             Assert.Equal(round==0?"DaGiaoMotPhan":"DaGiaoDu",await f.Db(db=>db.DonDatHang.Where(x=>x.Id==order.Id).Select(x=>x.TrangThai).SingleAsync()));
         }
         var accountant=await f.Login("ketoan");
         await Status(await accountant.Form("/HoaDonMuaHang/ThemMoi",new()
         {
-            ["DonDatHangId"]=order.Id.ToString(),["SoHoaDon"]=marker,["NgayHoaDon"]=Date(),["HanThanhToan"]=Date(30),
-            ["ChiTiet[0].ChiTietDonDatHangId"]=detail,["ChiTiet[0].SoLuong"]="2",["ChiTiet[0].DonGia"]="100000"
+            ["DonDatHangId"]=order.Id.ToString(),["SoHoaDon"]=marker,["NgayHoaDon"]=Date(),["HanThanhToan"]=Date(30),["TongTienKeKhai"]="2000000",
+            ["ChiTiet[0].ChiTietDonDatHangId"]=detail,["ChiTiet[0].SoLuong"]="20",["ChiTiet[0].DonGia"]="100000"
         }),HttpStatusCode.Redirect);
         var invoice=await f.Db(db=>db.HoaDonMuaHang.SingleAsync(x=>x.SoHoaDon==marker));
         await Status(await accountant.Form("/DoiChieuChungTu/DoiChieu/"+invoice.Id),HttpStatusCode.Redirect);
         var debt=await f.Db(db=>db.CongNoPhaiTra.SingleAsync(x=>x.HoaDonMuaHangId==invoice.Id));
-        Assert.Equal(200000m,debt.TongTienPhaiTra);
+        Assert.Equal(2000000m,debt.TongTienPhaiTra);
         await Status(await accountant.Form("/DoiChieuChungTu/DoiChieu/"+invoice.Id),HttpStatusCode.Conflict);
         for(var round=0;round<2;round++)
         {
             await Status(await accountant.Form("/ThanhToan/GhiNhan",new()
             {
-                ["CongNoPhaiTraId"]=debt.Id.ToString(),["SoTien"]="100000",["NgayThanhToan"]=Date(),
+                ["CongNoPhaiTraId"]=debt.Id.ToString(),["SoTien"]=round==0?"1200000":"800000",["NgayThanhToan"]=Date(),
                 ["PhuongThuc"]="ChuyenKhoan",["MaGiaoDich"]=marker+"-"+round
             }),HttpStatusCode.Redirect);
-            Assert.Equal((round+1)*100000m,await f.Db(db=>db.GiaoDichThanhToan.Where(x=>x.CongNoPhaiTraId==debt.Id).SumAsync(x=>x.SoTien)));
+            Assert.Equal(round==0?1200000m:2000000m,await f.Db(db=>db.GiaoDichThanhToan.Where(x=>x.CongNoPhaiTraId==debt.Id).SumAsync(x=>x.SoTien)));
         }
         var manager=await f.Login("quanly");await Status(await manager.Client.GetAsync("/BaoCao/DanhSach"),HttpStatusCode.OK);
         var admin=await f.Login("admin");await Status(await admin.Client.GetAsync("/TaiKhoan/QuanLy"),HttpStatusCode.OK);

@@ -1,0 +1,230 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Def_DatHangVaNhanHang" targetNamespace="urn:nhom6:tienquy:20261217" exporter="Nhom6" exporterVersion="20261217">
+  <bpmn:process id="DatHangVaNhanHang" name="Báo giá, đơn và nhận hàng" isExecutable="false">
+    <bpmn:documentation>Mô hình đề xuất đồng bộ bản triển khai 17/12/2026; không phải khảo sát doanh nghiệp thật. Các quyết định lưu bằng transaction và được kiểm tra lại phía server.</bpmn:documentation>
+    <bpmn:laneSet id="DatHangVaNhanHang_lanes">
+      <bpmn:lane id="DatHangVaNhanHang_lane_0" name="Thu mua">
+        <bpmn:flowNodeRef>dh_start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>dh_bg</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>dh_lap</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>dh_gui</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>dh_sua</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="DatHangVaNhanHang_lane_1" name="Người phê duyệt">
+        <bpmn:flowNodeRef>dh_duyet</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>dh_gate</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="DatHangVaNhanHang_lane_2" name="Kho">
+        <bpmn:flowNodeRef>dh_nhan</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>dh_hong</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>dh_bb</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>dh_bu</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>dh_du</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>dh_end</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="dh_start" name="Yêu cầu đã duyệt">
+      <bpmn:outgoing>DatHangVaNhanHang_f0</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:userTask id="dh_bg" name="Ghi/so sánh và chọn báo giá có lý do">
+      <bpmn:incoming>DatHangVaNhanHang_f0</bpmn:incoming>
+      <bpmn:outgoing>DatHangVaNhanHang_f1</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="dh_lap" name="Lập một đơn hoặc sửa phiên bản cùng ID">
+      <bpmn:incoming>DatHangVaNhanHang_f1</bpmn:incoming>
+      <bpmn:outgoing>DatHangVaNhanHang_f2</bpmn:outgoing>
+      <bpmn:incoming>DatHangVaNhanHang_f6</bpmn:incoming>
+    </bpmn:userTask>
+    <bpmn:userTask id="dh_gui" name="Gửi đơn nháp">
+      <bpmn:incoming>DatHangVaNhanHang_f2</bpmn:incoming>
+      <bpmn:outgoing>DatHangVaNhanHang_f3</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="dh_duyet" name="Xem nguồn, xác thực và quyết định">
+      <bpmn:incoming>DatHangVaNhanHang_f3</bpmn:incoming>
+      <bpmn:outgoing>DatHangVaNhanHang_f4</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="dh_gate" name="Duyệt?">
+      <bpmn:incoming>DatHangVaNhanHang_f4</bpmn:incoming>
+      <bpmn:outgoing>DatHangVaNhanHang_f5</bpmn:outgoing>
+      <bpmn:outgoing>DatHangVaNhanHang_f7</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="dh_sua" name="Từ chối có lý do; thu mua sửa phiên bản">
+      <bpmn:incoming>DatHangVaNhanHang_f5</bpmn:incoming>
+      <bpmn:outgoing>DatHangVaNhanHang_f6</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="dh_nhan" name="Nhận từng đợt; ghi hỏng/tốt">
+      <bpmn:incoming>DatHangVaNhanHang_f7</bpmn:incoming>
+      <bpmn:outgoing>DatHangVaNhanHang_f8</bpmn:outgoing>
+      <bpmn:incoming>DatHangVaNhanHang_f14</bpmn:incoming>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="dh_hong" name="Hỏng cần bù?">
+      <bpmn:incoming>DatHangVaNhanHang_f8</bpmn:incoming>
+      <bpmn:outgoing>DatHangVaNhanHang_f9</bpmn:outgoing>
+      <bpmn:outgoing>DatHangVaNhanHang_f12</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="dh_bb" name="Xác nhận trả hỏng và căn cứ bù đúng hạn mức">
+      <bpmn:incoming>DatHangVaNhanHang_f9</bpmn:incoming>
+      <bpmn:outgoing>DatHangVaNhanHang_f10</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="dh_bu" name="Nhận bù theo biên bản; kiểm hạn mức">
+      <bpmn:incoming>DatHangVaNhanHang_f10</bpmn:incoming>
+      <bpmn:outgoing>DatHangVaNhanHang_f11</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:exclusiveGateway id="dh_du" name="Mọi dòng đủ tốt?">
+      <bpmn:incoming>DatHangVaNhanHang_f11</bpmn:incoming>
+      <bpmn:incoming>DatHangVaNhanHang_f12</bpmn:incoming>
+      <bpmn:outgoing>DatHangVaNhanHang_f13</bpmn:outgoing>
+      <bpmn:outgoing>DatHangVaNhanHang_f14</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:endEvent id="dh_end" name="Đã giao đủ hàng tốt">
+      <bpmn:incoming>DatHangVaNhanHang_f13</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="DatHangVaNhanHang_f0" sourceRef="dh_start" targetRef="dh_bg" />
+    <bpmn:sequenceFlow id="DatHangVaNhanHang_f1" sourceRef="dh_bg" targetRef="dh_lap" />
+    <bpmn:sequenceFlow id="DatHangVaNhanHang_f2" sourceRef="dh_lap" targetRef="dh_gui" />
+    <bpmn:sequenceFlow id="DatHangVaNhanHang_f3" sourceRef="dh_gui" targetRef="dh_duyet" />
+    <bpmn:sequenceFlow id="DatHangVaNhanHang_f4" sourceRef="dh_duyet" targetRef="dh_gate" />
+    <bpmn:sequenceFlow id="DatHangVaNhanHang_f5" sourceRef="dh_gate" targetRef="dh_sua" name="Từ chối" />
+    <bpmn:sequenceFlow id="DatHangVaNhanHang_f6" sourceRef="dh_sua" targetRef="dh_lap" name="Chưa có chứng từ sau" />
+    <bpmn:sequenceFlow id="DatHangVaNhanHang_f7" sourceRef="dh_gate" targetRef="dh_nhan" name="Đã duyệt" />
+    <bpmn:sequenceFlow id="DatHangVaNhanHang_f8" sourceRef="dh_nhan" targetRef="dh_hong" />
+    <bpmn:sequenceFlow id="DatHangVaNhanHang_f9" sourceRef="dh_hong" targetRef="dh_bb" name="Có" />
+    <bpmn:sequenceFlow id="DatHangVaNhanHang_f10" sourceRef="dh_bb" targetRef="dh_bu" />
+    <bpmn:sequenceFlow id="DatHangVaNhanHang_f11" sourceRef="dh_bu" targetRef="dh_du" />
+    <bpmn:sequenceFlow id="DatHangVaNhanHang_f12" sourceRef="dh_hong" targetRef="dh_du" name="Không" />
+    <bpmn:sequenceFlow id="DatHangVaNhanHang_f13" sourceRef="dh_du" targetRef="dh_end" name="Đủ" />
+    <bpmn:sequenceFlow id="DatHangVaNhanHang_f14" sourceRef="dh_du" targetRef="dh_nhan" name="Còn thiếu: nhận thường còn hạn mức hoặc căn cứ bù mới" />
+  </bpmn:process>
+  <bpmndi:BPMNDiagram id="DatHangVaNhanHang_diagram">
+    <bpmndi:BPMNPlane id="DatHangVaNhanHang_plane" bpmnElement="DatHangVaNhanHang">
+      <bpmndi:BPMNShape id="DatHangVaNhanHang_lane_shape0" bpmnElement="DatHangVaNhanHang_lane_0" isHorizontal="true">
+        <dc:Bounds x="20" y="30" width="2276" height="165" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DatHangVaNhanHang_lane_shape1" bpmnElement="DatHangVaNhanHang_lane_1" isHorizontal="true">
+        <dc:Bounds x="20" y="195" width="2276" height="165" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="DatHangVaNhanHang_lane_shape2" bpmnElement="DatHangVaNhanHang_lane_2" isHorizontal="true">
+        <dc:Bounds x="20" y="360" width="2276" height="165" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="dh_start_shape" bpmnElement="dh_start">
+        <dc:Bounds x="90" y="70" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="dh_bg_shape" bpmnElement="dh_bg">
+        <dc:Bounds x="280" y="70" width="146" height="68" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="dh_lap_shape" bpmnElement="dh_lap">
+        <dc:Bounds x="470" y="70" width="146" height="68" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="dh_gui_shape" bpmnElement="dh_gui">
+        <dc:Bounds x="660" y="70" width="146" height="68" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="dh_duyet_shape" bpmnElement="dh_duyet">
+        <dc:Bounds x="850" y="235" width="146" height="68" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="dh_gate_shape" bpmnElement="dh_gate">
+        <dc:Bounds x="1040" y="235" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="dh_sua_shape" bpmnElement="dh_sua">
+        <dc:Bounds x="1230" y="70" width="146" height="68" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="dh_nhan_shape" bpmnElement="dh_nhan">
+        <dc:Bounds x="1230" y="400" width="146" height="68" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="dh_hong_shape" bpmnElement="dh_hong">
+        <dc:Bounds x="1420" y="400" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="dh_bb_shape" bpmnElement="dh_bb">
+        <dc:Bounds x="1610" y="400" width="146" height="68" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="dh_bu_shape" bpmnElement="dh_bu">
+        <dc:Bounds x="1800" y="400" width="146" height="68" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="dh_du_shape" bpmnElement="dh_du">
+        <dc:Bounds x="1990" y="400" width="50" height="50" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="dh_end_shape" bpmnElement="dh_end">
+        <dc:Bounds x="2180" y="400" width="36" height="36" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="DatHangVaNhanHang_edge0" bpmnElement="DatHangVaNhanHang_f0">
+        <di:waypoint x="126" y="88.0" />
+        <di:waypoint x="305" y="88.0" />
+        <di:waypoint x="305" y="104.0" />
+        <di:waypoint x="280" y="104.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DatHangVaNhanHang_edge1" bpmnElement="DatHangVaNhanHang_f1">
+        <di:waypoint x="426" y="104.0" />
+        <di:waypoint x="470" y="104.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DatHangVaNhanHang_edge2" bpmnElement="DatHangVaNhanHang_f2">
+        <di:waypoint x="616" y="104.0" />
+        <di:waypoint x="660" y="104.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DatHangVaNhanHang_edge3" bpmnElement="DatHangVaNhanHang_f3">
+        <di:waypoint x="806" y="104.0" />
+        <di:waypoint x="875" y="104.0" />
+        <di:waypoint x="875" y="269.0" />
+        <di:waypoint x="850" y="269.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DatHangVaNhanHang_edge4" bpmnElement="DatHangVaNhanHang_f4">
+        <di:waypoint x="996" y="269.0" />
+        <di:waypoint x="1065" y="269.0" />
+        <di:waypoint x="1065" y="260.0" />
+        <di:waypoint x="1040" y="260.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DatHangVaNhanHang_edge5" bpmnElement="DatHangVaNhanHang_f5">
+        <di:waypoint x="1090" y="260.0" />
+        <di:waypoint x="1255" y="260.0" />
+        <di:waypoint x="1255" y="104.0" />
+        <di:waypoint x="1230" y="104.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DatHangVaNhanHang_edge6" bpmnElement="DatHangVaNhanHang_f6">
+        <di:waypoint x="1376" y="104.0" />
+        <di:waypoint x="470" y="104.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DatHangVaNhanHang_edge7" bpmnElement="DatHangVaNhanHang_f7">
+        <di:waypoint x="1090" y="260.0" />
+        <di:waypoint x="1255" y="260.0" />
+        <di:waypoint x="1255" y="434.0" />
+        <di:waypoint x="1230" y="434.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DatHangVaNhanHang_edge8" bpmnElement="DatHangVaNhanHang_f8">
+        <di:waypoint x="1376" y="434.0" />
+        <di:waypoint x="1445" y="434.0" />
+        <di:waypoint x="1445" y="425.0" />
+        <di:waypoint x="1420" y="425.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DatHangVaNhanHang_edge9" bpmnElement="DatHangVaNhanHang_f9">
+        <di:waypoint x="1470" y="425.0" />
+        <di:waypoint x="1635" y="425.0" />
+        <di:waypoint x="1635" y="434.0" />
+        <di:waypoint x="1610" y="434.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DatHangVaNhanHang_edge10" bpmnElement="DatHangVaNhanHang_f10">
+        <di:waypoint x="1756" y="434.0" />
+        <di:waypoint x="1800" y="434.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DatHangVaNhanHang_edge11" bpmnElement="DatHangVaNhanHang_f11">
+        <di:waypoint x="1946" y="434.0" />
+        <di:waypoint x="2015" y="434.0" />
+        <di:waypoint x="2015" y="425.0" />
+        <di:waypoint x="1990" y="425.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DatHangVaNhanHang_edge12" bpmnElement="DatHangVaNhanHang_f12">
+        <di:waypoint x="1470" y="425.0" />
+        <di:waypoint x="1990" y="425.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DatHangVaNhanHang_edge13" bpmnElement="DatHangVaNhanHang_f13">
+        <di:waypoint x="2040" y="425.0" />
+        <di:waypoint x="2205" y="425.0" />
+        <di:waypoint x="2205" y="418.0" />
+        <di:waypoint x="2180" y="418.0" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="DatHangVaNhanHang_edge14" bpmnElement="DatHangVaNhanHang_f14">
+        <di:waypoint x="2040" y="425.0" />
+        <di:waypoint x="2065" y="425.0" />
+        <di:waypoint x="2065" y="434.0" />
+        <di:waypoint x="1230" y="434.0" />
+      </bpmndi:BPMNEdge>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>

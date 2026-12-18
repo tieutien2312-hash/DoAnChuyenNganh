@@ -15,7 +15,7 @@ public class YeuCauMuaFormViewModel
     [DataType(DataType.Date)]
     public DateTime? NgayCanHang { get; set; }
 
-    [StringLength(500, ErrorMessage = "Ghi chú tối đa 500 ký tự.")]
+    [Required(ErrorMessage="Vui lòng nhập lý do mua."),StringLength(500, ErrorMessage = "Ghi chú tối đa 500 ký tự.")]
     public string? GhiChu { get; set; }
 
     [MinLength(1, ErrorMessage = "Yêu cầu cần có ít nhất một vật tư.")]

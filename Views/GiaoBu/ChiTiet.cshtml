@@ -1,0 +1,9 @@
+@model DAChuyenNganh.Models.Entities.BienBanGiaoBu
+@using DAChuyenNganh.Data
+@{ViewData["Title"]="Biên bản giao bù";decimal daNhan=ViewBag.DaNhan;var goc=Model.ChiTietPhieuNhapGoc!;}
+<div class="page-heading"><div><p class="eyebrow">BIÊN BẢN ĐÃ XÁC NHẬN</p><h1>@Model.SoBienBan</h1></div><button class="btn btn-light" data-print type="button">In biên bản</button></div>
+<section class="content-card"><h2>@goc.ChiTietDonDatHang?.VatTu?.TenVatTu</h2><dl class="document-info"><dt>Phiếu nhận gốc</dt><dd><a asp-controller="NhapHang" asp-action="ChiTiet" asp-route-id="@goc.PhieuNhapHangId">@goc.PhieuNhapHang?.SoPhieuNhap</a></dd><dt>Đơn đặt hàng</dt><dd>@goc.PhieuNhapHang?.DonDatHang?.SoDonDatHang</dd><dt>Hỏng ở dòng gốc</dt><dd>@goc.SoLuongHong.ToString("#,0.###",HienThi.VanHoa)</dd><dt>Lượng được bù</dt><dd>@Model.SoLuongDuocBu.ToString("#,0.###",HienThi.VanHoa)</dd><dt>Đã thực nhận bù</dt><dd>@daNhan.ToString("#,0.###",HienThi.VanHoa)</dd><dt>Hạn mức còn lại</dt><dd>@((Model.SoLuongDuocBu-daNhan).ToString("#,0.###",HienThi.VanHoa))</dd><dt>Lý do</dt><dd>@Model.LyDo</dd><dt>Người lập và xác nhận</dt><dd>@Model.NguoiLapId · @DAChuyenNganh.Services.QuyUoc.GioVietNam(Model.ThoiDiem).ToString("dd/MM/yyyy HH:mm")</dd></dl>
+@if(User.IsInRole(VaiTroHeThong.NhanVienKho) && daNhan<Model.SoLuongDuocBu){<a class="btn btn-primary" asp-controller="NhapHang" asp-action="ThemMoi" asp-route-donDatHangId="@goc.PhieuNhapHang!.DonDatHangId" asp-route-bienBanGiaoBuId="@Model.Id">Ghi nhận hàng bù</a>}
+<p class="form-note mt-3">Hạn mức trừ theo thực nhận bù, gồm cả hàng bù hỏng. Hàng bù hỏng cần biên bản mới từ dòng nhận bù đó.</p></section>
+
+<partial name="_ChuKyChungTu" />

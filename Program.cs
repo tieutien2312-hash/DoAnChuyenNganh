@@ -10,8 +10,12 @@ using Fido2NetLib;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddControllersWithViews();
+builder.Services.AddControllersWithViews(options=>options.Filters.Add<BoLocLoi>());
 builder.Services.AddScoped<BaoCaoService>();
+builder.Services.AddScoped<DieuHanhService>();
+builder.Services.AddScoped<NhapHangService>();
+builder.Services.AddScoped<DoiChieuService>();
+builder.Services.AddSingleton<DiemKiemThu>();
 builder.Services.AddMemoryCache();
 builder.Services.AddDistributedMemoryCache();
 builder.Services.AddSession(options =>
@@ -72,7 +76,7 @@ builder.Services.ConfigureApplicationCookie(options =>
     {
         var quanLyDangNhap = context.HttpContext.RequestServices.GetRequiredService<SignInManager<NguoiDung>>();
         var nguoiDung = await quanLyDangNhap.ValidateSecurityStampAsync(context.Principal);
-        if (nguoiDung is not { DangHoatDong: true })
+        if (nguoiDung is not { DangHoatDong: true } || await quanLyDangNhap.UserManager.IsLockedOutAsync(nguoiDung))
         {
             context.RejectPrincipal();
             await context.HttpContext.SignOutAsync(IdentityConstants.ApplicationScheme);
@@ -96,8 +100,11 @@ if (!app.Environment.IsEnvironment("Testing"))
         var db = phamVi.ServiceProvider.GetRequiredService<QuanLyThuMuaDbContext>();
         DuLieuKiemThu.KiemTraCoSoDuLieu(db);
         await db.Database.MigrateAsync();
-        await DuLieuKiemThu.TaoAsync(db,quanLyNguoiDung,quanLyVaiTro);
-        Console.WriteLine("Đã tạo dữ liệu kiểm thử. Xem tài khoản và kịch bản tại docs/KIEM_THU.html.");
+        var matKhauDemo=app.Configuration["Demo:MatKhau"];
+        if(string.IsNullOrWhiteSpace(matKhauDemo)) throw new InvalidOperationException("Hãy đặt Demo:MatKhau trong User Secrets hoặc biến môi trường trước khi tạo dữ liệu demo.");
+        await DuLieuKiemThu.TaoAsync(db,quanLyNguoiDung,quanLyVaiTro,matKhauDemo);
+        if(builder.Configuration.GetValue<bool>("demo-tien-quy"))await DuLieuTienQuy.TaoAsync(db);
+        Console.WriteLine("Đã tạo dữ liệu kiểm thử. Xem hướng dẫn và kịch bản tại README.md và docs/Demo.md.");
         return;
     }
     await KhoiTaoDuLieu.TaoVaiTroAsync(quanLyVaiTro);

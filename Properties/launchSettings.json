@@ -1,4 +1,4 @@
-﻿{
+{
   "$schema": "http://json.schemastore.org/launchsettings.json",
   "iisSettings": {
     "windowsAuthentication": false,
@@ -52,6 +52,17 @@
       "launchBrowser": true,
       "environmentVariables": {
         "ASPNETCORE_ENVIRONMENT": "Development"
+      }
+    },
+    "tienquy": {
+      "commandName": "Project",
+      "dotnetRunMessages": true,
+      "launchBrowser": false,
+      "applicationUrl": "http://localhost:5188",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "ConnectionStrings__KetNoiMacDinh": "Server=localhost;Database=ThuMuaVatTuKhachSan_KiemThu_TienQuy_20261217;Integrated Security=True;Encrypt=True;TrustServerCertificate=True;MultipleActiveResultSets=False",
+        "Passkey__Origins__0": "http://localhost:5188"
       }
     }
   }

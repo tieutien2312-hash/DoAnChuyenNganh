@@ -7,10 +7,11 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
+using DAChuyenNganh.Services;
 
 namespace DAChuyenNganh.Controllers;
 
-[Authorize(Roles = "QuanTriVien,NhanVienThuMua,NguoiPheDuyet,NhanVienKho,KeToan")]
+[Authorize(Roles = "QuanTriVien,NhanVienThuMua,NguoiPheDuyet,NhanVienKho,KeToan,QuanLyKhachSan")]
 public class DonDatHangController : Controller
 {
     private readonly QuanLyThuMuaDbContext _coSoDuLieu;
@@ -23,7 +24,7 @@ public class DonDatHangController : Controller
     }
 
     [HttpGet]
-    public async Task<IActionResult> DanhSach(string? tuKhoa, string? trangThai)
+    public async Task<IActionResult> DanhSach(string? tuKhoa, string? trangThai,bool treHan=false)
     {
         var query=DonDatHangDuocXem().AsNoTracking().Include(x=>x.NhaCungCap).Include(x=>x.YeuCauMua).AsQueryable();
         if (!string.IsNullOrWhiteSpace(tuKhoa))
@@ -32,7 +33,8 @@ public class DonDatHangController : Controller
             query=query.Where(x=>x.SoDonDatHang.Contains(tuKhoa) || x.NhaCungCap!.TenNhaCungCap.Contains(tuKhoa));
         }
         if (!string.IsNullOrWhiteSpace(trangThai)) query=query.Where(x=>x.TrangThai==trangThai);
-        var donDatHang=await query.OrderByDescending(x=>x.NgayLap).ToListAsync();
+        if(treHan)query=query.Where(x=>x.NgayDuKienGiao<DateTime.Today && (x.TrangThai=="DaPheDuyet" || x.TrangThai=="DaGiaoMotPhan"));
+        var donDatHang=await query.OrderByDescending(x=>x.NgayLap).ThenByDescending(x=>x.Id).TrangAsync(this);
         return View(new DanhSachDonDatHangViewModel { DonDatHang = donDatHang });
     }
 
@@ -101,6 +103,11 @@ public class DonDatHangController : Controller
         }
 
         await using var giaoDich = await _coSoDuLieu.Database.BeginTransactionAsync(IsolationLevel.Serializable);
+        await QuyUoc.KhoaYeuCau(_coSoDuLieu,yeuCau.Id);
+        baoGia=await _coSoDuLieu.BaoGia.Include(x=>x.NhaCungCap).Include(x=>x.ChiTiet).SingleAsync(x=>x.Id==moHinh.BaoGiaId);
+        if(!baoGia.DuocChon || baoGia.NgayBaoGia.Date>QuyUoc.HomNay || baoGia.NgayHetHan?.Date<QuyUoc.HomNay || baoGia.NhaCungCap is not {DangHoatDong:true})return Conflict("Báo giá nguồn đã thay đổi, sai hiệu lực hoặc NCC ngừng dùng. Hãy chọn lại.");
+        var nhuCau=await _coSoDuLieu.ChiTietYeuCauMua.Where(x=>x.YeuCauMuaId==yeuCau.Id).ToDictionaryAsync(x=>x.VatTuId,x=>x.SoLuong);
+        if(baoGia.ChiTiet.Count!=nhuCau.Count || baoGia.ChiTiet.Any(x=>!nhuCau.ContainsKey(x.VatTuId) || x.SoLuong<=0 || x.SoLuong>nhuCau[x.VatTuId])) return Conflict("Báo giá thiếu dòng hoặc lượng vượt yêu cầu đã duyệt.");
         if (await _coSoDuLieu.DonDatHang.AnyAsync(x => x.YeuCauMuaId == yeuCau.Id))
         {
             return Conflict("Yêu cầu này đã có đơn đặt hàng.");
@@ -113,8 +120,9 @@ public class DonDatHangController : Controller
             NhaCungCapId = baoGia.NhaCungCapId,
             BaoGiaId = baoGia.Id,
             NgayLap = DateTime.UtcNow,
-            TrangThai = "ChoPheDuyet",
-            TongTien = baoGia.ChiTiet.Sum(x => x.SoLuong * x.DonGia),
+            NgayDuKienGiao=QuyUoc.HomNay.AddDays(baoGia.ThoiGianGiaoHangNgay??0),
+            TrangThai = moHinh.GuiNgay?"ChoPheDuyet":"Nhap",
+            TongTien = baoGia.ChiTiet.Sum(x => QuyUoc.ThanhTien(x.SoLuong,x.DonGia)),
             NguoiTaoId = nguoiDungId,
             ChiTiet = baoGia.ChiTiet.Select(x => new ChiTietDonDatHang
             {
@@ -128,7 +136,7 @@ public class DonDatHangController : Controller
         {
             DonDatHang = donDatHang,
             NguoiThucHienId = nguoiDungId,
-            HanhDong = "GuiDuyet",
+            HanhDong = moHinh.GuiNgay?"GuiDuyet":"TaoNhap",
             ThoiDiem = DateTime.UtcNow
         });
         _coSoDuLieu.LichSuThaoTac.Add(new LichSuThaoTac
@@ -151,7 +159,7 @@ public class DonDatHangController : Controller
             await giaoDich.RollbackAsync();
             return Conflict("Yêu cầu vừa được chuyển thành đơn hàng hoặc không còn hợp lệ. Hãy tải lại trang.");
         }
-        TempData["ThongBao"] = $"Đã lập đơn {donDatHang.SoDonDatHang} và gửi phê duyệt.";
+        TempData["ThongBao"] = $"Đã lập đơn {donDatHang.SoDonDatHang}. " + (moHinh.GuiNgay?"Đã gửi phê duyệt.":"Kiểm tra nội dung rồi gửi phê duyệt.");
         return RedirectToAction(nameof(ChiTiet), new { id = donDatHang.Id });
     }
 
@@ -170,7 +178,7 @@ public class DonDatHangController : Controller
         var soLuongDaNhanTheoDong = await _coSoDuLieu.ChiTietPhieuNhap.AsNoTracking()
             .Where(x => x.ChiTietDonDatHang!.DonDatHangId == id)
             .GroupBy(x => x.ChiTietDonDatHangId)
-            .Select(x => new { ChiTietDonDatHangId = x.Key, SoLuong = x.Sum(y => y.SoLuongThucNhan) })
+            .Select(x => new { ChiTietDonDatHangId = x.Key, SoLuong = x.Sum(y => y.SoLuongThucNhan-y.SoLuongHong) })
             .ToDictionaryAsync(x => x.ChiTietDonDatHangId, x => x.SoLuong);
         return View(new ChiTietDonDatHangViewModel
         {
@@ -182,6 +190,53 @@ public class DonDatHangController : Controller
                 .Select(x=>new LichSuXuLyViewModel(x.HanhDong,x.ThoiDiem,
                     _coSoDuLieu.Users.Where(u=>u.Id==x.NguoiThucHienId).Select(u=>u.HoTen).FirstOrDefault()??x.NguoiThucHienId,x.LyDo)).ToListAsync()
         });
+    }
+
+    [Authorize(Roles=VaiTroHeThong.NhanVienThuMua),HttpGet]
+    public async Task<IActionResult> ChinhSua(int id)
+    {
+        var d=await _coSoDuLieu.DonDatHang.AsNoTracking().Include(x=>x.ChiTiet).ThenInclude(x=>x.VatTu).SingleOrDefaultAsync(x=>x.Id==id && x.NguoiTaoId==QuyUoc.Nguoi(User));
+        if(d is null)return NotFound();
+        if(d.TrangThai is not ("Nhap" or "TuChoi"))return Conflict("Chỉ sửa bản nháp hoặc đơn bị từ chối chưa có chứng từ sau.");
+        return View(new SuaDonViewModel{Id=id,SoDon=d.SoDonDatHang,PhienBan=Convert.ToBase64String(d.RowVersion),NgayDuKienGiao=d.NgayDuKienGiao??QuyUoc.HomNay,Dong=d.ChiTiet.Select(x=>new SuaDongDon{Id=x.Id,Ten=x.VatTu?.TenVatTu??"",SoLuong=x.SoLuong,DonGia=x.DonGia}).ToList()});
+    }
+    [Authorize(Roles=VaiTroHeThong.NhanVienThuMua),HttpPost,ValidateAntiForgeryToken]
+    public async Task<IActionResult> ChinhSua(SuaDonViewModel m)
+    {
+        await using var tx=await _coSoDuLieu.Database.BeginTransactionAsync();await QuyUoc.KhoaDon(_coSoDuLieu,m.Id);
+        var d=await _coSoDuLieu.DonDatHang.Include(x=>x.ChiTiet).ThenInclude(x=>x.VatTu).Include(x=>x.BaoGia).ThenInclude(x=>x!.ChiTiet).SingleOrDefaultAsync(x=>x.Id==m.Id && x.NguoiTaoId==QuyUoc.Nguoi(User));
+        if(d is null)return NotFound();
+        if(d.TrangThai is not ("Nhap" or "TuChoi") || await _coSoDuLieu.PhieuNhapHang.AnyAsync(x=>x.DonDatHangId==d.Id) || await _coSoDuLieu.HoaDonMuaHang.AnyAsync(x=>x.DonDatHangId==d.Id))return Conflict("Đơn đã gửi/chốt hoặc có chứng từ sau, không thể sửa.");
+        if(m.PhienBan!=Convert.ToBase64String(d.RowVersion))return Conflict("Nội dung đã thay đổi. Tải lại trang trước khi sửa.");
+        var yc=await _coSoDuLieu.ChiTietYeuCauMua.Where(x=>x.YeuCauMuaId==d.YeuCauMuaId).ToDictionaryAsync(x=>x.VatTuId,x=>x.SoLuong);
+        if(m.Dong.Count!=d.ChiTiet.Count || m.Dong.Select(x=>x.Id).Distinct().Count()!=m.Dong.Count || m.Dong.Any(x=>!d.ChiTiet.Any(y=>y.Id==x.Id)))ModelState.AddModelError("","Các dòng phải khớp đơn nguồn.");
+        foreach(var row in m.Dong){var line=d.ChiTiet.SingleOrDefault(x=>x.Id==row.Id);if(line is null)continue;row.Ten=line.VatTu?.TenVatTu??"";row.DonGia=line.DonGia;row.ToiDa=Math.Min(yc.GetValueOrDefault(line.VatTuId),d.BaoGia?.ChiTiet.SingleOrDefault(x=>x.VatTuId==line.VatTuId)?.SoLuong??0);if(!QuyUoc.LuongHopLe(row.SoLuong,line.VatTu?.DonViTinh)||row.SoLuong>row.ToiDa)ModelState.AddModelError("","Số lượng cần dương, đúng đơn vị và không vượt yêu cầu/báo giá.");}
+        if(m.NgayDuKienGiao<QuyUoc.HomNay)ModelState.AddModelError(nameof(m.NgayDuKienGiao),"Hẹn giao không trước hôm nay.");
+        if(!ModelState.IsValid){m.SoDon=d.SoDonDatHang;return View(m);}
+        var before=System.Text.Json.JsonSerializer.Serialize(new{d.TrangThai,d.PhienBanNoiDung,d.NgayDuKienGiao,Dong=d.ChiTiet.Select(x=>new{x.Id,x.VatTuId,x.SoLuong,x.DonGia})});
+        foreach(var row in m.Dong)d.ChiTiet.Single(x=>x.Id==row.Id).SoLuong=row.SoLuong;
+        d.NgayDuKienGiao=m.NgayDuKienGiao.Date;d.TrangThai="Nhap";d.PhienBanNoiDung++;d.TongTien=d.ChiTiet.Sum(x=>QuyUoc.ThanhTien(x.SoLuong,x.DonGia));
+        var audit=QuyUoc.NhatKy(QuyUoc.Nguoi(User),"DonDatHang","SuaPhienBan",d.SoDonDatHang,m.LyDo.Trim());audit.DuLieuTruoc=before;audit.DuLieuSau=System.Text.Json.JsonSerializer.Serialize(new{d.TrangThai,d.PhienBanNoiDung,d.NgayDuKienGiao,Dong=d.ChiTiet.Select(x=>new{x.Id,x.VatTuId,x.SoLuong,x.DonGia})});_coSoDuLieu.Add(audit);
+        _coSoDuLieu.LichSuPheDuyetDonHang.Add(new(){DonDatHangId=d.Id,NguoiThucHienId=QuyUoc.Nguoi(User),HanhDong="SuaPhienBan",LyDo=$"Phiên bản {d.PhienBanNoiDung}: {m.LyDo.Trim()}"});
+        await _coSoDuLieu.SaveChangesAsync();await tx.CommitAsync();return RedirectToAction(nameof(ChiTiet),new{id=d.Id});
+    }
+    [Authorize(Roles=VaiTroHeThong.NhanVienThuMua),HttpPost,ValidateAntiForgeryToken]
+    public async Task<IActionResult> GuiDuyet(int id)
+    {
+        await using var tx=await _coSoDuLieu.Database.BeginTransactionAsync();await QuyUoc.KhoaDon(_coSoDuLieu,id);
+        var d=await _coSoDuLieu.DonDatHang.Include(x=>x.BaoGia).ThenInclude(x=>x!.NhaCungCap).Include(x=>x.ChiTiet).SingleOrDefaultAsync(x=>x.Id==id && x.NguoiTaoId==QuyUoc.Nguoi(User));
+        if(d is null)return NotFound();if(d.TrangThai!="Nhap")return Conflict("Chỉ bản nháp được gửi. Đơn từ chối cần sửa thành phiên bản mới.");
+        if(d.ChiTiet.Count==0 || d.BaoGia is not {DuocChon:true} || d.BaoGia.NhaCungCap is not {DangHoatDong:true} || d.BaoGia.NgayBaoGia.Date>QuyUoc.HomNay || d.BaoGia.NgayHetHan?.Date<QuyUoc.HomNay)return Conflict("Báo giá nguồn chưa/sai hiệu lực, thiếu dòng hoặc NCC ngừng dùng. Kiểm tra trước khi gửi.");
+        d.TrangThai="ChoPheDuyet";_coSoDuLieu.LichSuPheDuyetDonHang.Add(new(){DonDatHangId=id,NguoiThucHienId=QuyUoc.Nguoi(User),HanhDong="GuiDuyet",LyDo=$"Phiên bản {d.PhienBanNoiDung}"});await _coSoDuLieu.SaveChangesAsync();await tx.CommitAsync();return RedirectToAction(nameof(ChiTiet),new{id});
+    }
+    [Authorize(Roles=VaiTroHeThong.NhanVienThuMua),HttpPost,ValidateAntiForgeryToken]
+    public async Task<IActionResult> Huy(int id,string lyDo)
+    {
+        if(string.IsNullOrWhiteSpace(lyDo)||lyDo.Trim().Length>500)return BadRequest("Ghi lý do hủy tối đa 500 ký tự.");
+        await using var tx=await _coSoDuLieu.Database.BeginTransactionAsync();await QuyUoc.KhoaDon(_coSoDuLieu,id);
+        var d=await _coSoDuLieu.DonDatHang.SingleOrDefaultAsync(x=>x.Id==id && x.NguoiTaoId==QuyUoc.Nguoi(User));if(d is null)return NotFound();
+        if(d.TrangThai is not ("Nhap" or "ChoPheDuyet") || await _coSoDuLieu.PhieuNhapHang.AnyAsync(x=>x.DonDatHangId==id)||await _coSoDuLieu.HoaDonMuaHang.AnyAsync(x=>x.DonDatHangId==id))return Conflict("Chỉ hủy nháp/chờ duyệt chưa có chứng từ phụ thuộc.");
+        d.TrangThai="DaHuy";_coSoDuLieu.LichSuPheDuyetDonHang.Add(new(){DonDatHangId=id,NguoiThucHienId=QuyUoc.Nguoi(User),HanhDong="Huy",LyDo=lyDo.Trim()});await _coSoDuLieu.SaveChangesAsync();await tx.CommitAsync();return RedirectToAction(nameof(ChiTiet),new{id});
     }
 
     private IQueryable<DonDatHang> DonDatHangDuocXem()

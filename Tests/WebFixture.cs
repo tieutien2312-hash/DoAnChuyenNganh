@@ -24,7 +24,8 @@ public sealed class HopThuKiemThu : IGuiMaXacThuc
 }
 public sealed class UngDungKiemThu : WebApplicationFactory<Program>
 {
-    public readonly string DatabaseName="ThuMua_KiemThu_Auto_"+Guid.NewGuid().ToString("N");
+    public SuCoKiemThu Fault {get;}=new();
+    public readonly string DatabaseName="ThuMuaVatTuKhachSan_Test_KiemThu_"+Guid.NewGuid().ToString("N");
     public DongHoKiemThu Clock {get;}=new();
     public HopThuKiemThu Mail {get;}=new();
     public string? PasskeyDomain {get;init;}
@@ -34,7 +35,7 @@ public sealed class UngDungKiemThu : WebApplicationFactory<Program>
         builder.UseEnvironment("Testing");
         builder.ConfigureAppConfiguration((_,config)=>config.AddInMemoryCollection(new Dictionary<string,string?>
         {
-            ["ConnectionStrings:KetNoiMacDinh"]=$"Server=(localdb)\\MSSQLLocalDB;Database={DatabaseName};Trusted_Connection=True;MultipleActiveResultSets=true;TrustServerCertificate=True",
+            ["ConnectionStrings:KetNoiMacDinh"]=$"Server=localhost;Database={DatabaseName};Trusted_Connection=True;MultipleActiveResultSets=False;Encrypt=True;TrustServerCertificate=True",
             ["XacThuc:RequestsPerMinute"]="10000",
             ["Passkey:Domain"]=PasskeyDomain??"localhost",
             ["Passkey:Origins:0"]=PasskeyOrigin??"http://localhost:5176",
@@ -45,8 +46,15 @@ public sealed class UngDungKiemThu : WebApplicationFactory<Program>
         {
             services.RemoveAll<TimeProvider>();services.AddSingleton<TimeProvider>(Clock);
             services.RemoveAll<IGuiMaXacThuc>();services.AddSingleton<IGuiMaXacThuc>(Mail);
+            services.RemoveAll<DiemKiemThu>();services.AddSingleton<DiemKiemThu>(Fault);
         });
     }
+}
+
+public sealed class SuCoKiemThu : DiemKiemThu
+{
+    public string? Diem {get;set;}
+    public override void SauKhiLuu(string diem) {if(Diem==diem)throw new InvalidOperationException("Sự cố có chủ đích trong kiểm thử rollback.");}
 }
 
 public class WebFixture : IAsyncLifetime
@@ -56,17 +64,13 @@ public class WebFixture : IAsyncLifetime
     {
         using var scope=App.Services.CreateScope();
         var db=scope.ServiceProvider.GetRequiredService<QuanLyThuMuaDbContext>();
+        if(db.Database.GetDbConnection().Database!=App.DatabaseName || !App.DatabaseName.StartsWith("ThuMuaVatTuKhachSan_Test_KiemThu_")) throw new InvalidOperationException("Sai CSDL thử, không chạy migration.");
         await db.Database.MigrateAsync();
         await DuLieuKiemThu.TaoAsync(db,scope.ServiceProvider.GetRequiredService<UserManager<NguoiDung>>(),scope.ServiceProvider.GetRequiredService<RoleManager<IdentityRole>>());
     }
     public async Task DisposeAsync()
     {
-        using(var scope=App.Services.CreateScope())
-        {
-            var db=scope.ServiceProvider.GetRequiredService<QuanLyThuMuaDbContext>();
-            if(db.Database.GetDbConnection().Database==App.DatabaseName && App.DatabaseName.StartsWith("ThuMua_KiemThu_Auto_"))
-                await db.Database.EnsureDeletedAsync();
-        }
+        // Giữ CSDL thử để đối soát sau test; không xóa CSDL qua fixture.
         await App.DisposeAsync();
     }
     public async Task<T> Db<T>(Func<QuanLyThuMuaDbContext,Task<T>> query)

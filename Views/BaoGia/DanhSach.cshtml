@@ -1,69 +1,19 @@
 @model DAChuyenNganh.Models.ViewModels.SoSanhBaoGiaViewModel
-@{
-    ViewData["Title"] = "So sánh báo giá";
-}
-<div class="page-heading">
-    <div><p class="eyebrow">LỰA CHỌN NHÀ CUNG CẤP</p><h1>So sánh báo giá</h1><p class="text-secondary mb-0">@Model.YeuCauMua.SoYeuCau · @Model.YeuCauMua.BoPhan?.TenBoPhan</p></div>
-    @if (Model.YeuCauMua.TrangThai == "DaPheDuyet")
-    {
-        <a asp-action="ThemMoi" asp-route-yeuCauMuaId="@Model.YeuCauMua.Id" class="btn btn-primary">Ghi nhận báo giá</a>
-        @if (Model.BaoGia.Any(x => x.BaoGia.DuocChon) && !Model.DaCoDonDatHang)
-        {
-            <a asp-controller="DonDatHang" asp-action="ThemMoi" asp-route-yeuCauMuaId="@Model.YeuCauMua.Id" class="btn btn-outline-primary">Lập đơn đặt hàng</a>
-        }
-    }
-</div>
-@if (TempData["ThongBao"] is string thongBao)
-{
-    <div class="alert alert-success" role="status">@thongBao</div>
-}
-<section class="content-card">
-    <div class="table-responsive">
-        <table class="table align-middle">
-            <thead><tr><th>Số báo giá / nhà cung cấp</th><th>Ngày báo giá</th><th>Giao hàng</th><th>Chi tiết và đơn giá</th><th class="text-end">Tổng cộng</th><th>Lựa chọn</th></tr></thead>
-            <tbody>
-            @if (Model.BaoGia.Count == 0)
-            {
-                <tr><td colspan="6" class="py-4 text-center text-secondary">Chưa có báo giá.</td></tr>
-            }
-            @foreach (var muc in Model.BaoGia)
-            {
-                <tr>
-                    <td>
-                        <strong>@muc.BaoGia.SoBaoGia</strong>
-                        <div>@muc.BaoGia.NhaCungCap?.TenNhaCungCap</div>
-                        @if (muc.BaoGia.DuocChon)
-                        {
-                            <span class="badge text-bg-success mt-1">Đã chọn</span>
-                        }
-                    </td>
-                    <td>@muc.BaoGia.NgayBaoGia.ToString("dd/MM/yyyy")</td>
-                    <td>@(muc.BaoGia.ThoiGianGiaoHangNgay.HasValue ? $"{muc.BaoGia.ThoiGianGiaoHangNgay} ngày" : "—")</td>
-                    <td>
-                        @foreach (var dong in muc.BaoGia.ChiTiet)
-                        {
-                            <div>@dong.VatTu?.TenVatTu: @dong.DonGia.ToString("N0", HienThi.VanHoa) ₫ × @dong.SoLuong.ToString("#,0.###", HienThi.VanHoa)</div>
-                        }
-                        @if (!string.IsNullOrWhiteSpace(muc.BaoGia.LyDoLuaChon))
-                        {
-                            <div class="small text-secondary mt-1">Lý do: @muc.BaoGia.LyDoLuaChon</div>
-                        }
-                    </td>
-                    <td class="text-end fw-semibold">@muc.TongTien.ToString("N0", HienThi.VanHoa) ₫</td>
-                    <td style="min-width: 220px">
-                        @if (!muc.BaoGia.DuocChon && Model.YeuCauMua.TrangThai == "DaPheDuyet")
-                        {
-                            <form asp-action="LuaChon" method="post">
-                                <input type="hidden" name="BaoGiaId" value="@muc.BaoGia.Id" />
-                                <input name="LyDoLuaChon" required maxlength="500" class="form-control form-control-sm mb-2" placeholder="Lý do lựa chọn" />
-                                <button type="submit" class="btn btn-sm btn-outline-primary">Chọn nhà cung cấp</button>
-                            </form>
-                        }
-                    </td>
-                </tr>
-            }
-            </tbody>
-        </table>
-    </div>
-    <a asp-controller="YeuCauMua" asp-action="ChiTiet" asp-route-id="@Model.YeuCauMua.Id" class="btn btn-light">Quay lại yêu cầu</a>
-</section>
+@using DAChuyenNganh.Services
+@using DAChuyenNganh.Data
+@{ViewData["Title"]="So sánh báo giá";var req=Model.YeuCauMua;var chosen=Model.BaoGia.FirstOrDefault(x=>x.BaoGia.DuocChon);var canWrite=User.IsInRole(VaiTroHeThong.NhanVienThuMua);bool Valid(DAChuyenNganh.Models.Entities.BaoGia q)=>q.NgayBaoGia.Date<=QuyUoc.HomNay && (!q.NgayHetHan.HasValue || q.NgayHetHan.Value.Date>=QuyUoc.HomNay) && q.NhaCungCap?.DangHoatDong==true && q.ChiTiet.Count==req.ChiTiet.Count && req.ChiTiet.All(d=>q.ChiTiet.Any(l=>l.VatTuId==d.VatTuId&&l.SoLuong==d.SoLuong));var best=Model.BaoGia.Where(x=>Valid(x.BaoGia)).Select(x=>x.TongTien).DefaultIfEmpty(0).Min();}
+<div class="page-heading"><div><h1>So sánh báo giá</h1><p class="page-description">Chọn nhà cung cấp đáp ứng số lượng và ngày cần hàng của bộ phận @req.BoPhan?.TenBoPhan.</p></div><button class="btn btn-light" type="button" data-print>In bảng so sánh</button></div>
+<section class="content-card mb-3"><div class="row g-3"><div class="col-sm-3"><span class="form-note">Yêu cầu mua</span><div><a asp-controller="YeuCauMua" asp-action="ChiTiet" asp-route-id="@req.Id"><strong>@req.SoYeuCau</strong></a></div></div><div class="col-sm-3"><span class="form-note">Vật tư</span><div>@string.Join(", ",req.ChiTiet.Select(x=>x.VatTu?.TenVatTu))</div></div><div class="col-sm-3"><span class="form-note">Ngày cần nhận</span><div>@req.NgayCanHang.ToString("dd/MM/yyyy")</div></div><div class="col-sm-3"><span class="form-note">Ngày so sánh</span><div>@QuyUoc.HomNay.ToString("dd/MM/yyyy")</div></div></div></section>
+<section class="content-card"><div class="table-responsive"><table class="table comparison"><thead><tr><th>Tiêu chí<small class="supplier-code">Cùng quy cách và số lượng</small></th>@foreach(var q in Model.BaoGia){<th class="@(q.BaoGia.DuocChon?"chosen-quote":"")"><div class="quote-header"><h2>@q.BaoGia.NhaCungCap?.TenNhaCungCap</h2><small>@q.BaoGia.NhaCungCap?.MaNhaCungCap · @q.BaoGia.SoBaoGia</small></div></th>}</tr></thead><tbody>
+@foreach(var d in req.ChiTiet){<tr><td><strong>@d.VatTu?.TenVatTu</strong><small class="supplier-code">@d.SoLuong.ToString("#,0.###",HienThi.VanHoa) @d.VatTu?.DonViTinh</small></td>@foreach(var q in Model.BaoGia){var l=q.BaoGia.ChiTiet.FirstOrDefault(x=>x.VatTuId==d.VatTuId);<td class="@(q.BaoGia.DuocChon?"chosen-quote":"")">@(l is null?"Thiếu dòng":l.DonGia.ToString("N0",HienThi.VanHoa)+" ₫ / "+d.VatTu?.DonViTinh)<small class="supplier-code">@(l is null?"":$"Chào {l.SoLuong:#,0.###} {d.VatTu?.DonViTinh}")</small></td>}</tr>}
+<tr><td><strong>Tổng cộng</strong></td>@foreach(var q in Model.BaoGia){<td class="@(q.BaoGia.DuocChon?"chosen-quote":"")"><strong>@q.TongTien.ToString("N0",HienThi.VanHoa) ₫</strong></td>}</tr>
+<tr><td>Chênh so với mức đủ điều kiện thấp nhất</td>@foreach(var q in Model.BaoGia){<td class="@(q.BaoGia.DuocChon?"chosen-quote":"")">@(!Valid(q.BaoGia)?"Không đủ điều kiện":q.TongTien==best?"Thấp nhất":"+"+(q.TongTien-best).ToString("N0",HienThi.VanHoa)+" ₫")</td>}</tr>
+<tr><td>Dự kiến giao nếu đặt hôm nay</td>@foreach(var q in Model.BaoGia){var date=q.BaoGia.ThoiGianGiaoHangNgay.HasValue?QuyUoc.HomNay.AddDays(q.BaoGia.ThoiGianGiaoHangNgay.Value):(DateTime?)null;<td class="@(q.BaoGia.DuocChon?"chosen-quote":"")"><span class="@(date>req.NgayCanHang?"text-warning":"text-success")">@(date?.ToString("dd/MM/yyyy")??"Chưa có thời gian giao")</span>@if(date>req.NgayCanHang){<small class="supplier-code">Trễ @((date.Value-req.NgayCanHang.Date).Days) ngày so với ngày cần</small>}</td>}</tr>
+<tr><td>Hiệu lực đến</td>@foreach(var q in Model.BaoGia){<td class="@(q.BaoGia.DuocChon?"chosen-quote":"")">@(q.BaoGia.NgayHetHan?.ToString("dd/MM/yyyy")??"Không ghi hạn")</td>}</tr>
+<tr><td>Thanh toán / giao nhận</td>@foreach(var q in Model.BaoGia){<td class="@(q.BaoGia.DuocChon?"chosen-quote":"")">@(q.BaoGia.DieuKienThanhToan??"Chưa ghi điều kiện")<small class="supplier-code">@q.BaoGia.DieuKienGiaoNhan</small></td>}</tr>
+<tr><td>Đánh giá</td>@foreach(var q in Model.BaoGia){var state=Valid(q.BaoGia);<td class="@(q.BaoGia.DuocChon?"chosen-quote":"")"><span class="status-pill" data-status="@(state?"HopLe":"KhongHopLe")">@(q.BaoGia.DuocChon?"Đã chọn":state?"Còn hiệu lực":"Không thể chọn")</span>@if(!state){<small class="supplier-code">@(q.BaoGia.NhaCungCap?.DangHoatDong!=true?"NCC ngừng hoạt động":q.BaoGia.NgayBaoGia.Date>QuyUoc.HomNay?"Chưa có hiệu lực":q.BaoGia.NgayHetHan<QuyUoc.HomNay?"Đã hết hiệu lực":"Thiếu hoặc sai dòng yêu cầu")</small>}</td>}</tr>
+@if(Model.BaoGia.Count==0){<tr><td>Chưa có báo giá. Thu mua ghi nhận báo giá từ nhà cung cấp để so sánh.</td></tr>}
+</tbody></table></div></section>
+<section class="content-card mt-3"><h2>Lý do chọn nhà cung cấp</h2>@if(chosen is not null){<p class="compare-note">@chosen.BaoGia.LyDoLuaChon</p><p class="form-note">Đã lưu lựa chọn · @(chosen.BaoGia.ThoiDiemLuaChon.HasValue?QuyUoc.GioVietNam(chosen.BaoGia.ThoiDiemLuaChon.Value).ToString("dd/MM/yyyy HH:mm"):"Dữ liệu mẫu")</p>}
+@if(canWrite && !Model.DaCoDonDatHang){<form asp-action="LuaChon" method="post" data-confirm="Xác nhận nhà cung cấp và lý do lựa chọn?"><div class="row g-3"><div class="col-md-4"><label for="quote-choice" class="form-label">Báo giá đủ điều kiện</label><select id="quote-choice" name="BaoGiaId" class="form-select" required><option value="">Chọn báo giá</option>@foreach(var q in Model.BaoGia.Where(x=>Valid(x.BaoGia))){<option value="@q.BaoGia.Id">@q.BaoGia.SoBaoGia · @q.BaoGia.NhaCungCap?.TenNhaCungCap</option>}</select></div><div class="col-md-8"><label for="quote-reason" class="form-label">Lý do lựa chọn *</label><textarea id="quote-reason" name="LyDoLuaChon" rows="2" required maxlength="500" class="form-control" placeholder="Giải thích mức giá, thời gian giao và điều kiện đáp ứng nhu cầu">@chosen?.BaoGia.LyDoLuaChon</textarea></div></div><button class="btn btn-outline-primary mt-3">Lưu lựa chọn</button></form>}
+<div class="d-flex gap-2 mt-3">@if(canWrite && chosen is not null && !Model.DaCoDonDatHang){<a class="btn btn-primary" asp-controller="DonDatHang" asp-action="ThemMoi" asp-route-yeuCauMuaId="@req.Id">Lập đơn đặt hàng →</a>}@if(canWrite && !Model.DaCoDonDatHang){<a class="btn btn-light" asp-action="ThemMoi" asp-route-yeuCauMuaId="@req.Id">Ghi nhận báo giá</a>}<a class="btn btn-light" asp-controller="YeuCauMua" asp-action="ChiTiet" asp-route-id="@req.Id">Về yêu cầu</a></div></section>

@@ -13,8 +13,13 @@ namespace ThuMua.Tests;
 public partial class ChucNangTests(WebFixture f) : IClassFixture<WebFixture>
 {
     private static string Date(int days=0)=>DateTime.Today.AddDays(days).ToString("yyyy-MM-dd");
-    private static async Task Status(HttpResponseMessage r,HttpStatusCode expected) =>
-        Assert.True(r.StatusCode==expected,$"Expected {expected}; received {r.StatusCode}. {await r.Content.ReadAsStringAsync()}");
+    private static async Task Status(HttpResponseMessage r,HttpStatusCode expected)
+    {
+        if(r.StatusCode==expected)return;
+        var html=await r.Content.ReadAsStringAsync();var main=System.Text.RegularExpressions.Regex.Match(html,"<main[^>]*>([\\s\\S]*?)</main>").Groups[1].Value;
+        var message=WebUtility.HtmlDecode(System.Text.RegularExpressions.Regex.Replace(main,"<[^>]*>"," ")).Trim();
+        Assert.Fail($"Expected {expected}; received {r.StatusCode}. {message[..Math.Min(500,message.Length)]}");
+    }
 
     [Theory]
     [InlineData("admin")][InlineData("nhanvien")][InlineData("pheduyet")][InlineData("thumua")]

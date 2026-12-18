@@ -5,6 +5,7 @@ namespace DAChuyenNganh.Models.Entities;
 
 public class NguoiDung : IdentityUser
 {
+    public int? BoPhanId { get; set; }
     [StringLength(120)]
     public string HoTen { get; set; } = string.Empty;
 
@@ -172,6 +173,10 @@ public class BaoGia
     public DateTime? NgayHetHan { get; set; }
 
     public int? ThoiGianGiaoHangNgay { get; set; }
+    [StringLength(300)] public string? DieuKienThanhToan { get; set; }
+    [StringLength(300)] public string? DieuKienGiaoNhan { get; set; }
+    [StringLength(450)] public string? NguoiLuaChonId { get; set; }
+    public DateTime? ThoiDiemLuaChon { get; set; }
 
     [StringLength(500)]
     public string? LyDoLuaChon { get; set; }
@@ -213,6 +218,8 @@ public class DonDatHang
     public int? BaoGiaId { get; set; }
 
     public DateTime NgayLap { get; set; } = DateTime.UtcNow;
+    public DateTime? NgayDuKienGiao { get; set; }
+    public int PhienBanNoiDung { get; set; } = 1;
 
     [Required, StringLength(30)]
     public string TrangThai { get; set; } = "Nhap";
@@ -269,6 +276,10 @@ public class LichSuPheDuyetDonHang
 
 public class PhieuNhapHang
 {
+    public int? BienBanGiaoBuId { get; set; }
+    public BienBanGiaoBu? BienBanGiaoBu { get; set; }
+    [StringLength(64)] public string? KhoaYeuCau { get; set; }
+    [StringLength(80)] public string? SoPhieuGiaoNcc { get; set; }
     public int Id { get; set; }
 
     [Required, StringLength(30)]
@@ -309,6 +320,8 @@ public class ChiTietPhieuNhap
 
 public class HoaDonMuaHang
 {
+    public int? HoaDonGocId { get; set; }
+    [StringLength(500)] public string? LyDoHuy { get; set; }
     public int Id { get; set; }
 
     [Required, StringLength(40)]
@@ -353,6 +366,8 @@ public class ChiTietHoaDonMuaHang
 
 public class KetQuaDoiChieu
 {
+    [StringLength(450)] public string? NguoiThucHienId { get; set; }
+    public string? ChiTietJson { get; set; }
     public int Id { get; set; }
 
     public int HoaDonMuaHangId { get; set; }
@@ -394,6 +409,7 @@ public class CongNoPhaiTra
 
 public class GiaoDichThanhToan
 {
+    [StringLength(64)] public string? KhoaYeuCau { get; set; }
     public int Id { get; set; }
 
     public int CongNoPhaiTraId { get; set; }
@@ -419,6 +435,8 @@ public class GiaoDichThanhToan
 
 public class LichSuThaoTac
 {
+    public string? DuLieuTruoc { get; set; }
+    public string? DuLieuSau { get; set; }
     public long Id { get; set; }
 
     [Required, StringLength(450)]

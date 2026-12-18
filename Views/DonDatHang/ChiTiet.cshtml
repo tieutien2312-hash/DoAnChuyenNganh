@@ -15,6 +15,15 @@
     <div><p class="eyebrow">CHỨNG TỪ MUA HÀNG</p><h1>@Model.DonDatHang.SoDonDatHang</h1></div>
     <span class="badge text-bg-light fs-6">@tenTrangThai</span>
 </div>
+@if(User.IsInRole(DAChuyenNganh.Data.VaiTroHeThong.NhanVienThuMua) && Model.DonDatHang.NguoiTaoId==User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value)
+{
+<section class="content-card mb-3"><div class="d-flex gap-2 flex-wrap">
+@if(Model.DonDatHang.TrangThai is "Nhap" or "TuChoi"){<a class="btn btn-outline-primary" asp-action="ChinhSua" asp-route-id="@Model.DonDatHang.Id">Sửa phiên bản @Model.DonDatHang.PhienBanNoiDung</a>}
+@if(Model.DonDatHang.TrangThai=="Nhap"){<form asp-action="GuiDuyet" asp-route-id="@Model.DonDatHang.Id" method="post" data-confirm="Gửi nội dung hiện tại để phê duyệt?"><button class="btn btn-primary">Gửi phê duyệt</button></form>}
+@if(Model.DonDatHang.TrangThai is "Nhap" or "ChoPheDuyet"){<form asp-action="Huy" asp-route-id="@Model.DonDatHang.Id" method="post" data-confirm="Hủy đơn? Lịch sử và định danh vẫn được giữ."><input name="lyDo" class="form-control" placeholder="Lý do hủy" aria-label="Lý do hủy" required maxlength="500"/><button class="btn btn-outline-danger mt-2">Hủy đơn</button></form>}
+</div></section>
+}
+<div class="d-flex gap-2 flex-wrap mb-3"><button class="btn btn-outline-primary" data-print type="button">In đơn đặt hàng</button><a class="btn btn-light" asp-controller="YeuCauMua" asp-action="ChiTiet" asp-route-id="@Model.DonDatHang.YeuCauMuaId">Yêu cầu nguồn</a><a class="btn btn-light" asp-controller="BaoGia" asp-action="DanhSach" asp-route-yeuCauMuaId="@Model.DonDatHang.YeuCauMuaId">Căn cứ báo giá</a></div>
 @if (TempData["ThongBao"] is string thongBao)
 {
     <div class="alert alert-success" role="status">@thongBao</div>
@@ -81,3 +90,5 @@
         <a asp-action="DanhSach" class="btn btn-light">Quay lại</a>
     </div>
 </section>
+@await Component.InvokeAsync("ChuoiChungTu",new{donId=Model.DonDatHang.Id})
+<partial name="_ChuKyChungTu" />

@@ -15,6 +15,7 @@
     <div class="col-md-4"><div class="metric-card"><span>Còn phải trả</span><strong>@Model.TongConNo.ToString("N0", HienThi.VanHoa) ₫</strong></div></div>
 </div>
 <section class="content-card">
+    <form method="get" class="row g-2 mb-3 no-print"><div class="col-md-5"><label for="debt-key" class="form-label">Mã hóa đơn / mã hoặc tên NCC</label><input id="debt-key" name="tuKhoa" value="@Context.Request.Query["tuKhoa"]" class="form-control" maxlength="100"/></div><div class="col-md-5 d-flex gap-3 flex-wrap align-items-end"><label class="form-check"><input type="checkbox" class="form-check-input" name="conNo" value="true" checked="@(Context.Request.Query["conNo"]=="true")"/> Còn dư nợ</label><label class="form-check"><input type="checkbox" class="form-check-input" name="quaHan" value="true" checked="@(Context.Request.Query["quaHan"]=="true")"/> Quá hạn</label><label class="form-check"><input type="checkbox" class="form-check-input" name="sapHan" value="true" checked="@(Context.Request.Query["sapHan"]=="true")"/> Đến hạn trong 7 ngày</label></div><div class="col-md-2 d-flex align-items-end"><button class="btn btn-primary">Lọc công nợ</button></div></form>
     <div class="d-flex justify-content-between align-items-center mb-3">
         <h2 class="h5 mb-0">@(Model.ChiXemQuaHan ? "Khoản quá hạn" : "Tất cả khoản phải trả") <span class="badge text-bg-light">@Model.SoKhoanQuaHan quá hạn</span></h2>
         <a asp-action="DanhSach" asp-route-quaHan="@(!Model.ChiXemQuaHan)" class="btn btn-sm btn-outline-secondary">@(Model.ChiXemQuaHan ? "Xem tất cả" : "Lọc quá hạn")</a>
@@ -30,7 +31,7 @@
             @foreach (var muc in Model.CongNo)
             {
                 <tr>
-                    <td>@muc.CongNo.NhaCungCap?.TenNhaCungCap</td>
+                    <td>@muc.CongNo.NhaCungCap?.TenNhaCungCap<small class="supplier-code">@muc.CongNo.NhaCungCap?.MaNhaCungCap</small></td>
                     <td>@muc.CongNo.HoaDonMuaHang?.SoHoaDon</td>
                     <td>
                         @muc.CongNo.HanThanhToan.ToString("dd/MM/yyyy")

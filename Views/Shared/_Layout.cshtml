@@ -1,5 +1,6 @@
 @using System.Security.Claims
 @using DAChuyenNganh.Data
+@inject IConfiguration CauHinh
 @{
     var trangDangNhap = ViewData["TrangDangNhap"] is true;
     var vaiTro = User.FindAll(ClaimTypes.Role)
@@ -10,24 +11,26 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - Quản lý thu mua</title>
+    <title>@ViewData["Title"] - @(CauHinh["ThuongHieu:Ten"]??"Tiên Quý")</title>
     <script src="~/js/theme.js" asp-append-version="true"></script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/DAChuyenNganh.styles.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/interface.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/hospitality.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/tienquy.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/tienquy-refined.css" asp-append-version="true" />
 </head>
 <body class="@(trangDangNhap ? "login-page" : null)">
     <div class="app-shell">
         <aside class="sidebar">
-            <a class="brand" asp-controller="TrangChu" asp-action="DanhSach">
-                <span class="brand-mark">T</span>
-                <span>THU MUA<small>VẬN HÀNH KHÁCH SẠN</small></span>
+            <a class="brand" aria-label="Tiên Quý — Tổng quan" asp-controller="TrangChu" asp-action="DanhSach">
+                <svg class="arch-mark" width="38" height="42" viewBox="0 0 38 42" aria-hidden="true"><path d="M3 39V19a16 16 0 0 1 32 0v20M9 39V19a10 10 0 0 1 20 0v20M0 39h38" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="19" cy="21" r="1.6" fill="currentColor"/></svg>
+                <span class="brand-title">@(CauHinh["ThuongHieu:Ten"]??"Tiên Quý")<small>Thu mua vật tư</small></span>
             </a>
             @if (User.Identity?.IsAuthenticated == true)
             {
-                <nav class="side-nav" aria-label="Chức năng thu mua">
+                <nav class="side-nav" aria-label="Chức năng thu mua"><span class="nav-group">Điều hành nội bộ</span>
                     <a asp-controller="TrangChu" asp-action="DanhSach"><span>◫</span> Tổng quan</a>
                     @if (User.IsInRole(DAChuyenNganh.Data.VaiTroHeThong.QuanTriVien) ||
                          User.IsInRole(DAChuyenNganh.Data.VaiTroHeThong.NhanVienThuMua))
@@ -66,6 +69,7 @@
                          User.IsInRole(DAChuyenNganh.Data.VaiTroHeThong.KeToan))
                     {
                         <a asp-controller="NhapHang" asp-action="DanhSach"><span>⇩</span> Tiếp nhận vật tư</a>
+                        <a asp-controller="GiaoBu" asp-action="DanhSach"><span>⇄</span> Giao bù và hàng hỏng</a>
                     }
                     @if (User.IsInRole(DAChuyenNganh.Data.VaiTroHeThong.QuanTriVien) ||
                          User.IsInRole(DAChuyenNganh.Data.VaiTroHeThong.KeToan))
@@ -77,10 +81,15 @@
                     }
                     @if (!User.IsInRole(DAChuyenNganh.Data.VaiTroHeThong.QuanTriVien) && !User.IsInRole(DAChuyenNganh.Data.VaiTroHeThong.KeToan) && User.IsInRole(DAChuyenNganh.Data.VaiTroHeThong.QuanLyKhachSan))
                     {
+                        <a asp-controller="YeuCauMua" asp-action="DanhSach"><span>☷</span> Yêu cầu đã duyệt</a>
+                        <a asp-controller="DonDatHang" asp-action="DanhSach"><span>▣</span> Đơn đặt hàng</a>
+                        <a asp-controller="NhapHang" asp-action="DanhSach"><span>⇩</span> Phiếu nhận hàng</a>
+                        <a asp-controller="HoaDonMuaHang" asp-action="DanhSach"><span>▧</span> Hóa đơn</a>
                         <a asp-controller="CongNo" asp-action="DanhSach"><span>◷</span> Công nợ phải trả</a>
+                        <a asp-controller="ThanhToan" asp-action="DanhSach"><span>₫</span> Lịch sử thanh toán</a>
                     }
                     @if (User.IsInRole(DAChuyenNganh.Data.VaiTroHeThong.QuanTriVien) ||
-                         User.IsInRole(DAChuyenNganh.Data.VaiTroHeThong.QuanLyKhachSan))
+                         User.IsInRole(DAChuyenNganh.Data.VaiTroHeThong.QuanLyKhachSan) || User.IsInRole(DAChuyenNganh.Data.VaiTroHeThong.KeToan))
                     {
                         <a asp-controller="BaoCao" asp-action="DanhSach"><span>▥</span> Báo cáo</a>
                     }
@@ -88,6 +97,7 @@
                     {
                         <a asp-controller="BoPhan" asp-action="DanhSach"><span>▧</span> Bộ phận</a>
                         <a asp-controller="TaiKhoan" asp-action="QuanLy"><span>⚙</span> Tài khoản</a>
+                        <a asp-controller="NhatKy" asp-action="DanhSach"><span>☷</span> Nhật ký hệ thống</a>
                     }
                 </nav>
             }
@@ -98,8 +108,10 @@
         </aside>
         <div class="main-shell">
             <header class="topbar">
-                <div class="topbar-context"><button class="nav-toggle" type="button" aria-label="Mở menu" aria-expanded="false">☰</button><div><span class="topbar-title">Quản lý thu mua</span><strong>@ViewData["Title"]</strong></div></div>
+                <div class="topbar-context"><button class="nav-toggle" type="button" aria-label="Mở menu" aria-expanded="false">☰</button><div><span class="topbar-title">Tiên Quý · Thu mua vật tư</span><strong>@ViewData["Title"]</strong></div></div>
+                @if(User.Identity?.IsAuthenticated==true){<form asp-controller="TraCuu" asp-action="DanhSach" method="get" class="quick-search"><label class="visually-hidden" for="quick-search">Tìm mã chứng từ</label><input id="quick-search" name="tuKhoa" placeholder="Tìm mã chứng từ…" minlength="2" maxlength="100"/><button type="submit" aria-label="Tìm kiếm"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg></button></form>}
                 <div class="user-menu">
+                    @await Component.InvokeAsync("ViecCanLam")
                     <button type="button" class="btn btn-sm btn-outline-secondary theme-toggle"
                             id="theme-toggle" aria-label="Chế độ tối" aria-pressed="false" hidden>
                         <span class="theme-to-dark" aria-hidden="true">☾ Nền tối</span>
@@ -123,14 +135,17 @@
                 </div>
             </header>
             <main class="main-content">
+                <div class="print-heading"><strong>@(CauHinh["ThuongHieu:Ten"]??"Tiên Quý") · Thu mua vật tư</strong><div>@ViewData["Title"] · In ngày @DAChuyenNganh.Services.QuyUoc.HomNay.ToString("dd/MM/yyyy")</div></div>
                 @RenderBody()
+                <partial name="_PhanTrang" />
             </main>
-            <footer class="footer">© @DateTime.Now.Year Hệ thống quản lý thu mua khách sạn</footer>
+            <footer class="footer">@(CauHinh["ThuongHieu:Ten"]??"Tiên Quý") · Thu mua vật tư <span>Nhóm 6 · Dữ liệu nội bộ</span></footer>
         </div>
     </div>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/tienquy.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

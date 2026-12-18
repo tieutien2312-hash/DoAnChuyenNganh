@@ -87,3 +87,6 @@
         <a asp-action="DanhSach" class="btn btn-light">Quay lại</a>
     </div>
 </section>
+@await Component.InvokeAsync("ChuoiChungTu",new{yeuCauId=Model.YeuCauMua.Id})
+<button class="btn btn-outline-primary mt-3" data-print type="button">In đề nghị mua</button>
+<partial name="_ChuKyChungTu" />

@@ -5,6 +5,11 @@ namespace DAChuyenNganh.Models.ViewModels;
 
 public class HoaDonFormViewModel
 {
+    public int? Id { get; set; }
+    public string? PhienBan { get; set; }
+    public int? HoaDonGocId { get; set; }
+    [Required(ErrorMessage="Vui lòng nhập tổng tiền NCC kê khai."),Range(typeof(decimal),"0.01","999999999999.99")]
+    public decimal? TongTienKeKhai { get; set; }
     public int DonDatHangId { get; set; }
     public string? SoDonDatHang { get; set; }
 

@@ -26,7 +26,7 @@ public class PheDuyetYeuCauController : Controller
     {
         var yeuCau = await _coSoDuLieu.YeuCauMua.AsNoTracking().Include(x => x.BoPhan)
             .Where(x => x.TrangThai == "ChoPheDuyet")
-            .OrderBy(x => x.NgayTao).ToListAsync();
+            .OrderBy(x => x.NgayCanHang).ThenBy(x=>x.Id).TrangAsync(this);
         return View(new DanhSachYeuCauMuaViewModel { YeuCauMua = yeuCau });
     }
 
@@ -51,6 +51,7 @@ public class PheDuyetYeuCauController : Controller
         {
             return Conflict("Chỉ yêu cầu đang chờ duyệt mới có thể được phê duyệt.");
         }
+        if(yeuCau.NguoiTaoId==nguoiDungId)return Forbid();
 
         if (string.IsNullOrWhiteSpace(xacThucId))
             return RedirectToAction("XacNhan", "XacThucPheDuyet", new { loai="YeuCau", id });
@@ -109,6 +110,7 @@ public class PheDuyetYeuCauController : Controller
         {
             return Conflict("Chỉ yêu cầu đang chờ duyệt mới có thể bị từ chối.");
         }
+        if(yeuCau.NguoiTaoId==nguoiDungId)return Forbid();
 
         await using var giaoDich = await _coSoDuLieu.Database.BeginTransactionAsync();
         yeuCau.TrangThai = "TuChoi";

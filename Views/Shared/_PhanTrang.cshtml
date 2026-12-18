@@ -1,0 +1,4 @@
+@using Microsoft.AspNetCore.WebUtilities
+@if(ViewData["PhanTrang"] is DAChuyenNganh.Services.TrangDuLieu p){
+    string Link(int page){var q=Context.Request.Query.ToDictionary(x=>x.Key,x=>(string?)x.Value.ToString());q["trang"]=page.ToString();return QueryHelpers.AddQueryString(Context.Request.Path,q);}
+<nav class="paging-bar" aria-label="Phân trang"><span>@p.Tong bản ghi · Trang @p.Trang/@p.SoTrang</span><div class="d-flex gap-2">@if(p.Trang>1){<a class="btn btn-sm btn-light" href="@Link(p.Trang-1)">Trang trước</a>}@if(p.Trang<p.SoTrang){<a class="btn btn-sm btn-outline-primary" href="@Link(p.Trang+1)">Trang sau</a>}</div></nav>}

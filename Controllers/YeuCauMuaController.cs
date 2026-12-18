@@ -6,10 +6,11 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
+using DAChuyenNganh.Services;
 
 namespace DAChuyenNganh.Controllers;
 
-[Authorize(Roles = "QuanTriVien,NhanVienBoPhan,NguoiPheDuyet,NhanVienThuMua")]
+[Authorize(Roles = "QuanTriVien,NhanVienBoPhan,NguoiPheDuyet,NhanVienThuMua,QuanLyKhachSan,KeToan,NhanVienKho")]
 public class YeuCauMuaController : Controller
 {
     private readonly QuanLyThuMuaDbContext _coSoDuLieu;
@@ -30,7 +31,7 @@ public class YeuCauMuaController : Controller
         }
         if (!string.IsNullOrWhiteSpace(trangThai)) truyVan=truyVan.Where(x=>x.TrangThai==trangThai);
 
-        return View(new DanhSachYeuCauMuaViewModel { YeuCauMua = await truyVan.OrderByDescending(x=>x.NgayTao).ToListAsync() });
+        return View(new DanhSachYeuCauMuaViewModel { YeuCauMua = await truyVan.OrderByDescending(x=>x.NgayTao).ThenByDescending(x=>x.Id).TrangAsync(this) });
     }
 
     [Authorize(Roles = VaiTroHeThong.NhanVienBoPhan)]
@@ -212,7 +213,9 @@ public class YeuCauMuaController : Controller
     public async Task<IActionResult> GuiDuyet(int id)
     {
         var nguoiDungId = User.FindFirstValue(ClaimTypes.NameIdentifier);
-        var yeuCau = await _coSoDuLieu.YeuCauMua.SingleOrDefaultAsync(x => x.Id == id);
+        await using var giaoDich = await _coSoDuLieu.Database.BeginTransactionAsync();
+        await QuyUoc.KhoaYeuCau(_coSoDuLieu,id);
+        var yeuCau = await _coSoDuLieu.YeuCauMua.Include(x=>x.ChiTiet).ThenInclude(x=>x.VatTu).ThenInclude(x=>x!.DanhMucVatTu).Include(x=>x.BoPhan).SingleOrDefaultAsync(x => x.Id == id);
         if (yeuCau is null)
         {
             return NotFound();
@@ -223,7 +226,8 @@ public class YeuCauMuaController : Controller
             return Conflict("Yêu cầu không còn ở trạng thái nháp hoặc bạn không phải người tạo.");
         }
 
-        await using var giaoDich = await _coSoDuLieu.Database.BeginTransactionAsync();
+        if(string.IsNullOrWhiteSpace(yeuCau.GhiChu) || yeuCau.NgayCanHang.Date<QuyUoc.HomNay || yeuCau.ChiTiet.Count==0 || yeuCau.BoPhan is not {DangHoatDong:true} || yeuCau.ChiTiet.Any(x=>x.VatTu is not {DangHoatDong:true} || x.VatTu.DanhMucVatTu is not {DangHoatDong:true} || !QuyUoc.LuongHopLe(x.SoLuong,x.VatTu.DonViTinh)))
+            return Conflict("Bổ sung lý do, ngày cần và các dòng vật tư đang hoạt động trước khi gửi.");
         yeuCau.TrangThai = "ChoPheDuyet";
         _coSoDuLieu.LichSuPheDuyetYeuCau.Add(new LichSuPheDuyetYeuCau
         {
@@ -303,11 +307,14 @@ public class YeuCauMuaController : Controller
         return _coSoDuLieu.YeuCauMua.Where(x =>
             (laNhanVienBoPhan && x.NguoiTaoId == nguoiDungId) ||
             (laNguoiPheDuyet && (x.TrangThai == "ChoPheDuyet" || x.TrangThai == "TuChoi")) ||
-            ((laNguoiPheDuyet || laNhanVienThuMua) && x.TrangThai == "DaPheDuyet"));
+            ((laNguoiPheDuyet || laNhanVienThuMua || User.IsInRole(VaiTroHeThong.QuanLyKhachSan)||User.IsInRole(VaiTroHeThong.KeToan)||User.IsInRole(VaiTroHeThong.NhanVienKho)) && x.TrangThai == "DaPheDuyet"));
     }
 
     private async Task KiemTraYeuCauAsync(YeuCauMuaFormViewModel moHinh)
     {
+        var nguoi=await _coSoDuLieu.Users.AsNoTracking().SingleOrDefaultAsync(x=>x.Id==User.FindFirstValue(ClaimTypes.NameIdentifier));
+        if(nguoi?.BoPhanId is int boPhan) {moHinh.BoPhanId=boPhan;ModelState.Remove(nameof(moHinh.BoPhanId));}
+        else ModelState.AddModelError(nameof(moHinh.BoPhanId),"Tài khoản chưa được gán bộ phận. Nhờ quản trị cập nhật hồ sơ trước khi lập yêu cầu.");
         if (moHinh.NgayCanHang is DateTime ngayCanHang && ngayCanHang.Date < DateTime.Today)
         {
             ModelState.AddModelError(nameof(moHinh.NgayCanHang), "Ngày cần hàng không được ở quá khứ.");
@@ -329,7 +336,9 @@ public class YeuCauMuaController : Controller
         }
 
         var vatTuIds = moHinh.ChiTiet.Select(x => x.VatTuId).Distinct().ToList();
-        var soVatTuHopLe = await _coSoDuLieu.VatTu.CountAsync(x => vatTuIds.Contains(x.Id) && x.DangHoatDong);
+        var soVatTuHopLe = await _coSoDuLieu.VatTu.CountAsync(x => vatTuIds.Contains(x.Id) && x.DangHoatDong && x.DanhMucVatTu!.DangHoatDong);
+        var donVi=await _coSoDuLieu.VatTu.Where(x=>vatTuIds.Contains(x.Id)).ToDictionaryAsync(x=>x.Id,x=>x.DonViTinh);
+        if(moHinh.ChiTiet.Any(x=>!QuyUoc.LuongHopLe(x.SoLuong,donVi.GetValueOrDefault(x.VatTuId))))ModelState.AddModelError(nameof(moHinh.ChiTiet),"Số lượng phải dương; vật tư đếm theo chiếc/cái/bộ phải là số nguyên.");
         if (soVatTuHopLe != vatTuIds.Count)
         {
             ModelState.AddModelError(nameof(moHinh.ChiTiet), "Một hoặc nhiều vật tư không tồn tại hoặc đã ngừng hoạt động.");
@@ -343,11 +352,13 @@ public class YeuCauMuaController : Controller
             moHinh.ChiTiet.Add(new ChiTietYeuCauMuaInputViewModel());
         }
 
+        var boPhanHoSo=await _coSoDuLieu.Users.Where(x=>x.Id==User.FindFirstValue(ClaimTypes.NameIdentifier)).Select(x=>x.BoPhanId).SingleOrDefaultAsync();
+        if(boPhanHoSo.HasValue)moHinh.BoPhanId=boPhanHoSo.Value;
         moHinh.BoPhan = await _coSoDuLieu.BoPhan.AsNoTracking()
-            .Where(x => x.DangHoatDong).OrderBy(x => x.TenBoPhan)
+            .Where(x => x.DangHoatDong && x.Id==boPhanHoSo).OrderBy(x => x.TenBoPhan)
             .Select(x => new SelectListItem(x.TenBoPhan, x.Id.ToString())).ToListAsync();
         moHinh.VatTu = await _coSoDuLieu.VatTu.AsNoTracking()
-            .Where(x => x.DangHoatDong).OrderBy(x => x.TenVatTu)
+            .Where(x => x.DangHoatDong && x.DanhMucVatTu!.DangHoatDong).OrderBy(x => x.TenVatTu)
             .Select(x => new SelectListItem($"{x.MaVatTu} - {x.TenVatTu} ({x.DonViTinh})", x.Id.ToString()))
             .ToListAsync();
         return moHinh;

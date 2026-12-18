@@ -1,0 +1,20 @@
+[
+  {
+    "SoLuong": 0.005,
+    "DonGia": 1.00,
+    "CSharp": 0.01,
+    "SQL": 0.01
+  },
+  {
+    "SoLuong": 1.255,
+    "DonGia": 1.00,
+    "CSharp": 1.26,
+    "SQL": 1.26
+  },
+  {
+    "SoLuong": 2.345,
+    "DonGia": 1.25,
+    "CSharp": 2.93,
+    "SQL": 2.93
+  }
+]

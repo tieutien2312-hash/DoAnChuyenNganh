@@ -32,6 +32,7 @@
             }
             <span asp-validation-for="VaiTro" class="text-danger"></span>
         </fieldset>
+        <div class="col-md-6"><label asp-for="BoPhanId" class="form-label">Bộ phận trong hồ sơ</label><select asp-for="BoPhanId" asp-items="Model.BoPhan" class="form-select"><option value="">Chưa gán bộ phận</option></select><p class="form-note">Yêu cầu mua mới lấy bộ phận này. Gán bộ phận trước khi nhân viên lập yêu cầu.</p></div>
         <div class="col-md-6">
             <label asp-for="DangHoatDong" class="form-label">Trạng thái</label>
             <select asp-for="DangHoatDong" class="form-select">

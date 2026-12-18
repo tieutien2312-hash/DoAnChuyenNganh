@@ -1,0 +1,33 @@
+{
+  "checkedAt": "2026-12-17T16:02:10.555Z",
+  "browser": "Chromium in-app browser",
+  "root": "http://localhost:5188",
+  "brand": "Tiên Quý",
+  "invoice": {
+    "code": "TQ-000326",
+    "ordered": 20,
+    "goodReceived": 18,
+    "invoiced": 20,
+    "declared": 2000000,
+    "eligible": 1800000,
+    "difference": 200000,
+    "commitDisabled": true
+  },
+  "supplierReport": {
+    "code": "TQ-NCC2",
+    "cost": 4600000,
+    "paid": 2300000,
+    "debt": 2300000,
+    "pendingInvoices": 0
+  },
+  "mobile": {
+    "viewportWidth": 390,
+    "viewportHeight": 844,
+    "documentWidth": 375,
+    "menuEscapeClosed": true
+  },
+  "limits": [
+    "Viewport mô phỏng, chưa phải điện thoại thật",
+    "Chưa thử sinh trắc trên thiết bị thật"
+  ]
+}
