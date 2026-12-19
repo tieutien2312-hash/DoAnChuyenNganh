@@ -26,8 +26,10 @@
                     <td><a asp-controller="DonDatHang" asp-action="ChiTiet" asp-route-id="@don.Id">@don.SoDonDatHang</a></td>
                     <td>@don.NhaCungCap?.TenNhaCungCap</td>
                     <td>@don.NgayLap.ToLocalTime().ToString("dd/MM/yyyy")</td>
-                    <td class="text-end">@don.TongTien.ToString("N0") ₫</td>
+                    <td class="text-end">@don.TongTien.ToString("N0",HienThi.VanHoa) ₫</td>
                     <td style="min-width: 220px">
+                        @if(User.IsInRole("NguoiPheDuyet"))
+                        {
                         <form asp-action="PheDuyet" asp-route-id="@don.Id" method="post" class="d-inline"
                               onsubmit="return confirm('Phê duyệt đơn hàng này?');">
                             <button type="submit" class="btn btn-sm btn-success">Phê duyệt</button>
@@ -37,6 +39,8 @@
                             <input name="LyDo" class="form-control form-control-sm" required maxlength="500" placeholder="Lý do từ chối" />
                             <button type="submit" class="btn btn-sm btn-outline-danger">Từ chối</button>
                         </form>
+                        }
+                        else { <span class="text-secondary">Xem bằng quyền quản trị</span> }
                     </td>
                 </tr>
             }

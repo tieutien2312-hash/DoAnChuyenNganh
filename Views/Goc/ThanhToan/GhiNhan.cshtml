@@ -7,7 +7,7 @@
     <dl class="row">
         <dt class="col-sm-3">Nhà cung cấp</dt><dd class="col-sm-9">@Model.TenNhaCungCap</dd>
         <dt class="col-sm-3">Hóa đơn</dt><dd class="col-sm-9">@Model.SoHoaDon</dd>
-        <dt class="col-sm-3">Số dư hiện tại</dt><dd class="col-sm-9 fw-bold">@Model.ConNo.ToString("N0") ₫</dd>
+        <dt class="col-sm-3">Số dư hiện tại</dt><dd class="col-sm-9 fw-bold">@Model.ConNo.ToString("N0",HienThi.VanHoa) ₫</dd>
     </dl>
     <hr />
     <form asp-action="GhiNhan" method="post" class="row g-3">

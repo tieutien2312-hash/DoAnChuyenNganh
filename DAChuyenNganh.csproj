@@ -11,7 +11,10 @@
     <Compile Remove="Tests\**\*.cs" />
     <Content Remove="Tests\**" />
     <None Remove="Tests\**" />
+    <Content Update="appsettings.Local.json;appsettings.Development.json;appsettings.*.example.json;.local\**;docs\**;database\**;sql\**;out\**;TestResults\**;tools\**" CopyToPublishDirectory="Never" />
     <PackageReference Include="Fido2.AspNet" Version="4.0.0" />
+    <PackageReference Include="DocumentFormat.OpenXml" Version="3.4.1" />
+    <PackageReference Include="PDFsharp" Version="6.2.4" />
     <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="8.0.19" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.19" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="8.0.19">

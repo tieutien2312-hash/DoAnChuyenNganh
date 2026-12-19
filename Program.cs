@@ -99,6 +99,7 @@ builder.Services.ConfigureApplicationCookie(options =>
 });
 
 var app = builder.Build();
+app.UseMiddleware<LoiKetNoiDuLieuMiddleware>();
 
 if (!app.Environment.IsEnvironment("Testing"))
 {

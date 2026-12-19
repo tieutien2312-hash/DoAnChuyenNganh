@@ -75,6 +75,8 @@ public class DonDatHangController : Controller
         {
             ModelState.AddModelError(nameof(moHinh.BaoGiaId), "Báo giá đã hết hạn.");
         }
+        else if (baoGia.NhaCungCap is not { DangHoatDong: true })
+            ModelState.AddModelError(nameof(moHinh.BaoGiaId), "Nhà cung cấp đã ngừng hoạt động; cần chọn báo giá phù hợp khác.");
 
         if (await _coSoDuLieu.DonDatHang.AnyAsync(x => x.YeuCauMuaId == yeuCau.Id))
         {
@@ -107,7 +109,7 @@ public class DonDatHangController : Controller
             BaoGiaId = baoGia.Id,
             NgayLap = DateTime.UtcNow,
             TrangThai = "ChoPheDuyet",
-            TongTien = baoGia.ChiTiet.Sum(x => x.SoLuong * x.DonGia),
+            TongTien = baoGia.ChiTiet.Sum(x => DAChuyenNganh.Goc.Models.TienTe.ThanhTien(x.SoLuong, x.DonGia)),
             NguoiTaoId = nguoiDungId,
             ChiTiet = baoGia.ChiTiet.Select(x => new ChiTietDonDatHang
             {
@@ -148,6 +150,26 @@ public class DonDatHangController : Controller
         return RedirectToAction(nameof(ChiTiet), new { id = donDatHang.Id });
     }
 
+    [Authorize(Roles = "QuanTriVien,NhanVienThuMua")]
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> GuiDuyet(int id)
+    {
+        var actor = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        var order = await _coSoDuLieu.DonDatHang.Include(x => x.BaoGia).SingleOrDefaultAsync(x => x.Id == id);
+        if (order is null) return NotFound();
+        if (string.IsNullOrWhiteSpace(actor) || (order.NguoiTaoId != actor && !User.IsInRole(VaiTroHeThong.QuanTriVien))) return Forbid();
+        if (order.TrangThai != "Nhap") return Conflict("Chỉ đơn nháp mới có thể gửi duyệt.");
+        if (order.BaoGia is null || !order.BaoGia.DuocChon || order.BaoGia.NgayHetHan?.Date < DateTime.Today)
+            return Conflict("Cần báo giá đã chọn còn hiệu lực trước khi gửi duyệt.");
+        order.TrangThai = "ChoPheDuyet";
+        _coSoDuLieu.LichSuPheDuyetDonHang.Add(new LichSuPheDuyetDonHang { DonDatHangId = id, NguoiThucHienId = actor, HanhDong = "GuiDuyet", ThoiDiem = DateTime.UtcNow });
+        try { await _coSoDuLieu.SaveChangesAsync(); }
+        catch (DbUpdateConcurrencyException) { return Conflict("Đơn vừa được xử lý. Hãy mở lại để xem trạng thái mới."); }
+        TempData["ThongBao"] = "Đã gửi đơn đặt hàng để phê duyệt.";
+        return RedirectToAction(nameof(ChiTiet), new { id });
+    }
+
     [HttpGet]
     public async Task<IActionResult> ChiTiet(int id)
     {
@@ -163,7 +185,7 @@ public class DonDatHangController : Controller
         var soLuongDaNhanTheoDong = await _coSoDuLieu.ChiTietPhieuNhap.AsNoTracking()
             .Where(x => x.ChiTietDonDatHang!.DonDatHangId == id)
             .GroupBy(x => x.ChiTietDonDatHangId)
-            .Select(x => new { ChiTietDonDatHangId = x.Key, SoLuong = x.Sum(y => y.SoLuongThucNhan) })
+            .Select(x => new { ChiTietDonDatHangId = x.Key, SoLuong = x.Sum(y => y.SoLuongThucNhan - y.SoLuongHong) })
             .ToDictionaryAsync(x => x.ChiTietDonDatHangId, x => x.SoLuong);
         return View(new ChiTietDonDatHangViewModel
         {

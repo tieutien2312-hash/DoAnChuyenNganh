@@ -9,17 +9,20 @@ namespace DAChuyenNganh.Goc.Controllers;
 public class BaoCaoController : Controller
 {
     private readonly BaoCaoService _baoCaoService;
+    private readonly XuatBaoCaoService _xuat;
 
-    public BaoCaoController(BaoCaoService baoCaoService)
+    public BaoCaoController(BaoCaoService baoCaoService, XuatBaoCaoService xuat)
     {
         _baoCaoService = baoCaoService;
+        _xuat = xuat;
     }
 
     [HttpGet]
-    public async Task<IActionResult> DanhSach(DateTime? tuNgay, DateTime? denNgay)
+    public async Task<IActionResult> DanhSach(DateTime? tuNgay, DateTime? denNgay, int? boPhanId=null, int? nhaCungCapId=null, int? nhomId=null)
     {
         var ngayKetThuc = denNgay?.Date ?? DateTime.Today;
-        var ngayBatDau = tuNgay?.Date ?? new DateTime(ngayKetThuc.Year, ngayKetThuc.Month, 1).AddMonths(-11);
+        var dauThang = new DateTime(ngayKetThuc.Year, ngayKetThuc.Month, 1);
+        var ngayBatDau = tuNgay?.Date ?? dauThang.AddMonths(-Math.Min(11, (dauThang.Year - 1) * 12 + dauThang.Month - 1));
         if (ngayBatDau > ngayKetThuc)
         {
             ModelState.AddModelError(string.Empty, "Ngày bắt đầu phải trước hoặc bằng ngày kết thúc.");
@@ -35,7 +38,24 @@ public class BaoCaoController : Controller
             ngayKetThuc = DateTime.Today;
         }
 
-        var moHinh = await _baoCaoService.LayBaoCaoAsync(ngayBatDau, ngayKetThuc);
+        var moHinh = await _baoCaoService.LayBaoCaoAsync(ngayBatDau, ngayKetThuc, boPhanId, nhaCungCapId, nhomId);
         return View(moHinh);
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> Xuat(DateTime tuNgay, DateTime denNgay, string dinhDang="xlsx", int? boPhanId=null, int? nhaCungCapId=null, int? nhomId=null)
+    {
+        if(tuNgay.Date>denNgay.Date || (denNgay.Date-tuNgay.Date).TotalDays>366)
+            return BadRequest("Chọn kỳ báo cáo đúng thứ tự, tối đa 366 ngày.");
+        var format=dinhDang.ToLowerInvariant();
+        if(format is not ("xlsx" or "pdf" or "csv"))return BadRequest("Định dạng báo cáo không được hỗ trợ.");
+        var m=await _baoCaoService.LayBaoCaoAsync(tuNgay,denNgay,boPhanId,nhaCungCapId,nhomId);
+        var name=$"TienQuy-BaoCao-{tuNgay:yyyyMMdd}-{denNgay:yyyyMMdd}."+format;
+        return format switch
+        {
+            "pdf"=>File(_xuat.Pdf(m),"application/pdf",name),
+            "csv"=>File(_xuat.Csv(m),"text/csv; charset=utf-8",name),
+            _=>File(_xuat.Excel(m),"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",name)
+        };
     }
 }

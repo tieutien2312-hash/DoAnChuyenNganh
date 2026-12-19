@@ -1,5 +1,7 @@
 # Sửa bàn giao để chạy với database gốc — 19/12/2026
 
+> Cập nhật sau mốc chỉ đọc: người dùng đã cho phép bổ sung dữ liệu mẫu và bật đủ bảy vai trò. Đợt hoàn thiện mới đã chạy POST xuyên suốt quy trình trên bộ MAU26/KT26 trong database hiện có. Cấu trúc 53 bảng / 6 migrations vẫn giữ nguyên; không tạo DB mới. Xem [hướng dẫn hiện tại](HuongDanTestDuLieuMau.md); minh chứng mới giữ cục bộ ở docs/MinhChungHoanThienGoc. Các số đếm và giới hạn chỉ GET bên dưới là lịch sử của đợt khắc phục ban đầu.
+
 ## Lỗi đã xác định
 
 Bản 927dbc2 chạy được trên máy phát triển nhưng profile và VS Code có kết nối DB demo bị ghi cứng. Code mở rộng đòi các bảng/cột mà DB gốc sáu migrations chưa có. `global.json` còn ghim SDK 8.0.419 trong một feature band. Vì thế, tải source không đồng nghĩa máy thành viên có sẵn đúng database/cấu hình để chạy. Không có thông báo lỗi máy thành viên, nên chưa khẳng định đây là toàn bộ nguyên nhân trên máy đó.

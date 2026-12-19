@@ -14,8 +14,8 @@
             {
                 <tr>
                     <td>@dong.ChiTietDonDatHang?.VatTu?.TenVatTu</td>
-                    <td class="text-end">@dong.SoLuongThucNhan.ToString("N3")</td>
-                    <td class="text-end">@dong.SoLuongHong.ToString("N3")</td>
+                    <td class="text-end">@dong.SoLuongThucNhan.ToString("#,##0.###",HienThi.VanHoa)</td>
+                    <td class="text-end">@dong.SoLuongHong.ToString("#,##0.###",HienThi.VanHoa)</td>
                     <td>@dong.TinhTrang</td>
                 </tr>
             }

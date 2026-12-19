@@ -31,6 +31,7 @@ public class ChiTietYeuCauMuaInputViewModel
     public int VatTuId { get; set; }
 
     [Range(typeof(decimal), "0.001", "999999999", ErrorMessage = "Số lượng phải lớn hơn 0.")]
+    [DAChuyenNganh.Goc.Models.DoChinhXacThapPhan(3)]
     public decimal SoLuong { get; set; }
 }
 

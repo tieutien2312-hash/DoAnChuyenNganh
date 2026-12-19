@@ -32,9 +32,11 @@ public class ChiTietBaoGiaInputViewModel
 {
     public int VatTuId { get; set; }
     public string TenVatTu { get; set; } = string.Empty;
+    [DAChuyenNganh.Goc.Models.DoChinhXacThapPhan(3)]
     public decimal SoLuong { get; set; }
 
     [Range(typeof(decimal), "0", "999999999999.99", ErrorMessage = "Đơn giá không được âm.")]
+    [DAChuyenNganh.Goc.Models.DoChinhXacThapPhan(2)]
     public decimal DonGia { get; set; }
 }
 

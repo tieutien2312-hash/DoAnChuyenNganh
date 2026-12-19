@@ -5,7 +5,7 @@
 <div class="page-heading"><div><p class="eyebrow">KẾ TOÁN</p><h1>Ghi nhận hóa đơn mua hàng</h1><p class="text-secondary mb-0">Đơn @Model.SoDonDatHang</p></div></div>
 <form asp-action="ThemMoi" method="post">
     <input asp-for="DonDatHangId" type="hidden" />
-    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+    <div asp-validation-summary="All" class="alert alert-danger"></div>
     <section class="content-card mb-3">
         <div class="row g-3">
             <div class="col-md-4">
@@ -45,7 +45,7 @@
                             <input type="hidden" name="ChiTiet[@chiSo].TenVatTu" value="@Model.ChiTiet[chiSo].TenVatTu" />
                         </td>
                         <td class="text-end">
-                            @Model.ChiTiet[chiSo].SoLuongDaNhan.ToString("N3")
+                            @Model.ChiTiet[chiSo].SoLuongDaNhan.ToString("#,##0.###",HienThi.VanHoa)
                             <input type="hidden" name="ChiTiet[@chiSo].SoLuongDaNhan" value="@Model.ChiTiet[chiSo].SoLuongDaNhan" />
                         </td>
                         <td>

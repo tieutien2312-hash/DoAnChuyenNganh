@@ -28,9 +28,11 @@ public class ChiTietHoaDonInputViewModel
     public decimal SoLuongDaNhan { get; set; }
 
     [Range(typeof(decimal), "0.001", "999999999", ErrorMessage = "Số lượng hóa đơn phải lớn hơn 0.")]
+    [DAChuyenNganh.Goc.Models.DoChinhXacThapPhan(3)]
     public decimal SoLuong { get; set; }
 
     [Range(typeof(decimal), "0", "999999999999.99", ErrorMessage = "Đơn giá không được âm.")]
+    [DAChuyenNganh.Goc.Models.DoChinhXacThapPhan(2)]
     public decimal DonGia { get; set; }
 }
 

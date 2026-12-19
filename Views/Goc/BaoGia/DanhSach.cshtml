@@ -42,14 +42,14 @@
                     <td>
                         @foreach (var dong in muc.BaoGia.ChiTiet)
                         {
-                            <div>@dong.VatTu?.TenVatTu: @dong.DonGia.ToString("N0") ₫ × @dong.SoLuong.ToString("N3")</div>
+                            <div>@dong.VatTu?.TenVatTu: @dong.DonGia.ToString("N0",HienThi.VanHoa) ₫ × @dong.SoLuong.ToString("#,##0.###",HienThi.VanHoa)</div>
                         }
                         @if (!string.IsNullOrWhiteSpace(muc.BaoGia.LyDoLuaChon))
                         {
                             <div class="small text-secondary mt-1">Lý do: @muc.BaoGia.LyDoLuaChon</div>
                         }
                     </td>
-                    <td class="text-end fw-semibold">@muc.TongTien.ToString("N0") ₫</td>
+                    <td class="text-end fw-semibold">@muc.TongTien.ToString("N0",HienThi.VanHoa) ₫</td>
                     <td style="min-width: 220px">
                         @if (!muc.BaoGia.DuocChon && Model.YeuCauMua.TrangThai == "DaPheDuyet")
                         {

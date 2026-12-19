@@ -9,7 +9,7 @@
 <div class="row g-3 mb-3">
     <div class="col-md-4"><div class="metric-card"><span>Đơn đặt hàng</span><strong>@Model.SoDonDatHang</strong></div></div>
     <div class="col-md-4"><div class="metric-card"><span>Hóa đơn</span><strong>@Model.SoHoaDon</strong></div></div>
-    <div class="col-md-4"><div class="metric-card"><span>Tổng công nợ phát sinh</span><strong>@Model.TongCongNo.ToString("N0") ₫</strong></div></div>
+    <div class="col-md-4"><div class="metric-card"><span>Tổng công nợ phát sinh</span><strong>@Model.TongCongNo.ToString("N0",HienThi.VanHoa) ₫</strong></div></div>
 </div>
 <section class="content-card">
     <dl class="row mb-0">

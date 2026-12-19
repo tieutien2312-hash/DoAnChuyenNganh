@@ -98,7 +98,7 @@ public class DoiChieuChungTuController : Controller
             }
         }
 
-        var tongTienChiTiet = hoaDon.ChiTiet.Sum(x => x.SoLuong * x.DonGia);
+        var tongTienChiTiet = hoaDon.ChiTiet.Sum(x => DAChuyenNganh.Goc.Models.TienTe.ThanhTien(x.SoLuong, x.DonGia));
         var tongTienHopLe = tongTienChiTiet == hoaDon.TongTien;
         var nhaCungCapHopLe = donHang is not null && hoaDon.NhaCungCapId == donHang.NhaCungCapId;
         var hopLe = chenhLechSoLuong == 0 && donGiaHopLe && tongTienHopLe && nhaCungCapHopLe && dongHopLe;

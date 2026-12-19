@@ -28,6 +28,8 @@
                     <td>@yeuCau.NgayCanHang.ToString("dd/MM/yyyy")</td>
                     <td>@yeuCau.GhiChu</td>
                     <td class="text-nowrap">
+                        @if(User.IsInRole("NguoiPheDuyet"))
+                        {
                         <form asp-action="PheDuyet" asp-route-id="@yeuCau.Id" method="post" class="d-inline"
                               onsubmit="return confirm('Phê duyệt yêu cầu này?');">
                             <button type="submit" class="btn btn-sm btn-success">Phê duyệt</button>
@@ -37,6 +39,8 @@
                             <input name="LyDo" class="form-control form-control-sm" required maxlength="500" placeholder="Lý do từ chối" />
                             <button type="submit" class="btn btn-sm btn-outline-danger">Từ chối</button>
                         </form>
+                        }
+                        else { <span class="text-secondary">Xem bằng quyền quản trị</span> }
                     </td>
                 </tr>
             }

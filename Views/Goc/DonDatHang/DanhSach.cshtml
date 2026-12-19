@@ -24,6 +24,7 @@
             {
                 var tenTrangThai = don.TrangThai switch
                 {
+                    "Nhap" => "Bản nháp",
                     "ChoPheDuyet" => "Chờ phê duyệt",
                     "DaPheDuyet" => "Đã phê duyệt",
                     "TuChoi" => "Từ chối",
@@ -36,9 +37,12 @@
                     <td>@don.YeuCauMua?.SoYeuCau</td>
                     <td>@don.NhaCungCap?.TenNhaCungCap</td>
                     <td>@don.NgayLap.ToLocalTime().ToString("dd/MM/yyyy")</td>
-                    <td class="text-end">@don.TongTien.ToString("N0") ₫</td>
+                    <td class="text-end">@don.TongTien.ToString("N0",HienThi.VanHoa) ₫</td>
                     <td><span class="badge text-bg-light">@tenTrangThai</span></td>
-                    <td class="text-end"><a asp-action="ChiTiet" asp-route-id="@don.Id" class="btn btn-sm btn-outline-primary">Chi tiết</a></td>
+                    <td class="text-end"><a asp-action="ChiTiet" asp-route-id="@don.Id" class="btn btn-sm btn-outline-primary">Chi tiết</a>
+                    @if(don.TrangThai=="Nhap" && (User.IsInRole("QuanTriVien") || (User.IsInRole("NhanVienThuMua") && don.NguoiTaoId==User.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value))){<form asp-action="GuiDuyet" asp-route-id="@don.Id" method="post" class="d-inline"><button class="btn btn-sm btn-primary" type="submit">Gửi duyệt</button></form>}
+                    @if(don.TrangThai is "DaPheDuyet" or "DaGiaoMotPhan" && (User.IsInRole("QuanTriVien")||User.IsInRole("NhanVienKho")||User.IsInRole("KeToan"))){<a asp-controller="NhapHang" asp-action="ThemMoi" asp-route-donDatHangId="@don.Id" class="btn btn-sm btn-primary">Nhận hàng</a>}
+                    </td>
                 </tr>
             }
             </tbody>

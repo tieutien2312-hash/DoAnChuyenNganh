@@ -96,7 +96,7 @@ public class HoaDonMuaHangController : Controller
             NhaCungCapId = donDatHang.NhaCungCapId,
             NgayHoaDon = moHinh.NgayHoaDon.Date,
             HanThanhToan = moHinh.HanThanhToan.Date,
-            TongTien = moHinh.ChiTiet.Sum(x => x.SoLuong * x.DonGia),
+            TongTien = moHinh.ChiTiet.Sum(x => DAChuyenNganh.Goc.Models.TienTe.ThanhTien(x.SoLuong, x.DonGia)),
             TrangThai = "ChoDoiChieu",
             ChiTiet = moHinh.ChiTiet.Select(x => new ChiTietHoaDonMuaHang
             {

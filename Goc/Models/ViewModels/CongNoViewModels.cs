@@ -35,6 +35,7 @@ public class GhiNhanThanhToanViewModel
     public decimal ConNo { get; set; }
 
     [Range(typeof(decimal), "0.01", "999999999999.99", ErrorMessage = "Số tiền phải lớn hơn 0.")]
+    [DAChuyenNganh.Goc.Models.DoChinhXacThapPhan(2)]
     public decimal SoTien { get; set; }
 
     [DataType(DataType.Date)]

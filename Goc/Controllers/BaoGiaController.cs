@@ -179,6 +179,10 @@ public class BaoGiaController : Controller
         }
 
         await using var giaoDich = await _coSoDuLieu.Database.BeginTransactionAsync(IsolationLevel.Serializable);
+        if (await _coSoDuLieu.DonDatHang.AnyAsync(x => x.YeuCauMuaId == baoGia.YeuCauMuaId))
+            return Conflict("Yêu cầu đã có đơn đặt hàng; không thể thay đổi báo giá nguồn.");
+        if (baoGia.NgayHetHan.HasValue && baoGia.NgayHetHan.Value.Date < DateTime.Today)
+            return Conflict("Báo giá đã hết hiệu lực; cần ghi nhận báo giá mới trước khi lựa chọn.");
         var baoGiaCungYeuCau = await _coSoDuLieu.BaoGia
             .Where(x => x.YeuCauMuaId == baoGia.YeuCauMuaId).ToListAsync();
         foreach (var muc in baoGiaCungYeuCau)

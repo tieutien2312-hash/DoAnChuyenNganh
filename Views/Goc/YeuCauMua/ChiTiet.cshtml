@@ -35,7 +35,7 @@
             <tbody>
             @foreach (var chiTiet in Model.YeuCauMua.ChiTiet)
             {
-                <tr><td>@chiTiet.VatTu?.MaVatTu</td><td>@chiTiet.VatTu?.TenVatTu</td><td>@chiTiet.VatTu?.DonViTinh</td><td class="text-end">@chiTiet.SoLuong.ToString("N3")</td></tr>
+                <tr><td>@chiTiet.VatTu?.MaVatTu</td><td>@chiTiet.VatTu?.TenVatTu</td><td>@chiTiet.VatTu?.DonViTinh</td><td class="text-end">@chiTiet.SoLuong.ToString("#,##0.###",HienThi.VanHoa)</td></tr>
             }
             </tbody>
         </table>

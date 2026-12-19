@@ -65,6 +65,7 @@ public sealed class AppDocDatabaseGoc:WebApplicationFactory<Program>
     }
 }
 
+[Collection("DatabaseGocSerial")]
 public class DatabaseGocChiDocTests
 {
     private static async Task<string> TrangThaiGoc()
@@ -96,7 +97,7 @@ public class DatabaseGocChiDocTests
             }
         }
         var after=await TrangThaiGoc();Assert.Equal(before,after);Assert.True(app.Guard.SoLenhDoc>0);
-        var output=Path.Combine(BaoCaoFixture.Root,"docs","MinhChungDatabaseGoc");Directory.CreateDirectory(output);
+        var output=Path.Combine(BaoCaoFixture.Root,"docs","MinhChungHoanThienGoc");Directory.CreateDirectory(output);
         await File.WriteAllTextAsync(Path.Combine(output,"KiemTraMVC_ChiDoc.json"),JsonSerializer.Serialize(new{Database="ThuMuaVatTuKhachSan",Before=before,After=after,SoTrang=checkedRoutes.Count,SoLenhSELECT=app.Guard.SoLenhDoc,CoChanLenhGhi=true,AnhXaCotKhop=true,Routes=checkedRoutes,LuuY="Chỉ GET với tác nhân giả lập trong TestServer; không kiểm đăng nhập mật khẩu hay thao tác ghi thật."},new JsonSerializerOptions{WriteIndented=true}));
     }
 }

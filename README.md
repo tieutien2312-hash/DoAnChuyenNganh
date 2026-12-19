@@ -21,9 +21,24 @@ Profile đầu tiên `goc` chỉ lắng nghe **http://localhost:5188** và khôn
 
 Nếu build báo MSB3027/MSB3021, file exe đang bị một bản web đang chạy khóa: dừng bản đó bằng Ctrl+C trong terminal đã chạy web rồi chạy lại. Chỉ chạy một bản ở cổng 5188. Khi đổi SDK, VS Code có thể cần **Developer: Reload Window** rồi **C# Doctor: Recheck**.
 
-Đăng nhập bằng **tài khoản đang có trong database gốc**. Không dùng danh sách bảy tài khoản demo của DB đã xóa. Không reset mật khẩu, tạo admin hoặc gán vai trò tự động. Để nhận OTP qua email cần cấu hình gửi thư riêng; không gửi mật khẩu ứng dụng Gmail lên Git/chat.
+Đăng nhập bằng **tài khoản đang có trong database gốc**. Theo yêu cầu mới, bảy tài khoản của nhóm đã được bật để thử đủ vai trò; danh sách và cách thao tác tại [hướng dẫn kiểm thử dữ liệu mẫu](docs/HuongDanTestDuLieuMau.md). Mật khẩu được cung cấp riêng, không lưu trong Git. Ứng dụng không reset mật khẩu, tạo admin hoặc gán vai trò tự động. OTP trên máy phát triển lưu vào hộp thư cục bộ; gửi Gmail thật cần cấu hình SMTP riêng.
 
-Nếu chưa kết nối đúng, web hiển thị trang cấu hình thay cho lỗi khởi động. Không chạy `update-database`, seed hoặc tạo DB mới để khắc phục. Có thể xem `/HeThong/KetNoi` trong Development để xác nhận database/mô hình, không chứa mật khẩu.
+SQL Server đúng instance phải có trạng thái **Running**. Nếu chưa kết nối đúng, web hiển thị trang cấu hình hoặc thông báo kết nối thay cho stack trace. Không chạy `update-database` hoặc tạo DB mới để khắc phục. Có thể xem `/HeThong/KetNoi` trong Development để xác nhận database/mô hình, không chứa mật khẩu.
+
+## Dữ liệu để sử dụng và kiểm thử
+
+Đã bổ sung bộ **MAU26** theo yêu cầu: 48 vật tư, 12 nhà cung cấp, 60 yêu cầu, 114 báo giá, 30 đơn, 16 phiếu nhập, 16 hóa đơn và 8 công nợ kèm giao dịch thanh toán. Chứng từ có liên kết và nhiều trạng thái để tiếp tục xử lý. Đây là dữ liệu minh họa, không phải giao dịch khách sạn thật. Các hồ sơ **KT26** được tạo thêm bởi kiểm thử HTTP thực tế.
+
+Các bản ghi cũ và cấu trúc **53 bảng / 6 migrations** được giữ. Khởi động bình thường không seed. Nếu thành viên cần thêm cùng bộ mẫu vào database của họ có đủ bảy vai trò, chạy một lần bằng profile Development:
+
+```powershell
+dotnet run --launch-profile goc -- --them-du-lieu-mau-goc=true --Logging:LogLevel:Microsoft.EntityFrameworkCore=Warning
+dotnet run --launch-profile goc
+```
+
+Lệnh thêm mẫu chỉ chèn các mã MAU26, không tạo database, không đổi schema hay tạo tài khoản; chạy lại bộ đã tồn tại không thêm trùng. Source Git không tự mang dữ liệu SQL từ máy này sang máy khác.
+
+Đã kiểm thử đăng nhập bảy vai trò, luồng yêu cầu đến thanh toán, số lượng hàng tốt, phân quyền/CSRF, xuất Excel/PDF/CSV và đối soát SQL. Kết quả cùng ảnh/báo cáo xuất được lưu cục bộ ở docs/MinhChungHoanThienGoc, không tự đưa lên Git vì lấy từ database. Source kiểm thử có trong Tests để thành viên chủ động chạy lại. Tài liệu kiểm tra chỉ đọc bên dưới ghi lại mốc trước khi được cho phép thêm mẫu.
 
 ## Có dùng MVC không?
 

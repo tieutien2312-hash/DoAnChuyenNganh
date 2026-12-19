@@ -19,7 +19,15 @@
     </div>
 </div>
 
-<section class="content-card">
-    <h2 class="h5">Bắt đầu công việc</h2>
-    <p class="text-secondary mb-0">Các khu vực nghiệp vụ sẽ xuất hiện khi tài khoản được cấp vai trò tương ứng.</p>
+<section class="workflow-overview" aria-label="Quy trình thu mua">
+    <div><span class="workflow-step">01</span><strong>Yêu cầu mua</strong><small>Ghi nhận nhu cầu</small></div><div><span class="workflow-step">02</span><strong>Phê duyệt</strong><small>Xác thực người duyệt</small></div><div><span class="workflow-step">03</span><strong>Báo giá và đặt hàng</strong><small>Chọn nhà cung cấp</small></div><div><span class="workflow-step">04</span><strong>Tiếp nhận</strong><small>Kiểm tra hàng tốt</small></div><div><span class="workflow-step">05</span><strong>Đối chiếu</strong><small>Kiểm tra chứng từ</small></div><div><span class="workflow-step">06</span><strong>Thanh toán</strong><small>Theo dõi công nợ</small></div>
 </section>
+@if(Model.TaiChinh is { } f){
+<section class="content-card mb-4"><div class="section-heading"><div><p class="eyebrow">TÀI CHÍNH THU MUA</p><h2>Sáu tháng gần nhất</h2><p class="form-note">Chi phí và thanh toán theo ngày chứng từ; công nợ là số dư hiện tại của tất cả kỳ.</p></div><a asp-controller="BaoCao" asp-action="DanhSach" class="btn btn-outline-primary">Xem báo cáo và xuất file</a></div>
+<div class="row g-3"><div class="col-md-4"><div class="metric-card"><span>Chi phí hợp lệ trong kỳ</span><strong>@f.TongChiPhi.ToString("N0",HienThi.VanHoa) ₫</strong></div></div><div class="col-md-4"><div class="metric-card"><span>Đã thanh toán trong kỳ</span><strong>@f.TongThanhToanTrongKy.ToString("N0",HienThi.VanHoa) ₫</strong></div></div><div class="col-md-4"><div class="metric-card"><span>Còn nợ hiện tại</span><strong>@f.TongConNo.ToString("N0",HienThi.VanHoa) ₫</strong><small>Quá hạn: @f.CongNoQuaHan.ToString("N0",HienThi.VanHoa) ₫</small></div></div></div>
+</section>
+}
+<div class="row g-4 dashboard-recent">
+@if(Model.YeuCauGanDay.Count>0){<div class="col-xxl-6"><section class="content-card h-100"><div class="section-heading"><h2>Yêu cầu gần đây</h2><a asp-controller="YeuCauMua" asp-action="DanhSach">Xem tất cả</a></div><div class="table-responsive"><table class="table"><thead><tr><th>Yêu cầu</th><th>Bộ phận</th><th>Trạng thái</th></tr></thead><tbody>@foreach(var r in Model.YeuCauGanDay){<tr><td><a asp-controller="YeuCauMua" asp-action="ChiTiet" asp-route-id="@r.Id">@r.SoYeuCau</a><small class="supplier-code">Cần ngày @r.NgayCanHang.ToString("dd/MM/yyyy")</small></td><td>@r.BoPhan?.TenBoPhan</td><td><span class="badge text-bg-light">@HienThi.TrangThai(r.TrangThai)</span></td></tr>}</tbody></table></div></section></div>}
+@if(Model.DonGanDay.Count>0){<div class="col-xxl-6"><section class="content-card h-100"><div class="section-heading"><h2>Đơn hàng gần đây</h2><a asp-controller="DonDatHang" asp-action="DanhSach">Xem tất cả</a></div><div class="table-responsive"><table class="table"><thead><tr><th>Đơn hàng</th><th>Nhà cung cấp</th><th>Trạng thái</th></tr></thead><tbody>@foreach(var d in Model.DonGanDay){<tr><td><a asp-controller="DonDatHang" asp-action="ChiTiet" asp-route-id="@d.Id">@d.SoDonDatHang</a><small class="supplier-code">@d.TongTien.ToString("N0",HienThi.VanHoa) ₫</small></td><td>@d.NhaCungCap?.TenNhaCungCap</td><td><span class="badge text-bg-light">@HienThi.TrangThai(d.TrangThai)</span></td></tr>}</tbody></table></div></section></div>}
+</div>

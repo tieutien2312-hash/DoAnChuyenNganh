@@ -11,6 +11,9 @@ public class PhieuNhapFormViewModel
     [DataType(DataType.Date)]
     public DateTime NgayNhap { get; set; } = DateTime.Today;
 
+    [StringLength(500)]
+    public string? GhiChu { get; set; }
+
     [MinLength(1, ErrorMessage = "Phiếu nhập phải có ít nhất một dòng.")]
     public List<ChiTietPhieuNhapInputViewModel> ChiTiet { get; set; } = [];
 }
@@ -23,9 +26,11 @@ public class ChiTietPhieuNhapInputViewModel
     public decimal SoLuongDaNhan { get; set; }
 
     [Range(typeof(decimal), "0", "999999999", ErrorMessage = "Số lượng nhận không hợp lệ.")]
+    [DAChuyenNganh.Goc.Models.DoChinhXacThapPhan(3)]
     public decimal SoLuongThucNhan { get; set; }
 
     [Range(typeof(decimal), "0", "999999999", ErrorMessage = "Số lượng hỏng không hợp lệ.")]
+    [DAChuyenNganh.Goc.Models.DoChinhXacThapPhan(3)]
     public decimal SoLuongHong { get; set; }
 
     [StringLength(300)]

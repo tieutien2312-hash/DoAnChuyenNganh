@@ -24,7 +24,7 @@ public static class UngDungGoc
             options.ViewLocationFormats.Add("/Views/Goc/Shared/{0}.cshtml");options.ViewLocationFormats.Add("/Views/Shared/{0}.cshtml");
         }).ConfigureApplicationPartManager(manager=>manager.FeatureProviders.Add(new LocControllerGoc()));
         builder.Services.AddDbContext<CoSoDuLieuGoc>(options=>options.UseSqlServer(builder.Configuration.GetConnectionString("KetNoiMacDinh")));
-        builder.Services.AddScoped<BaoCaoService>();builder.Services.AddHttpContextAccessor();builder.Services.AddMemoryCache();builder.Services.AddDistributedMemoryCache();
+        builder.Services.AddScoped<BaoCaoService>();builder.Services.AddScoped<DAChuyenNganh.Goc.Services.XuatBaoCaoService>();builder.Services.AddHttpContextAccessor();builder.Services.AddMemoryCache();builder.Services.AddDistributedMemoryCache();
         builder.Services.AddSession(options=>{options.Cookie.HttpOnly=true;options.Cookie.IsEssential=true;options.Cookie.SameSite=SameSiteMode.Lax;options.IdleTimeout=TimeSpan.FromMinutes(20);});
         builder.Services.AddSingleton(TimeProvider.System);builder.Services.AddSingleton<PhienXacThucStore>();builder.Services.AddScoped<ChungTuXacThucService>();builder.Services.AddScoped<IGuiMaXacThuc,GuiMaXacThuc>();
         builder.Services.AddAntiforgery(options=>options.HeaderName="X-CSRF-TOKEN");
@@ -45,6 +45,14 @@ public static class UngDungGoc
             };
         });
         var app=builder.Build();
+        app.UseMiddleware<LoiKetNoiDuLieuMiddleware>();
+        if (builder.Configuration.GetValue<bool>("them-du-lieu-mau-goc"))
+        {
+            if (!app.Environment.IsDevelopment()) throw new InvalidOperationException("Chỉ thêm dữ liệu mẫu theo lệnh chủ động trong Development.");
+            await using var scope = app.Services.CreateAsyncScope();
+            Console.WriteLine(await DuLieuMauGoc.TaoAsync(scope.ServiceProvider.GetRequiredService<CoSoDuLieuGoc>()));
+            return;
+        }
         // Không seed, không tạo vai trò/admin và không áp dụng migration khi khởi động.
         var testing=app.Environment.EnvironmentName.StartsWith("Testing",StringComparison.Ordinal);
         if(!app.Environment.IsDevelopment()&&!testing){app.UseExceptionHandler("/Home/Error");app.UseHsts();app.UseHttpsRedirection();}

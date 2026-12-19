@@ -56,7 +56,7 @@ public class NhapHangController : Controller
 
         if (!ModelState.IsValid)
         {
-            var moHinhMoi = await TaoMoHinhPhieuNhapAsync(moHinh.DonDatHangId, moHinh.ChiTiet);
+            var moHinhMoi = await TaoMoHinhPhieuNhapAsync(moHinh.DonDatHangId, moHinh.ChiTiet, moHinh.GhiChu);
             return moHinhMoi is null ? NotFound() : View(moHinhMoi);
         }
 
@@ -88,18 +88,21 @@ public class NhapHangController : Controller
         var daNhan = await _coSoDuLieu.ChiTietPhieuNhap
             .Where(x => chiTietDonIds.Contains(x.ChiTietDonDatHangId))
             .GroupBy(x => x.ChiTietDonDatHangId)
-            .Select(x => new { Id = x.Key, SoLuong = x.Sum(y => y.SoLuongThucNhan) })
-            .ToDictionaryAsync(x => x.Id, x => x.SoLuong);
+            .Select(x => new { Id = x.Key, SoLuong = x.Sum(y => y.SoLuongThucNhan), HangTot = x.Sum(y => y.SoLuongThucNhan - y.SoLuongHong) })
+            .ToDictionaryAsync(x => x.Id);
         foreach (var dong in moHinh.ChiTiet)
         {
             var dongDon = donDatHang.ChiTiet.Single(x => x.Id == dong.ChiTietDonDatHangId);
-            var soLuongDaNhan = daNhan.GetValueOrDefault(dong.ChiTietDonDatHangId);
+            var daNhanDong = daNhan.GetValueOrDefault(dong.ChiTietDonDatHangId);
+            var soLuongDaNhan = daNhanDong?.HangTot ?? 0;
             if (dong.SoLuongHong > dong.SoLuongThucNhan ||
                 dong.SoLuongThucNhan + soLuongDaNhan > dongDon.SoLuong)
             {
                 ModelState.AddModelError(nameof(moHinh.ChiTiet),
                     $"Số lượng nhận/hỏng vượt giới hạn của dòng {dong.TenVatTu}.");
             }
+            if ((daNhanDong?.SoLuong ?? 0) + dong.SoLuongThucNhan > dongDon.SoLuong && string.IsNullOrWhiteSpace(moHinh.GhiChu))
+                ModelState.AddModelError(nameof(moHinh.GhiChu), "Giao bù hàng hỏng phải ghi rõ lý do và thông tin xác nhận với nhà cung cấp.");
         }
 
         if (!ModelState.IsValid || moHinh.ChiTiet.All(x => x.SoLuongThucNhan == 0))
@@ -110,7 +113,7 @@ public class NhapHangController : Controller
                 ModelState.AddModelError(nameof(moHinh.ChiTiet), "Phiếu nhập phải có ít nhất một số lượng thực nhận lớn hơn 0.");
             }
 
-            var moHinhMoi = await TaoMoHinhPhieuNhapAsync(moHinh.DonDatHangId, moHinh.ChiTiet);
+            var moHinhMoi = await TaoMoHinhPhieuNhapAsync(moHinh.DonDatHangId, moHinh.ChiTiet, moHinh.GhiChu);
             return moHinhMoi is null ? NotFound() : View(moHinhMoi);
         }
 
@@ -120,6 +123,7 @@ public class NhapHangController : Controller
             DonDatHangId = donDatHang.Id,
             NgayNhap = DateTime.SpecifyKind(moHinh.NgayNhap.Date, DateTimeKind.Utc),
             NguoiNhanId = nguoiDungId,
+            GhiChu = moHinh.GhiChu?.Trim(),
             ChiTiet = moHinh.ChiTiet.Where(x => x.SoLuongThucNhan > 0).Select(x => new ChiTietPhieuNhap
             {
                 ChiTietDonDatHangId = x.ChiTietDonDatHangId,
@@ -130,7 +134,7 @@ public class NhapHangController : Controller
         };
         _coSoDuLieu.PhieuNhapHang.Add(phieuNhap);
 
-        // Hạn mức nhận thường dùng lượng vật lý; trạng thái giao đủ xét hàng tốt từng dòng.
+        // Hạn mức theo hàng tốt còn thiếu. Phần vật lý vượt lượng đặt chỉ bù được lượng hỏng đã có và phải ghi lý do.
         var daNhanTot=await _coSoDuLieu.ChiTietPhieuNhap
             .Where(x=>x.PhieuNhapHang!.DonDatHangId==donDatHang.Id)
             .GroupBy(x=>x.ChiTietDonDatHangId)
@@ -176,7 +180,7 @@ public class NhapHangController : Controller
 
     private async Task<PhieuNhapFormViewModel?> TaoMoHinhPhieuNhapAsync(
         int donDatHangId,
-        List<ChiTietPhieuNhapInputViewModel>? giaTriNhap = null)
+        List<ChiTietPhieuNhapInputViewModel>? giaTriNhap = null, string? ghiChu = null)
     {
         var donDatHang = await _coSoDuLieu.DonDatHang.AsNoTracking().Include(x => x.ChiTiet)
             .ThenInclude(x => x.VatTu)
@@ -191,7 +195,7 @@ public class NhapHangController : Controller
         var daNhan = await _coSoDuLieu.ChiTietPhieuNhap.AsNoTracking()
             .Where(x => chiTietIds.Contains(x.ChiTietDonDatHangId))
             .GroupBy(x => x.ChiTietDonDatHangId)
-            .Select(x => new { Id = x.Key, SoLuong = x.Sum(y => y.SoLuongThucNhan) })
+            .Select(x => new { Id = x.Key, SoLuong = x.Sum(y => y.SoLuongThucNhan - y.SoLuongHong) })
             .ToDictionaryAsync(x => x.Id, x => x.SoLuong);
         var dongNhap = donDatHang.ChiTiet
             .Where(x => x.SoLuong > daNhan.GetValueOrDefault(x.Id))
@@ -214,6 +218,7 @@ public class NhapHangController : Controller
         {
             DonDatHangId = donDatHang.Id,
             SoDonDatHang = donDatHang.SoDonDatHang,
+            GhiChu = ghiChu,
             ChiTiet = dongNhap
         };
     }

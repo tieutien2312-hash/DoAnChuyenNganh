@@ -5,7 +5,7 @@
 <div class="page-heading"><div><p class="eyebrow">KHO VẬN</p><h1>Tiếp nhận vật tư</h1><p class="text-secondary mb-0">Đơn @Model.SoDonDatHang</p></div></div>
 <form asp-action="ThemMoi" method="post">
     <input asp-for="DonDatHangId" type="hidden" />
-    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+    <div asp-validation-summary="All" class="alert alert-danger"></div>
     <section class="content-card">
         <div class="mb-3 col-md-4">
             <label asp-for="NgayNhap" class="form-label">Ngày nhập</label>
@@ -15,7 +15,7 @@
         <div asp-validation-for="ChiTiet" class="text-danger mb-2"></div>
         <div class="table-responsive">
             <table class="table align-middle">
-                <thead><tr><th>Vật tư</th><th class="text-end">Đặt mua</th><th class="text-end">Đã nhận trước</th><th>Nhận đợt này</th><th>Hỏng</th><th>Tình trạng</th></tr></thead>
+                <thead><tr><th>Vật tư</th><th class="text-end">Đặt mua</th><th class="text-end">Hàng tốt đã nhận</th><th>Nhận đợt này</th><th>Hỏng</th><th>Tình trạng</th></tr></thead>
                 <tbody>
                 @for (var chiSo = 0; chiSo < Model.ChiTiet.Count; chiSo++)
                 {
@@ -26,11 +26,11 @@
                             <input type="hidden" name="ChiTiet[@chiSo].TenVatTu" value="@Model.ChiTiet[chiSo].TenVatTu" />
                         </td>
                         <td class="text-end">
-                            @Model.ChiTiet[chiSo].SoLuongDat.ToString("N3")
+                            @Model.ChiTiet[chiSo].SoLuongDat.ToString("#,##0.###",HienThi.VanHoa)
                             <input type="hidden" name="ChiTiet[@chiSo].SoLuongDat" value="@Model.ChiTiet[chiSo].SoLuongDat" />
                         </td>
                         <td class="text-end">
-                            @Model.ChiTiet[chiSo].SoLuongDaNhan.ToString("N3")
+                            @Model.ChiTiet[chiSo].SoLuongDaNhan.ToString("#,##0.###",HienThi.VanHoa)
                             <input type="hidden" name="ChiTiet[@chiSo].SoLuongDaNhan" value="@Model.ChiTiet[chiSo].SoLuongDaNhan" />
                         </td>
                         <td>
@@ -43,6 +43,7 @@
                 </tbody>
             </table>
         </div>
+        <div class="mt-3"><label asp-for="GhiChu" class="form-label">Ghi chú / lý do giao bù hàng hỏng</label><textarea asp-for="GhiChu" class="form-control" rows="2" maxlength="500" placeholder="Nếu giao bù: ghi rõ lượng hàng thay thế và thông tin xác nhận với nhà cung cấp."></textarea><span asp-validation-for="GhiChu" class="text-danger"></span><p class="form-note">Hàng tốt = thực nhận − hàng hỏng. Tổng hàng tốt không vượt số lượng đặt; phần giao bù phải có lý do.</p></div>
         <div class="d-flex gap-2 mt-3">
             <button type="submit" class="btn btn-primary">Lưu phiếu nhập</button>
             <a asp-controller="DonDatHang" asp-action="ChiTiet" asp-route-id="@Model.DonDatHangId" class="btn btn-light">Hủy</a>

@@ -2,31 +2,34 @@
 @{
     ViewData["Title"] = "Báo cáo và thống kê";
 }
-<div class="page-heading"><div><p class="eyebrow">PHÂN TÍCH HOẠT ĐỘNG</p><h1>Báo cáo và thống kê</h1></div></div>
+<div class="page-heading"><div><p class="eyebrow">PHÂN TÍCH HOẠT ĐỘNG</p><h1>Báo cáo và thống kê</h1><p class="page-description">Chi phí và thanh toán theo ngày chứng từ trong khoảng đã chọn.</p></div></div>
 <section class="content-card mb-3">
     <form method="get" class="row g-2 align-items-end">
         <div asp-validation-summary="All" class="col-12 text-danger"></div>
         <div class="col-md-4"><label for="tuNgay" class="form-label">Từ ngày</label><input id="tuNgay" name="tuNgay" type="date" value="@Model.TuNgay.ToString("yyyy-MM-dd")" class="form-control" /></div>
         <div class="col-md-4"><label for="denNgay" class="form-label">Đến ngày</label><input id="denNgay" name="denNgay" type="date" value="@Model.DenNgay.ToString("yyyy-MM-dd")" class="form-control" /></div>
-        <div class="col-md-4"><button type="submit" class="btn btn-primary">Lọc báo cáo</button></div>
+        <div class="col-md-4"><label asp-for="BoPhanId" class="form-label">Bộ phận</label><select asp-for="BoPhanId" asp-items="Model.BoPhan" class="form-select"><option value="">Tất cả bộ phận</option></select></div>
+        <div class="col-md-6"><label asp-for="NhaCungCapId" class="form-label">Nhà cung cấp</label><select asp-for="NhaCungCapId" asp-items="Model.NhaCungCap" class="form-select"><option value="">Tất cả nhà cung cấp</option></select></div>
+        <div class="col-md-6"><label asp-for="NhomId" class="form-label">Nhóm vật tư — phần phân tích chi phí</label><select asp-for="NhomId" asp-items="Model.Nhom" class="form-select"><option value="">Tất cả nhóm</option></select></div>
+        <div class="col-12 d-flex gap-2 flex-wrap"><button type="submit" class="btn btn-primary">Lọc báo cáo</button><a class="btn btn-outline-primary" asp-action="Xuat" asp-route-tuNgay="@Model.TuNgay.ToString("yyyy-MM-dd")" asp-route-denNgay="@Model.DenNgay.ToString("yyyy-MM-dd")" asp-route-boPhanId="@Model.BoPhanId" asp-route-nhaCungCapId="@Model.NhaCungCapId" asp-route-nhomId="@Model.NhomId" asp-route-dinhDang="xlsx">Tải Excel</a><a class="btn btn-outline-primary" asp-action="Xuat" asp-route-tuNgay="@Model.TuNgay.ToString("yyyy-MM-dd")" asp-route-denNgay="@Model.DenNgay.ToString("yyyy-MM-dd")" asp-route-boPhanId="@Model.BoPhanId" asp-route-nhaCungCapId="@Model.NhaCungCapId" asp-route-nhomId="@Model.NhomId" asp-route-dinhDang="pdf">Tải PDF</a><a class="btn btn-outline-primary" asp-action="Xuat" asp-route-tuNgay="@Model.TuNgay.ToString("yyyy-MM-dd")" asp-route-denNgay="@Model.DenNgay.ToString("yyyy-MM-dd")" asp-route-boPhanId="@Model.BoPhanId" asp-route-nhaCungCapId="@Model.NhaCungCapId" asp-route-nhomId="@Model.NhomId" asp-route-dinhDang="csv">Tải CSV</a><button class="btn btn-light" data-print type="button">In báo cáo</button></div>
     </form>
 </section>
 <div class="row g-3 mb-3">
     <div class="col-sm-6 col-xl-3"><div class="metric-card"><span>Yêu cầu mua trong kỳ</span><strong>@Model.SoYeuCau</strong></div></div>
     <div class="col-sm-6 col-xl-3"><div class="metric-card"><span>Đơn đặt hàng trong kỳ</span><strong>@Model.SoDonDatHang</strong></div></div>
     <div class="col-sm-6 col-xl-3"><div class="metric-card"><span>Phiếu nhập trong kỳ</span><strong>@Model.SoPhieuNhap</strong></div></div>
-    <div class="col-sm-6 col-xl-3"><div class="metric-card"><span>Hóa đơn chưa đối chiếu</span><strong>@Model.SoHoaDonChuaDoiChieu</strong></div></div>
+    <div class="col-sm-6 col-xl-3"><div class="metric-card"><span>Hóa đơn chờ đối chiếu hiện tại</span><strong data-metric="SoHoaDonChuaDoiChieu">@Model.SoHoaDonChuaDoiChieu</strong></div></div>
 </div>
 <div class="row g-3 mb-3">
     <div class="col-lg-6">
         <section class="content-card h-100">
             <h2 class="h5">Chi phí mua hàng hợp lệ</h2>
-            <p class="h3">@Model.TongChiPhi.ToString("N0") ₫</p>
+            <p class="h3" data-metric="TongChiPhi">@Model.TongChiPhi.ToString("N0", HienThi.VanHoa) ₫</p>
             <div class="table-responsive">
                 <table class="table table-sm mb-0"><thead><tr><th>Tháng</th><th class="text-end">Chi phí</th></tr></thead><tbody>
                 @foreach (var muc in Model.ChiPhiTheoThang)
                 {
-                    <tr><td>@($"{muc.Thang:00}/{muc.Nam}")</td><td class="text-end">@muc.TongTien.ToString("N0") ₫</td></tr>
+                    <tr><td>@($"{muc.Thang:00}/{muc.Nam}")</td><td class="text-end">@muc.TongTien.ToString("N0", HienThi.VanHoa) ₫</td></tr>
                 }
                 @if (Model.ChiPhiTheoThang.Count == 0) { <tr><td colspan="2" class="text-secondary">Không có phát sinh.</td></tr> }
                 </tbody></table>
@@ -36,12 +39,12 @@
     <div class="col-lg-6">
         <section class="content-card h-100">
             <h2 class="h5">Thanh toán trong kỳ</h2>
-            <p class="h3">@Model.TongThanhToanTrongKy.ToString("N0") ₫</p>
+            <p class="h3" data-metric="TongThanhToanTrongKy">@Model.TongThanhToanTrongKy.ToString("N0", HienThi.VanHoa) ₫</p>
             <div class="table-responsive">
                 <table class="table table-sm mb-0"><thead><tr><th>Tháng</th><th class="text-end">Đã thanh toán</th></tr></thead><tbody>
                 @foreach (var muc in Model.ThanhToanTheoThang)
                 {
-                    <tr><td>@($"{muc.Thang:00}/{muc.Nam}")</td><td class="text-end">@muc.TongTien.ToString("N0") ₫</td></tr>
+                    <tr><td>@($"{muc.Thang:00}/{muc.Nam}")</td><td class="text-end">@muc.TongTien.ToString("N0", HienThi.VanHoa) ₫</td></tr>
                 }
                 @if (Model.ThanhToanTheoThang.Count == 0) { <tr><td colspan="2" class="text-secondary">Không có phát sinh.</td></tr> }
                 </tbody></table>
@@ -55,14 +58,16 @@
         <table class="table table-sm mb-0"><thead><tr><th>Nhà cung cấp</th><th class="text-end">Chi phí</th></tr></thead><tbody>
         @foreach (var muc in Model.MuaHangTheoNhaCungCap)
         {
-            <tr><td>@muc.TenNhaCungCap</td><td class="text-end">@muc.TongTien.ToString("N0") ₫</td></tr>
+            <tr><td><strong>@muc.TenNhaCungCap</strong><small class="supplier-code">@muc.MaNhaCungCap</small></td><td class="text-end">@muc.TongTien.ToString("N0", HienThi.VanHoa) ₫</td></tr>
         }
         @if (Model.MuaHangTheoNhaCungCap.Count == 0) { <tr><td colspan="2" class="text-secondary">Không có phát sinh.</td></tr> }
         </tbody></table>
     </div>
 </section>
+<div class="section-heading report-scope-heading"><div><p class="eyebrow">SỐ DƯ VÀ TÌNH TRẠNG CHỨNG TỪ</p><h2>Công nợ hiện tại</h2><p class="form-note mb-0">Tổng hợp tất cả các kỳ. Bộ lọc ngày phía trên áp dụng cho phát sinh chi phí, thanh toán và số chứng từ trong kỳ.</p></div></div>
 <div class="row g-3">
-    <div class="col-md-4"><div class="metric-card"><span>Tổng công nợ phải trả</span><strong>@Model.TongCongNo.ToString("N0") ₫</strong></div></div>
-    <div class="col-md-4"><div class="metric-card"><span>Đã thanh toán lũy kế</span><strong>@Model.TongDaThanhToan.ToString("N0") ₫</strong></div></div>
-    <div class="col-md-4"><div class="metric-card"><span>Còn nợ / quá hạn</span><strong>@Model.TongConNo.ToString("N0") ₫</strong><small class="text-danger">Quá hạn: @Model.CongNoQuaHan.ToString("N0") ₫</small></div></div>
+    <div class="col-md-4"><div class="metric-card"><span>Tổng công nợ phải trả</span><strong data-metric="TongCongNo">@Model.TongCongNo.ToString("N0", HienThi.VanHoa) ₫</strong></div></div>
+    <div class="col-md-4"><div class="metric-card"><span>Đã thanh toán lũy kế</span><strong data-metric="TongDaThanhToan">@Model.TongDaThanhToan.ToString("N0", HienThi.VanHoa) ₫</strong></div></div>
+    <div class="col-md-4"><div class="metric-card"><span>Còn nợ / quá hạn</span><strong data-metric="TongConNo">@Model.TongConNo.ToString("N0", HienThi.VanHoa) ₫</strong><small class="text-danger">Quá hạn: <span data-metric="CongNoQuaHan">@Model.CongNoQuaHan.ToString("N0", HienThi.VanHoa) ₫</span></small></div></div>
 </div>
+<partial name="_PhanTich" model="Model" />
