@@ -1,4 +1,21 @@
 (() => {
+  // Giữ vị trí cuộn riêng của menu khi MVC tải lại trang.
+  const menu = document.querySelector('.side-nav');
+  if (menu) {
+    const key = 'tienquy.sidebar.scrollTop';
+    let saved = 0;
+    try { saved = Number(sessionStorage.getItem(key)) || 0; } catch { /* Storage có thể bị trình duyệt chặn. */ }
+    const restore = () => { menu.scrollTop = Math.max(0, saved); };
+    const remember = () => {
+      saved = menu.scrollTop;
+      try { sessionStorage.setItem(key, String(saved)); } catch { /* Menu vẫn sử dụng bình thường. */ }
+    };
+    restore();
+    menu.addEventListener('scroll', remember, { passive: true });
+    menu.addEventListener('click', remember, true);
+    window.addEventListener('pagehide', remember);
+    window.addEventListener('pageshow', restore);
+  }
   document.querySelectorAll('[data-print]').forEach(b=>b.addEventListener('click',()=>window.print()));
   document.querySelectorAll('form[data-confirm]').forEach(form=>form.addEventListener('submit',e=>{if(!window.confirm(form.dataset.confirm))e.preventDefault();}));
   document.querySelectorAll('[data-toggle-password]').forEach(b=>b.addEventListener('click',()=>{const field=document.getElementById(b.dataset.togglePassword);field.type=field.type==='password'?'text':'password';b.textContent=field.type==='password'?'Hiện':'Ẩn';b.setAttribute('aria-pressed',String(field.type==='text'));}));
