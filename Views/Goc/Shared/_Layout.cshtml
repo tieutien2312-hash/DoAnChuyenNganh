@@ -5,6 +5,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - Tiên Quý</title>
+    <script src="~/js/theme.js" asp-append-version="true"></script>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/DAChuyenNganh.Goc.styles.css" asp-append-version="true" />
@@ -13,6 +14,7 @@
     <link rel="stylesheet" href="~/css/tienquy.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/tienquy-refined.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/tienquy-type.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/theme.css" asp-append-version="true" />
 </head>
 <body class="@(trangDangNhap ? "login-page" : null)">
     <div class="app-shell">
@@ -96,6 +98,7 @@
         <div class="main-shell">
             <header class="topbar">
                 <div class="topbar-context"><button type="button" class="nav-toggle" aria-label="Mở menu" aria-expanded="false">☰</button><div><span class="topbar-title">Tiên Quý · Thu mua vật tư</span><strong>@ViewData["Title"]</strong></div></div>
+                <button type="button" class="btn btn-sm btn-outline-secondary theme-toggle" id="theme-toggle" aria-label="Chuyển sang nền tối" aria-pressed="false" hidden><span class="theme-to-dark" aria-hidden="true">☾ Nền tối</span><span class="theme-to-light" aria-hidden="true">☀ Nền sáng</span></button>
                 @if (User.Identity?.IsAuthenticated == true)
                 {
                     <div class="user-menu">

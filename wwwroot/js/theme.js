@@ -5,7 +5,9 @@
     function applyTheme(theme) {
         const dark = theme === "dark";
         root.dataset.theme = dark ? "dark" : "light";
-        document.getElementById("theme-toggle")?.setAttribute("aria-pressed", String(dark));
+        const toggle = document.getElementById("theme-toggle");
+        toggle?.setAttribute("aria-pressed", String(dark));
+        toggle?.setAttribute("aria-label", dark ? "Chuyển sang nền sáng" : "Chuyển sang nền tối");
     }
 
     try {
