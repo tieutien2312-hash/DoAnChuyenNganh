@@ -1,0 +1,68 @@
+@model DAChuyenNganh.Goc.Models.ViewModels.BaoCaoViewModel
+@{
+    ViewData["Title"] = "Báo cáo và thống kê";
+}
+<div class="page-heading"><div><p class="eyebrow">PHÂN TÍCH HOẠT ĐỘNG</p><h1>Báo cáo và thống kê</h1></div></div>
+<section class="content-card mb-3">
+    <form method="get" class="row g-2 align-items-end">
+        <div asp-validation-summary="All" class="col-12 text-danger"></div>
+        <div class="col-md-4"><label for="tuNgay" class="form-label">Từ ngày</label><input id="tuNgay" name="tuNgay" type="date" value="@Model.TuNgay.ToString("yyyy-MM-dd")" class="form-control" /></div>
+        <div class="col-md-4"><label for="denNgay" class="form-label">Đến ngày</label><input id="denNgay" name="denNgay" type="date" value="@Model.DenNgay.ToString("yyyy-MM-dd")" class="form-control" /></div>
+        <div class="col-md-4"><button type="submit" class="btn btn-primary">Lọc báo cáo</button></div>
+    </form>
+</section>
+<div class="row g-3 mb-3">
+    <div class="col-sm-6 col-xl-3"><div class="metric-card"><span>Yêu cầu mua trong kỳ</span><strong>@Model.SoYeuCau</strong></div></div>
+    <div class="col-sm-6 col-xl-3"><div class="metric-card"><span>Đơn đặt hàng trong kỳ</span><strong>@Model.SoDonDatHang</strong></div></div>
+    <div class="col-sm-6 col-xl-3"><div class="metric-card"><span>Phiếu nhập trong kỳ</span><strong>@Model.SoPhieuNhap</strong></div></div>
+    <div class="col-sm-6 col-xl-3"><div class="metric-card"><span>Hóa đơn chưa đối chiếu</span><strong>@Model.SoHoaDonChuaDoiChieu</strong></div></div>
+</div>
+<div class="row g-3 mb-3">
+    <div class="col-lg-6">
+        <section class="content-card h-100">
+            <h2 class="h5">Chi phí mua hàng hợp lệ</h2>
+            <p class="h3">@Model.TongChiPhi.ToString("N0") ₫</p>
+            <div class="table-responsive">
+                <table class="table table-sm mb-0"><thead><tr><th>Tháng</th><th class="text-end">Chi phí</th></tr></thead><tbody>
+                @foreach (var muc in Model.ChiPhiTheoThang)
+                {
+                    <tr><td>@($"{muc.Thang:00}/{muc.Nam}")</td><td class="text-end">@muc.TongTien.ToString("N0") ₫</td></tr>
+                }
+                @if (Model.ChiPhiTheoThang.Count == 0) { <tr><td colspan="2" class="text-secondary">Không có phát sinh.</td></tr> }
+                </tbody></table>
+            </div>
+        </section>
+    </div>
+    <div class="col-lg-6">
+        <section class="content-card h-100">
+            <h2 class="h5">Thanh toán trong kỳ</h2>
+            <p class="h3">@Model.TongThanhToanTrongKy.ToString("N0") ₫</p>
+            <div class="table-responsive">
+                <table class="table table-sm mb-0"><thead><tr><th>Tháng</th><th class="text-end">Đã thanh toán</th></tr></thead><tbody>
+                @foreach (var muc in Model.ThanhToanTheoThang)
+                {
+                    <tr><td>@($"{muc.Thang:00}/{muc.Nam}")</td><td class="text-end">@muc.TongTien.ToString("N0") ₫</td></tr>
+                }
+                @if (Model.ThanhToanTheoThang.Count == 0) { <tr><td colspan="2" class="text-secondary">Không có phát sinh.</td></tr> }
+                </tbody></table>
+            </div>
+        </section>
+    </div>
+</div>
+<section class="content-card mb-3">
+    <h2 class="h5">Mua hàng theo nhà cung cấp</h2>
+    <div class="table-responsive">
+        <table class="table table-sm mb-0"><thead><tr><th>Nhà cung cấp</th><th class="text-end">Chi phí</th></tr></thead><tbody>
+        @foreach (var muc in Model.MuaHangTheoNhaCungCap)
+        {
+            <tr><td>@muc.TenNhaCungCap</td><td class="text-end">@muc.TongTien.ToString("N0") ₫</td></tr>
+        }
+        @if (Model.MuaHangTheoNhaCungCap.Count == 0) { <tr><td colspan="2" class="text-secondary">Không có phát sinh.</td></tr> }
+        </tbody></table>
+    </div>
+</section>
+<div class="row g-3">
+    <div class="col-md-4"><div class="metric-card"><span>Tổng công nợ phải trả</span><strong>@Model.TongCongNo.ToString("N0") ₫</strong></div></div>
+    <div class="col-md-4"><div class="metric-card"><span>Đã thanh toán lũy kế</span><strong>@Model.TongDaThanhToan.ToString("N0") ₫</strong></div></div>
+    <div class="col-md-4"><div class="metric-card"><span>Còn nợ / quá hạn</span><strong>@Model.TongConNo.ToString("N0") ₫</strong><small class="text-danger">Quá hạn: @Model.CongNoQuaHan.ToString("N0") ₫</small></div></div>
+</div>

@@ -1,0 +1,19 @@
+{
+  "ThoiDiem": "2026-12-19T13:50:02.0554728+07:00",
+  "DatabaseGiuLai": "ThuMuaVatTuKhachSan",
+  "SoDatabaseDaXoa": 64,
+  "DatabaseGocTruoc": {
+    "SoBang": 53,
+    "SoMigration": 6,
+    "YeuCau": 2,
+    "DonDatHang": 0,
+    "HoaDon": 0
+  },
+  "DatabaseGocSau": {
+    "SoBang": 53,
+    "SoMigration": 6,
+    "YeuCau": 2,
+    "DonDatHang": 0,
+    "HoaDon": 0
+  }
+}

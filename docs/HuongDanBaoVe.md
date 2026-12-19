@@ -1,5 +1,7 @@
 # Hướng dẫn hiểu và trình bày bài Tiên Quý
 
+> Bản hiện hành dùng database gốc. Các tính năng mở rộng và 153 ca bên dưới là mốc trước khi xóa DB thử; cần phân biệt với khả năng thực tế của schema gốc. Xem [phần sửa tương thích](KhacPhucDatabaseGoc.md) để tránh trình bày nhầm.
+
 Bạn có một hệ thống thông tin hỗ trợ quản lý **quy trình thu mua vật tư cho khách sạn**, viết bằng ASP.NET Core MVC và SQL Server. Phần mạnh cần trình bày là chuỗi nghiệp vụ, dữ liệu liên kết, kiểm soát sai sót và báo cáo có thể đối soát. Chưa đủ căn cứ gọi đây là phần mềm đã nghiệm thu sử dụng tại khách sạn thật.
 
 ## Bài hiện có những gì

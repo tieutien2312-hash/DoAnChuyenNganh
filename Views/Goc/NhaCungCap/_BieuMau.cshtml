@@ -1,0 +1,48 @@
+@model DAChuyenNganh.Goc.Models.ViewModels.NhaCungCapFormViewModel
+<div class="content-card">
+    <form asp-action="@ViewData["TenHanhDong"]" method="post">
+        <input asp-for="Id" type="hidden" />
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label asp-for="MaNhaCungCap" class="form-label">Mã nhà cung cấp</label>
+                <input asp-for="MaNhaCungCap" class="form-control" />
+                <span asp-validation-for="MaNhaCungCap" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="TenNhaCungCap" class="form-label">Tên nhà cung cấp</label>
+                <input asp-for="TenNhaCungCap" class="form-control" />
+                <span asp-validation-for="TenNhaCungCap" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="SoDienThoai" class="form-label">Số điện thoại</label>
+                <input asp-for="SoDienThoai" class="form-control" />
+                <span asp-validation-for="SoDienThoai" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="Email" class="form-label">Email</label>
+                <input asp-for="Email" class="form-control" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="MaSoThue" class="form-label">Mã số thuế</label>
+                <input asp-for="MaSoThue" class="form-control" />
+                <span asp-validation-for="MaSoThue" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="NguoiLienHe" class="form-label">Người liên hệ</label>
+                <input asp-for="NguoiLienHe" class="form-control" />
+                <span asp-validation-for="NguoiLienHe" class="text-danger"></span>
+            </div>
+            <div class="col-12">
+                <label asp-for="DiaChi" class="form-label">Địa chỉ</label>
+                <textarea asp-for="DiaChi" class="form-control" rows="2"></textarea>
+                <span asp-validation-for="DiaChi" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="mt-4 d-flex gap-2">
+            <button type="submit" class="btn btn-primary">Lưu</button>
+            <a asp-action="DanhSach" class="btn btn-light">Hủy</a>
+        </div>
+    </form>
+</div>

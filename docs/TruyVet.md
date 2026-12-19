@@ -1,5 +1,7 @@
 # Truy vết yêu cầu và nghiệm thu Tiên Quý
 
+> Ma trận bên dưới là mốc mở rộng trước yêu cầu giữ cấu trúc DB gốc. Không tự nhận các tính năng cần bảng/cột bổ sung đã có ở chế độ Goc. Xem [trạng thái hiện hành](KhacPhucDatabaseGoc.md).
+
 Nguồn FR01–21 theo báo cáo tuần 8 ngày 09/12/2026 và bản giao việc 17/12/2026. BR01–12 theo bản giao việc. R32 có nội dung được xác nhận trong báo cáo. **AC-TQ01–20 là bộ tiêu chí của bản triển khai này**, không thay thế hoặc tự nhận trùng nguyên văn AC01–20 trong SRS chưa được cung cấp. Cần nhóm đối chiếu lại mã AC/UC gốc trước khi ghép vào báo cáo chính thức.
 
 ## FR đến mã nguồn và phép kiểm tra

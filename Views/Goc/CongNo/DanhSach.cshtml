@@ -1,0 +1,52 @@
+@model DAChuyenNganh.Goc.Models.ViewModels.DanhSachCongNoViewModel
+@{
+    ViewData["Title"] = "Công nợ phải trả";
+}
+<div class="page-heading">
+    <div><p class="eyebrow">KẾ TOÁN</p><h1>Công nợ phải trả</h1></div>
+    @if (User.IsInRole(DAChuyenNganh.Goc.Data.VaiTroHeThong.KeToan) ||
+         User.IsInRole(DAChuyenNganh.Goc.Data.VaiTroHeThong.QuanTriVien))
+    {
+        <a asp-controller="ThanhToan" asp-action="DanhSach" class="btn btn-outline-primary">Lịch sử thanh toán</a>
+    }
+</div>
+<div class="row g-3 mb-3">
+    <div class="col-md-4"><div class="metric-card"><span>Tổng phải trả</span><strong>@Model.TongPhaiTra.ToString("N0") ₫</strong></div></div>
+    <div class="col-md-4"><div class="metric-card"><span>Đã thanh toán</span><strong>@Model.TongDaThanhToan.ToString("N0") ₫</strong></div></div>
+    <div class="col-md-4"><div class="metric-card"><span>Còn phải trả</span><strong>@Model.TongConNo.ToString("N0") ₫</strong></div></div>
+</div>
+<section class="content-card">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="h5 mb-0">@(Model.ChiXemQuaHan ? "Khoản quá hạn" : "Tất cả khoản phải trả") <span class="badge text-bg-light">@Model.SoKhoanQuaHan quá hạn</span></h2>
+        <a asp-action="DanhSach" asp-route-quaHan="@(!Model.ChiXemQuaHan)" class="btn btn-sm btn-outline-secondary">@(Model.ChiXemQuaHan ? "Xem tất cả" : "Lọc quá hạn")</a>
+    </div>
+    <div class="table-responsive">
+        <table class="table align-middle mb-0">
+            <thead><tr><th>Nhà cung cấp</th><th>Hóa đơn</th><th>Hạn thanh toán</th><th class="text-end">Phải trả</th><th class="text-end">Đã trả</th><th class="text-end">Còn nợ</th><th></th></tr></thead>
+            <tbody>
+            @if (Model.CongNo.Count == 0)
+            {
+                <tr><td colspan="7" class="py-4 text-center text-secondary">Không có khoản công nợ.</td></tr>
+            }
+            @foreach (var muc in Model.CongNo)
+            {
+                <tr>
+                    <td>@muc.CongNo.NhaCungCap?.TenNhaCungCap</td>
+                    <td>@muc.CongNo.HoaDonMuaHang?.SoHoaDon</td>
+                    <td>
+                        @muc.CongNo.HanThanhToan.ToString("dd/MM/yyyy")
+                        @if (muc.ConNo > 0 && muc.CongNo.HanThanhToan.Date < DateTime.Today)
+                        {
+                            <span class="badge text-bg-danger">Quá hạn</span>
+                        }
+                    </td>
+                    <td class="text-end">@muc.CongNo.TongTienPhaiTra.ToString("N0") ₫</td>
+                    <td class="text-end">@muc.DaThanhToan.ToString("N0") ₫</td>
+                    <td class="text-end fw-semibold">@muc.ConNo.ToString("N0") ₫</td>
+                    <td class="text-end"><a asp-action="ChiTiet" asp-route-id="@muc.CongNo.Id" class="btn btn-sm btn-outline-primary">Chi tiết</a></td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</section>

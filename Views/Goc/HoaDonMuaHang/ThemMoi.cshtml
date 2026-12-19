@@ -1,0 +1,69 @@
+@model DAChuyenNganh.Goc.Models.ViewModels.HoaDonFormViewModel
+@{
+    ViewData["Title"] = "Ghi nhận hóa đơn";
+}
+<div class="page-heading"><div><p class="eyebrow">KẾ TOÁN</p><h1>Ghi nhận hóa đơn mua hàng</h1><p class="text-secondary mb-0">Đơn @Model.SoDonDatHang</p></div></div>
+<form asp-action="ThemMoi" method="post">
+    <input asp-for="DonDatHangId" type="hidden" />
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+    <section class="content-card mb-3">
+        <div class="row g-3">
+            <div class="col-md-4">
+                <label asp-for="SoHoaDon" class="form-label">Số hóa đơn nhà cung cấp</label>
+                <input asp-for="SoHoaDon" class="form-control" />
+                <span asp-validation-for="SoHoaDon" class="text-danger"></span>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="NgayHoaDon" class="form-label">Ngày hóa đơn</label>
+                <input asp-for="NgayHoaDon" asp-format="{0:yyyy-MM-dd}" type="date" class="form-control" />
+                <span asp-validation-for="NgayHoaDon" class="text-danger"></span>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="HanThanhToan" class="form-label">Hạn thanh toán</label>
+                <input asp-for="HanThanhToan" asp-format="{0:yyyy-MM-dd}" type="date" class="form-control" />
+                <span asp-validation-for="HanThanhToan" class="text-danger"></span>
+            </div>
+        </div>
+    </section>
+    <section class="content-card">
+        <h2 class="h5 mb-3">Chi tiết hóa đơn</h2>
+        <div asp-validation-for="ChiTiet" class="text-danger mb-2"></div>
+        @if (Model.ChiTiet.Count == 0)
+        {
+            <div class="alert alert-warning">Chưa có vật tư nào được ghi nhận nhận hàng trên đơn này.</div>
+        }
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead><tr><th>Vật tư</th><th class="text-end">Đã nhận</th><th>Số lượng trên hóa đơn</th><th>Đơn giá trên hóa đơn (₫)</th></tr></thead>
+                <tbody>
+                @for (var chiSo = 0; chiSo < Model.ChiTiet.Count; chiSo++)
+                {
+                    <tr>
+                        <td>
+                            @Model.ChiTiet[chiSo].TenVatTu
+                            <input type="hidden" name="ChiTiet[@chiSo].ChiTietDonDatHangId" value="@Model.ChiTiet[chiSo].ChiTietDonDatHangId" />
+                            <input type="hidden" name="ChiTiet[@chiSo].TenVatTu" value="@Model.ChiTiet[chiSo].TenVatTu" />
+                        </td>
+                        <td class="text-end">
+                            @Model.ChiTiet[chiSo].SoLuongDaNhan.ToString("N3")
+                            <input type="hidden" name="ChiTiet[@chiSo].SoLuongDaNhan" value="@Model.ChiTiet[chiSo].SoLuongDaNhan" />
+                        </td>
+                        <td>
+                            <input name="ChiTiet[@chiSo].SoLuong" value="@Model.ChiTiet[chiSo].SoLuong" type="number" min="0.001" step="0.001" max="@Model.ChiTiet[chiSo].SoLuongDaNhan" class="form-control" required />
+                        </td>
+                        <td>
+                            <input name="ChiTiet[@chiSo].DonGia" value="@Model.ChiTiet[chiSo].DonGia" type="number" min="0" step="0.01" class="form-control" required />
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+        <p class="text-secondary small">Tổng tiền được tính phía máy chủ. Hóa đơn sẽ được xác nhận và công nợ tạo ra chỉ sau khi đối chiếu đủ điều kiện.</p>
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary" disabled="@(Model.ChiTiet.Count == 0)">Lưu hóa đơn</button>
+            <a asp-controller="DonDatHang" asp-action="ChiTiet" asp-route-id="@Model.DonDatHangId" class="btn btn-light">Hủy</a>
+        </div>
+    </section>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

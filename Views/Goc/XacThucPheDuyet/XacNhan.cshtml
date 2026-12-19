@@ -1,0 +1,50 @@
+@model DAChuyenNganh.Goc.Models.ViewModels.XacNhanPheDuyetViewModel
+@{
+    ViewData["Title"] = "Xác nhận phê duyệt";
+    var controller=Model.Loai=="YeuCau"?"PheDuyetYeuCau":"PheDuyetDonHang";
+}
+<div class="page-heading">
+    <div><p class="eyebrow">PHÊ DUYỆT CHỨNG TỪ</p><h1>Kiểm tra và xác thực</h1><p class="page-description">Xác nhận danh tính của bạn trước khi hoàn tất phê duyệt.</p></div>
+    <a asp-controller="@controller" asp-action="DanhSach" class="btn btn-outline-secondary">Quay lại danh sách</a>
+</div>
+<div class="approval-grid" id="approval" data-kind="@Model.Loai" data-id="@Model.Id" data-api="@Url.Content("~/XacThucPheDuyet/")" data-mail-local="@Model.HopThuCucBo.ToString().ToLowerInvariant()" data-has-passkey="@Model.CoPasskey.ToString().ToLowerInvariant()">
+    <section class="content-card approval-summary">
+        <div class="section-heading"><div><span class="eyebrow">CHỨNG TỪ ĐANG CHỜ DUYỆT</span><h2>@Model.SoChungTu</h2></div><span class="status-pill" data-status="ChoPheDuyet">Chờ phê duyệt</span></div>
+        <dl class="document-meta"><div><dt>@(Model.Loai=="YeuCau"?"Bộ phận đề xuất":"Nhà cung cấp")</dt><dd>@Model.DoiTuong</dd></div>
+        @if(!string.IsNullOrWhiteSpace(Model.GhiChu)){<div><dt>Nội dung yêu cầu</dt><dd>@Model.GhiChu</dd></div>}</dl>
+        <div class="table-responsive"><table class="table"><thead><tr><th>Vật tư</th><th class="text-end">Số lượng</th>@if(Model.TongTien.HasValue){<th class="text-end">Đơn giá</th>}</tr></thead><tbody>
+        @foreach(var d in Model.ChiTiet){<tr><td>@d.TenVatTu</td><td class="text-end">@d.SoLuong.ToString("0.###") @d.DonViTinh</td>@if(d.DonGia.HasValue){<td class="text-end">@d.DonGia.Value.ToString("N0", HienThi.VanHoa) ₫</td>}</tr>}
+        </tbody></table></div>
+        @if(Model.TongTien.HasValue){<div class="approval-total"><span>Giá trị đơn hàng</span><strong>@Model.TongTien.Value.ToString("N0", HienThi.VanHoa) ₫</strong></div>}
+        <p class="form-note">Sau khi duyệt, chứng từ được chuyển đến bước xử lý tiếp theo và ghi nhận người phê duyệt trong lịch sử.</p>
+    </section>
+    <section class="content-card verification-panel">
+        <div class="verification-icon" aria-hidden="true">✓</div><h2>Xác thực phê duyệt</h2>
+        <p class="text-secondary">Xác thực bằng mã email cho chứng từ này.</p>
+        <div id="verification-message" class="alert d-none" role="status" aria-live="polite"></div>
+        <button type="button" class="btn btn-primary w-100 d-none" disabled id="verify-passkey">Vân tay / Face ID / Passkey</button>
+        <p class="form-note" id="device-note">Xác nhận bằng mã gửi đến email tài khoản của bạn.</p>
+        <details class="device-enrollment d-none" id="device-enrollment">
+            <summary>Đăng ký thiết bị xác thực cho tài khoản</summary>
+            <p class="form-note mt-3">Nhập mật khẩu tài khoản web, rồi làm theo hộp thoại bảo mật. Bạn có thể chọn thiết bị hiện tại hoặc điện thoại/thiết bị khác nếu trình duyệt cung cấp lựa chọn đó.</p>
+            <label class="form-label" for="device-password">Mật khẩu tài khoản web</label>
+            <input id="device-password" type="password" class="form-control" autocomplete="current-password" maxlength="128" />
+            <button type="button" class="btn btn-outline-primary w-100 mt-3" id="register-passkey">Đăng ký vân tay / Face ID / Passkey</button>
+        </details>
+        <div class="auth-divider"><span>hoặc dùng mã email</span></div>
+        @if(Model.HopThuCucBo){<p class="alert alert-warning small">Chế độ kiểm thử: thư xác thực được lưu vào hộp thư cục bộ. Cần cấu hình SMTP để nhận mã qua email thật.</p>}
+        <p class="form-note">Nhận mã tại <strong>@Model.Email</strong>. Mã có hiệu lực 5 phút và được dùng cho chứng từ này.</p>
+        <button type="button" class="btn btn-outline-primary w-100" id="send-email">Gửi mã xác thực</button>
+        <div id="email-verification" class="mt-3 d-none">
+            <label class="form-label" for="email-code">Mã xác thực 6 chữ số</label>
+            <input type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" id="email-code" class="form-control otp-input" />
+            <p class="form-note mt-2" id="otp-expiry"></p>
+            <button type="button" class="btn btn-primary w-100" id="verify-email">Xác nhận &amp; phê duyệt</button>
+        </div>
+        <noscript><p class="alert alert-warning mt-3">Vui lòng bật JavaScript để sử dụng xác thực phê duyệt.</p></noscript>
+        <form asp-controller="@controller" asp-action="PheDuyet" asp-route-id="@Model.Id" method="post" id="complete-approval">
+            <input type="hidden" name="xacThucId" id="approval-proof" />
+        </form>
+    </section>
+</div>
+@section Scripts { <script src="~/js/approval.js" asp-append-version="true"></script> }

@@ -1,0 +1,40 @@
+@model DAChuyenNganh.Goc.Models.ViewModels.VatTuFormViewModel
+<div class="content-card">
+    <form asp-action="@ViewData["TenHanhDong"]" method="post">
+        <input asp-for="Id" type="hidden" />
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label asp-for="MaVatTu" class="form-label">Mã vật tư</label>
+                <input asp-for="MaVatTu" class="form-control" />
+                <span asp-validation-for="MaVatTu" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="TenVatTu" class="form-label">Tên vật tư</label>
+                <input asp-for="TenVatTu" class="form-control" />
+                <span asp-validation-for="TenVatTu" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="DanhMucVatTuId" class="form-label">Danh mục</label>
+                <select asp-for="DanhMucVatTuId" asp-items="Model.DanhMuc" class="form-select">
+                    <option value="">-- Chọn danh mục --</option>
+                </select>
+                <span asp-validation-for="DanhMucVatTuId" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="DonViTinh" class="form-label">Đơn vị tính</label>
+                <input asp-for="DonViTinh" class="form-control" placeholder="Ví dụ: Cái, Kg, Thùng" />
+                <span asp-validation-for="DonViTinh" class="text-danger"></span>
+            </div>
+            <div class="col-12">
+                <label asp-for="MoTa" class="form-label">Mô tả</label>
+                <textarea asp-for="MoTa" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="MoTa" class="text-danger"></span>
+            </div>
+        </div>
+        <div class="mt-4 d-flex gap-2">
+            <button type="submit" class="btn btn-primary">Lưu</button>
+            <a asp-action="DanhSach" class="btn btn-light">Hủy</a>
+        </div>
+    </form>
+</div>

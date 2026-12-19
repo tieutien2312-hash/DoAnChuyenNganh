@@ -1,0 +1,46 @@
+@model DAChuyenNganh.Goc.Models.ViewModels.DanhSachYeuCauMuaViewModel
+@{
+    ViewData["Title"] = "Phê duyệt yêu cầu";
+}
+<div class="page-heading"><div><p class="eyebrow">PHÊ DUYỆT</p><h1>Yêu cầu chờ xử lý</h1></div></div>
+@if (TempData["ThongBao"] is string thongBao)
+{
+    <div class="alert alert-success" role="status">@thongBao</div>
+}
+@if (TempData["Loi"] is string loi)
+{
+    <div class="alert alert-danger" role="alert">@loi</div>
+}
+<section class="content-card">
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead><tr><th>Số yêu cầu</th><th>Bộ phận</th><th>Ngày cần</th><th>Ghi chú</th><th>Thao tác</th></tr></thead>
+            <tbody>
+            @if (Model.YeuCauMua.Count == 0)
+            {
+                <tr><td colspan="5" class="py-4 text-center text-secondary">Không có yêu cầu đang chờ duyệt.</td></tr>
+            }
+            @foreach (var yeuCau in Model.YeuCauMua)
+            {
+                <tr>
+                    <td><a asp-controller="YeuCauMua" asp-action="ChiTiet" asp-route-id="@yeuCau.Id">@yeuCau.SoYeuCau</a></td>
+                    <td>@yeuCau.BoPhan?.TenBoPhan</td>
+                    <td>@yeuCau.NgayCanHang.ToString("dd/MM/yyyy")</td>
+                    <td>@yeuCau.GhiChu</td>
+                    <td class="text-nowrap">
+                        <form asp-action="PheDuyet" asp-route-id="@yeuCau.Id" method="post" class="d-inline"
+                              onsubmit="return confirm('Phê duyệt yêu cầu này?');">
+                            <button type="submit" class="btn btn-sm btn-success">Phê duyệt</button>
+                        </form>
+                        <form asp-action="TuChoi" method="post" class="d-flex gap-1 mt-2">
+                            <input type="hidden" name="Id" value="@yeuCau.Id" />
+                            <input name="LyDo" class="form-control form-control-sm" required maxlength="500" placeholder="Lý do từ chối" />
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Từ chối</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</section>

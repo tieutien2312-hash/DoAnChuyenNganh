@@ -1,0 +1,52 @@
+@model DAChuyenNganh.Goc.Models.ViewModels.GhiNhanThanhToanViewModel
+@{
+    ViewData["Title"] = "Ghi nhận thanh toán";
+}
+<div class="page-heading"><div><p class="eyebrow">KẾ TOÁN</p><h1>Ghi nhận thanh toán</h1></div></div>
+<div class="content-card">
+    <dl class="row">
+        <dt class="col-sm-3">Nhà cung cấp</dt><dd class="col-sm-9">@Model.TenNhaCungCap</dd>
+        <dt class="col-sm-3">Hóa đơn</dt><dd class="col-sm-9">@Model.SoHoaDon</dd>
+        <dt class="col-sm-3">Số dư hiện tại</dt><dd class="col-sm-9 fw-bold">@Model.ConNo.ToString("N0") ₫</dd>
+    </dl>
+    <hr />
+    <form asp-action="GhiNhan" method="post" class="row g-3">
+        <input asp-for="CongNoPhaiTraId" type="hidden" />
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+        <div class="col-md-6">
+            <label asp-for="SoTien" class="form-label">Số tiền thanh toán (₫)</label>
+            <input asp-for="SoTien" type="number" min="0.01" max="@Model.ConNo" step="0.01" class="form-control" />
+            <span asp-validation-for="SoTien" class="text-danger"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="NgayThanhToan" class="form-label">Ngày thanh toán</label>
+            <input asp-for="NgayThanhToan" asp-format="{0:yyyy-MM-dd}" type="date" class="form-control" />
+            <span asp-validation-for="NgayThanhToan" class="text-danger"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="PhuongThuc" class="form-label">Phương thức</label>
+            <select asp-for="PhuongThuc" class="form-select">
+                <option value="">-- Chọn phương thức --</option>
+                <option value="ChuyenKhoan">Chuyển khoản</option>
+                <option value="TienMat">Tiền mặt</option>
+                <option value="The">Thẻ</option>
+            </select>
+            <span asp-validation-for="PhuongThuc" class="text-danger"></span>
+        </div>
+        <div class="col-md-6">
+            <label asp-for="MaGiaoDich" class="form-label">Mã giao dịch (nếu có)</label>
+            <input asp-for="MaGiaoDich" class="form-control" />
+            <span asp-validation-for="MaGiaoDich" class="text-danger"></span>
+        </div>
+        <div class="col-12">
+            <label asp-for="GhiChu" class="form-label">Ghi chú</label>
+            <textarea asp-for="GhiChu" class="form-control" rows="2"></textarea>
+            <span asp-validation-for="GhiChu" class="text-danger"></span>
+        </div>
+        <div class="col-12 d-flex gap-2">
+            <button type="submit" class="btn btn-primary">Ghi nhận</button>
+            <a asp-controller="CongNo" asp-action="ChiTiet" asp-route-id="@Model.CongNoPhaiTraId" class="btn btn-light">Hủy</a>
+        </div>
+    </form>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

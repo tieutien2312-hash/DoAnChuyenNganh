@@ -1,0 +1,64 @@
+@model DAChuyenNganh.Goc.Models.ViewModels.DanhSachNhaCungCapViewModel
+@{
+    ViewData["Title"] = "Nhà cung cấp";
+}
+<div class="page-heading">
+    <div><p class="eyebrow">ĐỐI TÁC</p><h1>Danh sách nhà cung cấp</h1></div>
+    <a asp-action="ThemMoi" class="btn btn-primary">Thêm nhà cung cấp</a>
+</div>
+@if (TempData["ThongBao"] is string thongBao)
+{
+    <div class="alert alert-success" role="status">@thongBao</div>
+}
+<section class="content-card">
+    <form method="get" class="row g-2 align-items-end mb-4">
+        <div class="col-md-8">
+            <label for="timKiem" class="form-label">Tìm theo mã, tên hoặc mã số thuế</label>
+            <input id="timKiem" name="timKiem" value="@Model.TimKiem" class="form-control" />
+        </div>
+        <div class="col-md-4 d-flex gap-2">
+            <button type="submit" class="btn btn-outline-primary">Tìm kiếm</button>
+            <a asp-action="DanhSach" class="btn btn-light">Xóa lọc</a>
+        </div>
+    </form>
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead><tr><th>Mã</th><th>Nhà cung cấp</th><th>Liên hệ</th><th>Mã số thuế</th><th></th></tr></thead>
+            <tbody>
+            @if (Model.NhaCungCap.Count == 0)
+            {
+                <tr><td colspan="5" class="py-4 text-center text-secondary">Chưa có nhà cung cấp phù hợp.</td></tr>
+            }
+            @foreach (var nhaCungCap in Model.NhaCungCap)
+            {
+                <tr>
+                    <td class="fw-semibold">@nhaCungCap.MaNhaCungCap</td>
+                    <td><a asp-action="ChiTiet" asp-route-id="@nhaCungCap.Id">@nhaCungCap.TenNhaCungCap</a></td>
+                    <td>@nhaCungCap.SoDienThoai<br /><small class="text-secondary">@nhaCungCap.Email</small></td>
+                    <td>@nhaCungCap.MaSoThue</td>
+                    <td class="text-end text-nowrap">
+                        <a asp-action="ChinhSua" asp-route-id="@nhaCungCap.Id" class="btn btn-sm btn-outline-primary">Sửa</a>
+                        <form asp-action="NgungHoatDong" asp-route-id="@nhaCungCap.Id" method="post" class="d-inline"
+                              onsubmit="return confirm('Ngừng sử dụng nhà cung cấp này?');">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Ngừng</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+    @if (Model.TongSoTrang > 1)
+    {
+        <nav aria-label="Phân trang nhà cung cấp">
+            <ul class="pagination pagination-sm mb-0">
+                @for (var trang = 1; trang <= Model.TongSoTrang; trang++)
+                {
+                    <li class="page-item @(trang == Model.Trang ? "active" : "")">
+                        <a class="page-link" asp-action="DanhSach" asp-route-trang="@trang" asp-route-timKiem="@Model.TimKiem">@trang</a>
+                    </li>
+                }
+            </ul>
+        </nav>
+    }
+</section>

@@ -10,7 +10,7 @@ namespace ThuMua.Tests;
 
 public sealed class ToanVenDuLieuTests(WebFixture f) : IClassFixture<WebFixture>
 {
-    [Theory][InlineData(0)][InlineData(-1)]
+    [SqlTheory][InlineData(0)][InlineData(-1)]
     public async Task DATA_CHECK_SQL_chan_so_luong_khong_duong(decimal quantity)
     {
         var id=await f.PendingRequest();
@@ -22,7 +22,7 @@ public sealed class ToanVenDuLieuTests(WebFixture f) : IClassFixture<WebFixture>
         });
         Assert.Equal(2m,await f.Db(db=>db.ChiTietYeuCauMua.Where(x=>x.YeuCauMuaId==id).Select(x=>x.SoLuong).SingleAsync()));
     }
-    [Fact] public async Task DATA_FK_SQL_chan_dong_tham_chieu_vat_tu_khong_ton_tai()
+    [SqlFact] public async Task DATA_FK_SQL_chan_dong_tham_chieu_vat_tu_khong_ton_tai()
     {
         var id=await f.PendingRequest();
         await f.Db(async db=>
@@ -32,7 +32,7 @@ public sealed class ToanVenDuLieuTests(WebFixture f) : IClassFixture<WebFixture>
             Assert.Equal(547,sql.Number);Assert.Contains("FOREIGN KEY",sql.Message);return 0;
         });
     }
-    [Fact] public async Task DATA_UNIQUE_SQL_chan_so_yeu_cau_trung()
+    [SqlFact] public async Task DATA_UNIQUE_SQL_chan_so_yeu_cau_trung()
     {
         await f.Db(async db=>
         {
@@ -42,7 +42,7 @@ public sealed class ToanVenDuLieuTests(WebFixture f) : IClassFixture<WebFixture>
         });
         Assert.Equal(1,await f.Db(db=>db.YeuCauMua.CountAsync(x=>x.SoYeuCau=="KT-YC-01")));
     }
-    [Fact] public async Task DATA_RESTRICT_SQL_giu_chung_tu_da_co_don_hang()
+    [SqlFact] public async Task DATA_RESTRICT_SQL_giu_chung_tu_da_co_don_hang()
     {
         var id=await f.Db(db=>db.YeuCauMua.Where(x=>x.SoYeuCau=="KT-YC-DH-02").Select(x=>x.Id).SingleAsync());
         await f.Db(async db=>
@@ -51,7 +51,7 @@ public sealed class ToanVenDuLieuTests(WebFixture f) : IClassFixture<WebFixture>
         });
         Assert.True(await f.Db(db=>db.YeuCauMua.AnyAsync(x=>x.Id==id)));
     }
-    [Fact] public async Task DATA_TRANSACTION_rollback_khong_luu_nua_chung_tu()
+    [SqlFact] public async Task DATA_TRANSACTION_rollback_khong_luu_nua_chung_tu()
     {
         var marker="ROLLBACK-"+Guid.NewGuid().ToString("N")[..10];
         await f.Db(async db=>
@@ -65,7 +65,7 @@ public sealed class ToanVenDuLieuTests(WebFixture f) : IClassFixture<WebFixture>
         });
         Assert.False(await f.Db(db=>db.YeuCauMua.AnyAsync(x=>x.SoYeuCau==marker)));
     }
-    [Fact] public async Task DATA_ROWVERSION_chan_hai_phien_ghi_de_noi_dung()
+    [SqlFact] public async Task DATA_ROWVERSION_chan_hai_phien_ghi_de_noi_dung()
     {
         var id=await f.PendingRequest();using var s1=f.App.Services.CreateScope();using var s2=f.App.Services.CreateScope();
         var db1=s1.ServiceProvider.GetRequiredService<QuanLyThuMuaDbContext>();var db2=s2.ServiceProvider.GetRequiredService<QuanLyThuMuaDbContext>();
@@ -74,7 +74,7 @@ public sealed class ToanVenDuLieuTests(WebFixture f) : IClassFixture<WebFixture>
         await Assert.ThrowsAsync<DbUpdateConcurrencyException>(()=>db2.SaveChangesAsync());
         Assert.Equal("Phiên A đã lưu",await f.Db(db=>db.YeuCauMua.Where(x=>x.Id==id).Select(x=>x.GhiChu).SingleAsync()));
     }
-    [Fact] public async Task DATA_SCHEMA_luoc_do_SQL_khop_chuoi_nghiep_vu()
+    [SqlFact] public async Task DATA_SCHEMA_luoc_do_SQL_khop_chuoi_nghiep_vu()
     {
         var schema=await f.Db(async db=>
         {
@@ -114,7 +114,7 @@ public sealed class ToanVenDuLieuTests(WebFixture f) : IClassFixture<WebFixture>
         await File.WriteAllTextAsync(Path.Combine(folder,"LuocDoSQL.json"),JsonSerializer.Serialize(schema,new JsonSerializerOptions {WriteIndented=true}));
         await File.WriteAllTextAsync(Path.Combine(folder,"LamTronSQL.json"),JsonSerializer.Serialize(rounding,new JsonSerializerOptions {WriteIndented=true}));
     }
-    [Fact] public async Task DATA_SCRIPT_SQL_tao_CSDL_moi_va_chay_lai_an_toan()
+    [SqlFact] public async Task DATA_SCRIPT_SQL_tao_CSDL_moi_va_chay_lai_an_toan()
     {
         var name="ThuMua_KiemThu_Script_"+Guid.NewGuid().ToString("N");
         var connection=await f.Db(db=>Task.FromResult(db.Database.GetConnectionString()!));

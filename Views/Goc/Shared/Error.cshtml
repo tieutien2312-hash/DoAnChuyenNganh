@@ -1,0 +1,14 @@
+@model ErrorViewModel
+@{
+    ViewData["Title"] = "Đã xảy ra lỗi";
+}
+
+<section class="content-card">
+    <h1 class="text-danger">Không thể hoàn tất yêu cầu</h1>
+    <p>Đã xảy ra lỗi trong quá trình xử lý. Vui lòng thử lại sau hoặc liên hệ quản trị viên.</p>
+
+    @if (Model.ShowRequestId)
+    {
+        <p class="text-secondary mb-0"><strong>Mã yêu cầu:</strong> <code>@Model.RequestId</code></p>
+    }
+</section>

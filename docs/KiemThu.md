@@ -1,5 +1,7 @@
 # Kiểm thử Tiên Quý và mức độ đã kiểm chứng
 
+> Bản hiện hành đã chuyển về database gốc theo yêu cầu 19/12/2026. Các DB thử được nhắc bên dưới đã bị xóa. Mốc 153/22 ca thuộc bản mở rộng cũ; không dùng để khẳng định bản tương thích gốc đã qua toàn bộ các thao tác ghi đó. Xem [kết quả hiện hành](KhacPhucDatabaseGoc.md).
+
 **Cập nhật giao diện sau mốc 153 ca:** đã chỉnh CSS/Razor, build 0 lỗi/0 cảnh báo và chạy lại 22/22 ca mở trang/đăng nhập đạt; xem [đợt giao diện](GiaoDienMoi.md). Bộ 153 bên dưới là mốc trước thay đổi giao diện này. Nghiệp vụ/controller/schema không thay đổi trong đợt giao diện.
 
 ## Kết quả thực chạy ngày 17 tháng 12 năm 2026

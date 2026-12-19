@@ -17,6 +17,7 @@ public sealed class BaoCaoFixture : IAsyncLifetime
     public WebFixture Data {get;}=new();
     public async Task InitializeAsync()
     {
+        ChoPhepSqlTests.KiemTra();
         await Data.InitializeAsync();
         await Data.Db(async db=>
         {
@@ -72,7 +73,7 @@ public sealed class BaoCaoTests(BaoCaoFixture f) : IClassFixture<BaoCaoFixture>
         ["SoYeuCau"]=vm.SoYeuCau,["SoDonDatHang"]=vm.SoDonDatHang,["SoPhieuNhap"]=vm.SoPhieuNhap,["SoHoaDonChuaDoiChieu"]=vm.SoHoaDonChuaDoiChieu,
         ["TongChiPhi"]=vm.TongChiPhi,["TongThanhToanTrongKy"]=vm.TongThanhToanTrongKy,["TongCongNo"]=vm.TongCongNo,["TongDaThanhToan"]=vm.TongDaThanhToan,["TongConNo"]=vm.TongConNo,["CongNoQuaHan"]=vm.CongNoQuaHan
     };
-    [Fact] public async Task FR19_bao_cao_va_SQL_khop_tat_ca_chi_so()
+    [SqlFact] public async Task FR19_bao_cao_va_SQL_khop_tat_ca_chi_so()
     {
         var evidence=new List<object>();
         foreach(var (from,to) in new[]{(new DateTime(2024,1,1),new DateTime(2024,1,31)),(new DateTime(2024,2,1),new DateTime(2024,2,29)),(new DateTime(2024,9,1),new DateTime(2024,9,30)),(new DateTime(2024,1,1),new DateTime(2024,12,31))})
@@ -100,25 +101,25 @@ public sealed class BaoCaoTests(BaoCaoFixture f) : IClassFixture<BaoCaoFixture>
         var folder=Path.Combine(BaoCaoFixture.Root,"TestResults");Directory.CreateDirectory(folder);
         await File.WriteAllTextAsync(Path.Combine(folder,"DoiChieuBaoCao.json"),JsonSerializer.Serialize(new {ThoiDiemUtc=DateTimeOffset.UtcNow,CoSoDuLieu=f.Data.App.DatabaseName,PhuongPhap="BaoCaoService so với SQL thuần và các bộ kết quả theo tháng/nhà cung cấp",KetQua=evidence},new JsonSerializerOptions {WriteIndented=true}));
     }
-    [Fact] public async Task FR19_chi_tinh_hoa_don_hop_le_va_du_ngay_cuoi()
+    [SqlFact] public async Task FR19_chi_tinh_hoa_don_hop_le_va_du_ngay_cuoi()
     {
         var jan=await f.Report(new(2024,1,1),new(2024,1,31));var feb=await f.Report(new(2024,2,1),new(2024,2,29));
         Assert.Equal(800000m,jan.TongChiPhi);Assert.Equal(200000m,jan.TongThanhToanTrongKy);Assert.Equal(4,jan.SoYeuCau);Assert.Equal(4,jan.SoDonDatHang);Assert.Equal(4,jan.SoPhieuNhap);
         Assert.Equal(800000m,feb.TongChiPhi);Assert.Equal(200000m,feb.TongThanhToanTrongKy);Assert.Equal(2,feb.SoYeuCau);
         Assert.Equal(5,jan.SoHoaDonChuaDoiChieu);Assert.Single(jan.ChiPhiTheoThang);Assert.Equal(1,jan.ChiPhiTheoThang[0].Thang);
     }
-    [Fact] public async Task FR19_tach_nha_cung_cap_trung_ten()
+    [SqlFact] public async Task FR19_tach_nha_cung_cap_trung_ten()
     {
         var vm=await f.Report(new(2024,1,1),new(2024,1,31));Assert.Equal(2,vm.MuaHangTheoNhaCungCap.Count);
         Assert.Single(vm.MuaHangTheoNhaCungCap.Select(x=>x.TenNhaCungCap).Distinct());Assert.Equal(2,vm.MuaHangTheoNhaCungCap.Select(x=>x.NhaCungCapId).Distinct().Count());
         Assert.Equal(new[]{300000m,500000m},vm.MuaHangTheoNhaCungCap.Select(x=>x.TongTien).Order().ToArray());
     }
-    [Fact] public async Task FR18_FR19_cong_no_khong_nhan_doi_khi_thanh_toan_nhieu_lan()
+    [SqlFact] public async Task FR18_FR19_cong_no_khong_nhan_doi_khi_thanh_toan_nhieu_lan()
     {
         var vm=await f.Report(new(2024,9,1),new(2024,9,30));Assert.Equal(0,vm.TongChiPhi);Assert.Empty(vm.ChiPhiTheoThang);Assert.Empty(vm.MuaHangTheoNhaCungCap);
         Assert.Equal(6100000m,vm.TongCongNo);Assert.Equal(2700000m,vm.TongDaThanhToan);Assert.Equal(3400000m,vm.TongConNo);Assert.Equal(1800000m,vm.CongNoQuaHan);
     }
-    [Fact] public async Task FR19_giao_dien_hien_dung_so_lieu_va_pham_vi()
+    [SqlFact] public async Task FR19_giao_dien_hien_dung_so_lieu_va_pham_vi()
     {
         var p=await f.Data.Login("quanly");var html=WebUtility.HtmlDecode(await p.Client.GetStringAsync("/BaoCao/DanhSach?tuNgay=2024-01-01&denNgay=2024-01-31"));
         foreach(var (key,value) in new[]{("TongChiPhi",800000m),("TongThanhToanTrongKy",200000m),("TongCongNo",6100000m),("TongDaThanhToan",2700000m),("TongConNo",3400000m),("CongNoQuaHan",1800000m)})
@@ -128,7 +129,7 @@ public sealed class BaoCaoTests(BaoCaoFixture f) : IClassFixture<BaoCaoFixture>
         }
         Assert.Contains("Công nợ hiện tại",html);Assert.Contains("BC-NCC-TRUNG-TEN",html);
     }
-    [Theory]
+    [SqlTheory]
     [InlineData("?tuNgay=9999-12-01&denNgay=9999-12-31")]
     [InlineData("?denNgay=0001-01-01")]
     [InlineData("?tuNgay=khong-phai-ngay&denNgay=2024-01-31")]
@@ -137,7 +138,7 @@ public sealed class BaoCaoTests(BaoCaoFixture f) : IClassFixture<BaoCaoFixture>
     {
         var p=await f.Data.Login("quanly");var response=await p.Client.GetAsync("/BaoCao/DanhSach"+query);Assert.Equal(HttpStatusCode.OK,response.StatusCode);
     }
-    [Theory][InlineData("nhanvien")][InlineData("pheduyet")][InlineData("thumua")][InlineData("kho")]
+    [SqlTheory][InlineData("nhanvien")][InlineData("pheduyet")][InlineData("thumua")][InlineData("kho")]
     public async Task FR03_FR19_bao_cao_chi_cho_dung_vai_tro(string role)
     {
         var p=await f.Data.Login(role);var response=await p.Client.GetAsync("/BaoCao/DanhSach");Assert.Equal(HttpStatusCode.Redirect,response.StatusCode);Assert.Contains("TuChoi",response.Headers.Location!.ToString());

@@ -1,0 +1,334 @@
+using System.Security.Claims;
+using DAChuyenNganh.Goc.Data;
+using DAChuyenNganh.Goc.Models.Entities;
+using DAChuyenNganh.Goc.Models.ViewModels;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.EntityFrameworkCore;
+
+namespace DAChuyenNganh.Goc.Controllers;
+
+[Authorize(Roles = "QuanTriVien,NhanVienBoPhan,NguoiPheDuyet,NhanVienThuMua")]
+public class YeuCauMuaController : Controller
+{
+    private readonly CoSoDuLieuGoc _coSoDuLieu;
+
+    public YeuCauMuaController(CoSoDuLieuGoc coSoDuLieu)
+    {
+        _coSoDuLieu = coSoDuLieu;
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> DanhSach()
+    {
+        var truyVan = _coSoDuLieu.YeuCauMua.AsNoTracking().Include(x => x.BoPhan)
+            .OrderByDescending(x => x.NgayTao);
+        if (!CoQuyenXemTatCa())
+        {
+            var nguoiDungId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            truyVan = (IOrderedQueryable<YeuCauMua>)truyVan.Where(x => x.NguoiTaoId == nguoiDungId)
+                .OrderByDescending(x => x.NgayTao);
+        }
+
+        return View(new DanhSachYeuCauMuaViewModel { YeuCauMua = await truyVan.ToListAsync() });
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> ThemMoi()
+    {
+        return View(await NapDanhSachLuaChonAsync(new YeuCauMuaFormViewModel()));
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> ThemMoi(YeuCauMuaFormViewModel moHinh)
+    {
+        await KiemTraYeuCauAsync(moHinh);
+        if (!ModelState.IsValid)
+        {
+            return View(await NapDanhSachLuaChonAsync(moHinh));
+        }
+
+        var nguoiDungId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (string.IsNullOrWhiteSpace(nguoiDungId))
+        {
+            return Forbid();
+        }
+
+        await using var giaoDich = await _coSoDuLieu.Database.BeginTransactionAsync();
+        var yeuCau = new YeuCauMua
+        {
+            SoYeuCau = $"YC-{DateTime.UtcNow:yyyyMMddHHmmss}-{Guid.NewGuid():N}"[..25],
+            NgayTao = DateTime.UtcNow,
+            NgayCanHang = moHinh.NgayCanHang.Date,
+            BoPhanId = moHinh.BoPhanId,
+            NguoiTaoId = nguoiDungId,
+            TrangThai = "Nhap",
+            GhiChu = moHinh.GhiChu?.Trim(),
+            ChiTiet = moHinh.ChiTiet.Select(x => new ChiTietYeuCauMua
+            {
+                VatTuId = x.VatTuId,
+                SoLuong = x.SoLuong
+            }).ToList()
+        };
+        _coSoDuLieu.YeuCauMua.Add(yeuCau);
+        _coSoDuLieu.LichSuPheDuyetYeuCau.Add(new LichSuPheDuyetYeuCau
+        {
+            YeuCauMua = yeuCau,
+            NguoiThucHienId = nguoiDungId,
+            HanhDong = "TaoMoi",
+            ThoiDiem = DateTime.UtcNow
+        });
+        await _coSoDuLieu.SaveChangesAsync();
+        await giaoDich.CommitAsync();
+        TempData["ThongBao"] = $"Đã lưu yêu cầu {yeuCau.SoYeuCau} ở trạng thái nháp.";
+        return RedirectToAction(nameof(ChiTiet), new { id = yeuCau.Id });
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> ChinhSua(int id)
+    {
+        var nguoiDungId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        var yeuCau = await _coSoDuLieu.YeuCauMua.AsNoTracking()
+            .Include(x => x.ChiTiet)
+            .SingleOrDefaultAsync(x => x.Id == id && x.NguoiTaoId == nguoiDungId && x.TrangThai == "Nhap");
+        if (yeuCau is null)
+        {
+            return NotFound();
+        }
+
+        var moHinh = new YeuCauMuaFormViewModel
+        {
+            Id = yeuCau.Id,
+            BoPhanId = yeuCau.BoPhanId,
+            NgayCanHang = yeuCau.NgayCanHang,
+            GhiChu = yeuCau.GhiChu,
+            ChiTiet = yeuCau.ChiTiet.Select(x => new ChiTietYeuCauMuaInputViewModel
+            {
+                VatTuId = x.VatTuId,
+                SoLuong = x.SoLuong
+            }).ToList()
+        };
+        ViewData["Title"] = "Chỉnh sửa yêu cầu mua";
+        return View("ThemMoi", await NapDanhSachLuaChonAsync(moHinh));
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> ChinhSua(int id, YeuCauMuaFormViewModel moHinh)
+    {
+        if (id != moHinh.Id)
+        {
+            return BadRequest();
+        }
+
+        var nguoiDungId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        var yeuCau = await _coSoDuLieu.YeuCauMua
+            .Include(x => x.ChiTiet)
+            .SingleOrDefaultAsync(x => x.Id == id);
+        if (yeuCau is null)
+        {
+            return NotFound();
+        }
+
+        if (yeuCau.NguoiTaoId != nguoiDungId || yeuCau.TrangThai != "Nhap")
+        {
+            return Conflict("Chỉ người tạo mới có thể chỉnh sửa yêu cầu ở trạng thái nháp.");
+        }
+
+        await KiemTraYeuCauAsync(moHinh);
+        if (!ModelState.IsValid)
+        {
+            ViewData["Title"] = "Chỉnh sửa yêu cầu mua";
+            return View("ThemMoi", await NapDanhSachLuaChonAsync(moHinh));
+        }
+
+        await using var giaoDich = await _coSoDuLieu.Database.BeginTransactionAsync();
+        _coSoDuLieu.ChiTietYeuCauMua.RemoveRange(yeuCau.ChiTiet);
+        yeuCau.BoPhanId = moHinh.BoPhanId;
+        yeuCau.NgayCanHang = moHinh.NgayCanHang.Date;
+        yeuCau.GhiChu = moHinh.GhiChu?.Trim();
+        yeuCau.ChiTiet = moHinh.ChiTiet.Select(x => new ChiTietYeuCauMua
+        {
+            VatTuId = x.VatTuId,
+            SoLuong = x.SoLuong
+        }).ToList();
+        _coSoDuLieu.LichSuPheDuyetYeuCau.Add(new LichSuPheDuyetYeuCau
+        {
+            YeuCauMuaId = yeuCau.Id,
+            NguoiThucHienId = nguoiDungId!,
+            HanhDong = "CapNhatNhap",
+            ThoiDiem = DateTime.UtcNow
+        });
+        try
+        {
+            await _coSoDuLieu.SaveChangesAsync();
+            await giaoDich.CommitAsync();
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            await giaoDich.RollbackAsync();
+            return Conflict("Yêu cầu vừa được cập nhật bởi người khác. Hãy tải lại trang.");
+        }
+
+        TempData["ThongBao"] = "Đã cập nhật bản nháp.";
+        return RedirectToAction(nameof(ChiTiet), new { id });
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> ChiTiet(int id)
+    {
+        var yeuCau = await _coSoDuLieu.YeuCauMua.AsNoTracking()
+            .Include(x => x.BoPhan).Include(x => x.ChiTiet).ThenInclude(x => x.VatTu)
+            .SingleOrDefaultAsync(x => x.Id == id);
+        if (yeuCau is null)
+        {
+            return NotFound();
+        }
+
+        if (!CoQuyenXemTatCa() && yeuCau.NguoiTaoId != User.FindFirstValue(ClaimTypes.NameIdentifier))
+        {
+            return Forbid();
+        }
+
+        var lichSu = await _coSoDuLieu.LichSuPheDuyetYeuCau.AsNoTracking()
+            .Where(x => x.YeuCauMuaId == id).OrderBy(x => x.ThoiDiem).ToListAsync();
+        return View(new ChiTietYeuCauMuaViewModel
+        {
+            YeuCauMua = yeuCau,
+            LichSu = lichSu,
+            DuocGuiDuyet = yeuCau.TrangThai == "Nhap" &&
+                           yeuCau.NguoiTaoId == User.FindFirstValue(ClaimTypes.NameIdentifier),
+            DuocHuy = (yeuCau.TrangThai is "Nhap" or "ChoPheDuyet") &&
+                      yeuCau.NguoiTaoId == User.FindFirstValue(ClaimTypes.NameIdentifier)
+        });
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> GuiDuyet(int id)
+    {
+        var nguoiDungId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        var yeuCau = await _coSoDuLieu.YeuCauMua.SingleOrDefaultAsync(x => x.Id == id);
+        if (yeuCau is null)
+        {
+            return NotFound();
+        }
+
+        if (yeuCau.NguoiTaoId != nguoiDungId || yeuCau.TrangThai != "Nhap")
+        {
+            return Conflict("Yêu cầu không còn ở trạng thái nháp hoặc bạn không phải người tạo.");
+        }
+
+        await using var giaoDich = await _coSoDuLieu.Database.BeginTransactionAsync();
+        yeuCau.TrangThai = "ChoPheDuyet";
+        _coSoDuLieu.LichSuPheDuyetYeuCau.Add(new LichSuPheDuyetYeuCau
+        {
+            YeuCauMuaId = yeuCau.Id,
+            NguoiThucHienId = nguoiDungId!,
+            HanhDong = "GuiDuyet",
+            ThoiDiem = DateTime.UtcNow
+        });
+        try
+        {
+            await _coSoDuLieu.SaveChangesAsync();
+            await giaoDich.CommitAsync();
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            await giaoDich.RollbackAsync();
+            return Conflict("Yêu cầu vừa được cập nhật bởi người khác. Hãy tải lại trang.");
+        }
+
+        TempData["ThongBao"] = "Đã gửi yêu cầu chờ phê duyệt.";
+        return RedirectToAction(nameof(ChiTiet), new { id });
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Huy(int id)
+    {
+        var nguoiDungId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        var yeuCau = await _coSoDuLieu.YeuCauMua.SingleOrDefaultAsync(x => x.Id == id);
+        if (yeuCau is null)
+        {
+            return NotFound();
+        }
+
+        if (yeuCau.NguoiTaoId != nguoiDungId || yeuCau.TrangThai is not ("Nhap" or "ChoPheDuyet"))
+        {
+            return Conflict("Chỉ người tạo mới có thể hủy yêu cầu đang nháp hoặc chờ duyệt.");
+        }
+
+        await using var giaoDich = await _coSoDuLieu.Database.BeginTransactionAsync();
+        yeuCau.TrangThai = "DaHuy";
+        _coSoDuLieu.LichSuPheDuyetYeuCau.Add(new LichSuPheDuyetYeuCau
+        {
+            YeuCauMuaId = yeuCau.Id,
+            NguoiThucHienId = nguoiDungId!,
+            HanhDong = "Huy",
+            ThoiDiem = DateTime.UtcNow
+        });
+        try
+        {
+            await _coSoDuLieu.SaveChangesAsync();
+            await giaoDich.CommitAsync();
+        }
+        catch (DbUpdateConcurrencyException)
+        {
+            await giaoDich.RollbackAsync();
+            return Conflict("Yêu cầu vừa được xử lý bởi người khác. Hãy tải lại trang.");
+        }
+
+        TempData["ThongBao"] = "Đã hủy yêu cầu mua.";
+        return RedirectToAction(nameof(ChiTiet), new { id });
+    }
+
+    private bool CoQuyenXemTatCa() =>
+        User.IsInRole(VaiTroHeThong.QuanTriVien) ||
+        User.IsInRole(VaiTroHeThong.NguoiPheDuyet) ||
+        User.IsInRole(VaiTroHeThong.NhanVienThuMua);
+
+    private async Task KiemTraYeuCauAsync(YeuCauMuaFormViewModel moHinh)
+    {
+        if (moHinh.NgayCanHang.Date < DateTime.Today)
+        {
+            ModelState.AddModelError(nameof(moHinh.NgayCanHang), "Ngày cần hàng không được ở quá khứ.");
+        }
+
+        if (moHinh.ChiTiet.Count > 100)
+        {
+            ModelState.AddModelError(nameof(moHinh.ChiTiet), "Một yêu cầu không được vượt quá 100 dòng vật tư.");
+        }
+
+        if (moHinh.ChiTiet.Select(x => x.VatTuId).Distinct().Count() != moHinh.ChiTiet.Count)
+        {
+            ModelState.AddModelError(nameof(moHinh.ChiTiet), "Mỗi vật tư chỉ được xuất hiện một lần trong yêu cầu.");
+        }
+
+        if (!await _coSoDuLieu.BoPhan.AnyAsync(x => x.Id == moHinh.BoPhanId && x.DangHoatDong))
+        {
+            ModelState.AddModelError(nameof(moHinh.BoPhanId), "Bộ phận không tồn tại hoặc đã ngừng hoạt động.");
+        }
+
+        var vatTuIds = moHinh.ChiTiet.Select(x => x.VatTuId).Distinct().ToList();
+        var soVatTuHopLe = await _coSoDuLieu.VatTu.CountAsync(x => vatTuIds.Contains(x.Id) && x.DangHoatDong);
+        if (soVatTuHopLe != vatTuIds.Count)
+        {
+            ModelState.AddModelError(nameof(moHinh.ChiTiet), "Một hoặc nhiều vật tư không tồn tại hoặc đã ngừng hoạt động.");
+        }
+    }
+
+    private async Task<YeuCauMuaFormViewModel> NapDanhSachLuaChonAsync(YeuCauMuaFormViewModel moHinh)
+    {
+        moHinh.BoPhan = await _coSoDuLieu.BoPhan.AsNoTracking()
+            .Where(x => x.DangHoatDong).OrderBy(x => x.TenBoPhan)
+            .Select(x => new SelectListItem(x.TenBoPhan, x.Id.ToString())).ToListAsync();
+        moHinh.VatTu = await _coSoDuLieu.VatTu.AsNoTracking()
+            .Where(x => x.DangHoatDong).OrderBy(x => x.TenVatTu)
+            .Select(x => new SelectListItem($"{x.MaVatTu} - {x.TenVatTu} ({x.DonViTinh})", x.Id.ToString()))
+            .ToListAsync();
+        return moHinh;
+    }
+}

@@ -1,6 +1,15 @@
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 -- Chốt an toàn: script bàn giao chỉ dùng trong CSDL thử có tên KiemThu.
 IF DB_NAME() NOT LIKE N'%KiemThu%' THROW 51002,N'Chỉ chạy script trong CSDL thử riêng',1;
+
 GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF OBJECT_ID(N'[__EFMigrationsHistory]') IS NULL
 BEGIN
     CREATE TABLE [__EFMigrationsHistory] (
@@ -9,11 +18,19 @@ BEGIN
         CONSTRAINT [PK___EFMigrationsHistory] PRIMARY KEY ([MigrationId])
     );
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 BEGIN TRANSACTION;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105142037_KhoiTao'
@@ -27,8 +44,12 @@ BEGIN
         CONSTRAINT [PK_AspNetRoles] PRIMARY KEY ([Id])
     );
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105142037_KhoiTao'
@@ -55,8 +76,12 @@ BEGIN
         CONSTRAINT [PK_AspNetUsers] PRIMARY KEY ([Id])
     );
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105142037_KhoiTao'
@@ -70,8 +95,12 @@ BEGIN
         CONSTRAINT [PK_BoPhan] PRIMARY KEY ([Id])
     );
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105142037_KhoiTao'
@@ -85,8 +114,12 @@ BEGIN
         CONSTRAINT [PK_DanhMucVatTu] PRIMARY KEY ([Id])
     );
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105142037_KhoiTao'
@@ -103,8 +136,12 @@ BEGIN
         CONSTRAINT [PK_LichSuThaoTac] PRIMARY KEY ([Id])
     );
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105142037_KhoiTao'
@@ -123,8 +160,12 @@ BEGIN
         CONSTRAINT [PK_NhaCungCap] PRIMARY KEY ([Id])
     );
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105142037_KhoiTao'
@@ -139,8 +180,12 @@ BEGIN
         CONSTRAINT [FK_AspNetRoleClaims_AspNetRoles_RoleId] FOREIGN KEY ([RoleId]) REFERENCES [AspNetRoles] ([Id]) ON DELETE CASCADE
     );
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105142037_KhoiTao'
@@ -155,8 +200,12 @@ BEGIN
         CONSTRAINT [FK_AspNetUserClaims_AspNetUsers_UserId] FOREIGN KEY ([UserId]) REFERENCES [AspNetUsers] ([Id]) ON DELETE CASCADE
     );
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105142037_KhoiTao'
@@ -171,8 +220,12 @@ BEGIN
         CONSTRAINT [FK_AspNetUserLogins_AspNetUsers_UserId] FOREIGN KEY ([UserId]) REFERENCES [AspNetUsers] ([Id]) ON DELETE CASCADE
     );
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105142037_KhoiTao'
@@ -186,8 +239,12 @@ BEGIN
         CONSTRAINT [FK_AspNetUserRoles_AspNetUsers_UserId] FOREIGN KEY ([UserId]) REFERENCES [AspNetUsers] ([Id]) ON DELETE CASCADE
     );
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105142037_KhoiTao'
@@ -202,8 +259,12 @@ BEGIN
         CONSTRAINT [FK_AspNetUserTokens_AspNetUsers_UserId] FOREIGN KEY ([UserId]) REFERENCES [AspNetUsers] ([Id]) ON DELETE CASCADE
     );
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105142037_KhoiTao'
@@ -222,8 +283,12 @@ BEGIN
         CONSTRAINT [FK_YeuCauMua_BoPhan_BoPhanId] FOREIGN KEY ([BoPhanId]) REFERENCES [BoPhan] ([Id]) ON DELETE NO ACTION
     );
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105142037_KhoiTao'
@@ -241,8 +306,12 @@ BEGIN
         CONSTRAINT [FK_VatTu_DanhMucVatTu_DanhMucVatTuId] FOREIGN KEY ([DanhMucVatTuId]) REFERENCES [DanhMucVatTu] ([Id]) ON DELETE NO ACTION
     );
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105142037_KhoiTao'
@@ -263,8 +332,12 @@ BEGIN
         CONSTRAINT [FK_BaoGia_YeuCauMua_YeuCauMuaId] FOREIGN KEY ([YeuCauMuaId]) REFERENCES [YeuCauMua] ([Id]) ON DELETE NO ACTION
     );
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105142037_KhoiTao'
@@ -281,8 +354,12 @@ BEGIN
         CONSTRAINT [FK_LichSuPheDuyetYeuCau_YeuCauMua_YeuCauMuaId] FOREIGN KEY ([YeuCauMuaId]) REFERENCES [YeuCauMua] ([Id]) ON DELETE NO ACTION
     );
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105142037_KhoiTao'
@@ -300,8 +377,12 @@ BEGIN
         CONSTRAINT [FK_ChiTietYeuCauMua_YeuCauMua_YeuCauMuaId] FOREIGN KEY ([YeuCauMuaId]) REFERENCES [YeuCauMua] ([Id]) ON DELETE NO ACTION
     );
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105142037_KhoiTao'
@@ -320,8 +401,12 @@ BEGIN
         CONSTRAINT [FK_ChiTietBaoGia_VatTu_VatTuId] FOREIGN KEY ([VatTuId]) REFERENCES [VatTu] ([Id]) ON DELETE NO ACTION
     );
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105142037_KhoiTao'
@@ -344,8 +429,12 @@ BEGIN
         CONSTRAINT [FK_DonDatHang_YeuCauMua_YeuCauMuaId] FOREIGN KEY ([YeuCauMuaId]) REFERENCES [YeuCauMua] ([Id]) ON DELETE NO ACTION
     );
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105142037_KhoiTao'
@@ -364,8 +453,12 @@ BEGIN
         CONSTRAINT [FK_ChiTietDonDatHang_VatTu_VatTuId] FOREIGN KEY ([VatTuId]) REFERENCES [VatTu] ([Id]) ON DELETE NO ACTION
     );
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105142037_KhoiTao'
@@ -385,8 +478,12 @@ BEGIN
         CONSTRAINT [FK_HoaDonMuaHang_NhaCungCap_NhaCungCapId] FOREIGN KEY ([NhaCungCapId]) REFERENCES [NhaCungCap] ([Id]) ON DELETE NO ACTION
     );
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105142037_KhoiTao'
@@ -403,8 +500,12 @@ BEGIN
         CONSTRAINT [FK_LichSuPheDuyetDonHang_DonDatHang_DonDatHangId] FOREIGN KEY ([DonDatHangId]) REFERENCES [DonDatHang] ([Id]) ON DELETE NO ACTION
     );
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105142037_KhoiTao'
@@ -421,8 +522,12 @@ BEGIN
         CONSTRAINT [FK_PhieuNhapHang_DonDatHang_DonDatHangId] FOREIGN KEY ([DonDatHangId]) REFERENCES [DonDatHang] ([Id]) ON DELETE NO ACTION
     );
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105142037_KhoiTao'
@@ -441,8 +546,12 @@ BEGIN
         CONSTRAINT [FK_ChiTietHoaDonMuaHang_HoaDonMuaHang_HoaDonMuaHangId] FOREIGN KEY ([HoaDonMuaHangId]) REFERENCES [HoaDonMuaHang] ([Id]) ON DELETE NO ACTION
     );
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105142037_KhoiTao'
@@ -461,8 +570,12 @@ BEGIN
         CONSTRAINT [FK_CongNoPhaiTra_NhaCungCap_NhaCungCapId] FOREIGN KEY ([NhaCungCapId]) REFERENCES [NhaCungCap] ([Id]) ON DELETE NO ACTION
     );
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105142037_KhoiTao'
@@ -481,8 +594,12 @@ BEGIN
         CONSTRAINT [FK_KetQuaDoiChieu_HoaDonMuaHang_HoaDonMuaHangId] FOREIGN KEY ([HoaDonMuaHangId]) REFERENCES [HoaDonMuaHang] ([Id]) ON DELETE NO ACTION
     );
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105142037_KhoiTao'
@@ -502,8 +619,12 @@ BEGIN
         CONSTRAINT [FK_ChiTietPhieuNhap_PhieuNhapHang_PhieuNhapHangId] FOREIGN KEY ([PhieuNhapHangId]) REFERENCES [PhieuNhapHang] ([Id]) ON DELETE NO ACTION
     );
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105142037_KhoiTao'
@@ -523,8 +644,12 @@ BEGIN
         CONSTRAINT [FK_GiaoDichThanhToan_CongNoPhaiTra_CongNoPhaiTraId] FOREIGN KEY ([CongNoPhaiTraId]) REFERENCES [CongNoPhaiTra] ([Id]) ON DELETE NO ACTION
     );
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105142037_KhoiTao'
@@ -532,8 +657,12 @@ IF NOT EXISTS (
 BEGIN
     CREATE INDEX [IX_AspNetRoleClaims_RoleId] ON [AspNetRoleClaims] ([RoleId]);
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105142037_KhoiTao'
@@ -541,8 +670,12 @@ IF NOT EXISTS (
 BEGIN
     EXEC(N'CREATE UNIQUE INDEX [RoleNameIndex] ON [AspNetRoles] ([NormalizedName]) WHERE [NormalizedName] IS NOT NULL');
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105142037_KhoiTao'
@@ -550,8 +683,12 @@ IF NOT EXISTS (
 BEGIN
     CREATE INDEX [IX_AspNetUserClaims_UserId] ON [AspNetUserClaims] ([UserId]);
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105142037_KhoiTao'
@@ -559,8 +696,12 @@ IF NOT EXISTS (
 BEGIN
     CREATE INDEX [IX_AspNetUserLogins_UserId] ON [AspNetUserLogins] ([UserId]);
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105142037_KhoiTao'
@@ -568,8 +709,12 @@ IF NOT EXISTS (
 BEGIN
     CREATE INDEX [IX_AspNetUserRoles_RoleId] ON [AspNetUserRoles] ([RoleId]);
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105142037_KhoiTao'
@@ -577,8 +722,12 @@ IF NOT EXISTS (
 BEGIN
     CREATE INDEX [EmailIndex] ON [AspNetUsers] ([NormalizedEmail]);
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105142037_KhoiTao'
@@ -586,8 +735,12 @@ IF NOT EXISTS (
 BEGIN
     EXEC(N'CREATE UNIQUE INDEX [UserNameIndex] ON [AspNetUsers] ([NormalizedUserName]) WHERE [NormalizedUserName] IS NOT NULL');
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105142037_KhoiTao'
@@ -595,8 +748,12 @@ IF NOT EXISTS (
 BEGIN
     CREATE INDEX [IX_BaoGia_NhaCungCapId] ON [BaoGia] ([NhaCungCapId]);
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105142037_KhoiTao'
@@ -604,8 +761,12 @@ IF NOT EXISTS (
 BEGIN
     CREATE UNIQUE INDEX [IX_BaoGia_SoBaoGia] ON [BaoGia] ([SoBaoGia]);
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105142037_KhoiTao'
@@ -613,8 +774,12 @@ IF NOT EXISTS (
 BEGIN
     CREATE INDEX [IX_BaoGia_YeuCauMuaId_NhaCungCapId] ON [BaoGia] ([YeuCauMuaId], [NhaCungCapId]);
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105142037_KhoiTao'
@@ -622,8 +787,12 @@ IF NOT EXISTS (
 BEGIN
     CREATE UNIQUE INDEX [IX_BoPhan_MaBoPhan] ON [BoPhan] ([MaBoPhan]);
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105142037_KhoiTao'
@@ -631,8 +800,12 @@ IF NOT EXISTS (
 BEGIN
     CREATE UNIQUE INDEX [IX_ChiTietBaoGia_BaoGiaId_VatTuId] ON [ChiTietBaoGia] ([BaoGiaId], [VatTuId]);
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105142037_KhoiTao'
@@ -640,8 +813,12 @@ IF NOT EXISTS (
 BEGIN
     CREATE INDEX [IX_ChiTietBaoGia_VatTuId] ON [ChiTietBaoGia] ([VatTuId]);
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105142037_KhoiTao'
@@ -649,8 +826,12 @@ IF NOT EXISTS (
 BEGIN
     CREATE UNIQUE INDEX [IX_ChiTietDonDatHang_DonDatHangId_VatTuId] ON [ChiTietDonDatHang] ([DonDatHangId], [VatTuId]);
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105142037_KhoiTao'
@@ -658,8 +839,12 @@ IF NOT EXISTS (
 BEGIN
     CREATE INDEX [IX_ChiTietDonDatHang_VatTuId] ON [ChiTietDonDatHang] ([VatTuId]);
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105142037_KhoiTao'
@@ -667,8 +852,12 @@ IF NOT EXISTS (
 BEGIN
     CREATE INDEX [IX_ChiTietHoaDonMuaHang_ChiTietDonDatHangId] ON [ChiTietHoaDonMuaHang] ([ChiTietDonDatHangId]);
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105142037_KhoiTao'
@@ -676,8 +865,12 @@ IF NOT EXISTS (
 BEGIN
     CREATE INDEX [IX_ChiTietHoaDonMuaHang_HoaDonMuaHangId] ON [ChiTietHoaDonMuaHang] ([HoaDonMuaHangId]);
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105142037_KhoiTao'
@@ -685,8 +878,12 @@ IF NOT EXISTS (
 BEGIN
     CREATE INDEX [IX_ChiTietPhieuNhap_ChiTietDonDatHangId] ON [ChiTietPhieuNhap] ([ChiTietDonDatHangId]);
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105142037_KhoiTao'
@@ -694,8 +891,12 @@ IF NOT EXISTS (
 BEGIN
     CREATE INDEX [IX_ChiTietPhieuNhap_PhieuNhapHangId] ON [ChiTietPhieuNhap] ([PhieuNhapHangId]);
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105142037_KhoiTao'
@@ -703,8 +904,12 @@ IF NOT EXISTS (
 BEGIN
     CREATE INDEX [IX_ChiTietYeuCauMua_VatTuId] ON [ChiTietYeuCauMua] ([VatTuId]);
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105142037_KhoiTao'
@@ -712,8 +917,12 @@ IF NOT EXISTS (
 BEGIN
     CREATE UNIQUE INDEX [IX_ChiTietYeuCauMua_YeuCauMuaId_VatTuId] ON [ChiTietYeuCauMua] ([YeuCauMuaId], [VatTuId]);
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105142037_KhoiTao'
@@ -721,8 +930,12 @@ IF NOT EXISTS (
 BEGIN
     CREATE UNIQUE INDEX [IX_CongNoPhaiTra_HoaDonMuaHangId] ON [CongNoPhaiTra] ([HoaDonMuaHangId]);
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105142037_KhoiTao'
@@ -730,8 +943,12 @@ IF NOT EXISTS (
 BEGIN
     CREATE INDEX [IX_CongNoPhaiTra_NhaCungCapId] ON [CongNoPhaiTra] ([NhaCungCapId]);
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105142037_KhoiTao'
@@ -739,8 +956,12 @@ IF NOT EXISTS (
 BEGIN
     CREATE UNIQUE INDEX [IX_DanhMucVatTu_MaDanhMuc] ON [DanhMucVatTu] ([MaDanhMuc]);
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105142037_KhoiTao'
@@ -748,8 +969,12 @@ IF NOT EXISTS (
 BEGIN
     CREATE INDEX [IX_DonDatHang_BaoGiaId] ON [DonDatHang] ([BaoGiaId]);
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105142037_KhoiTao'
@@ -757,8 +982,12 @@ IF NOT EXISTS (
 BEGIN
     CREATE INDEX [IX_DonDatHang_NhaCungCapId] ON [DonDatHang] ([NhaCungCapId]);
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105142037_KhoiTao'
@@ -766,8 +995,12 @@ IF NOT EXISTS (
 BEGIN
     CREATE UNIQUE INDEX [IX_DonDatHang_SoDonDatHang] ON [DonDatHang] ([SoDonDatHang]);
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105142037_KhoiTao'
@@ -775,8 +1008,12 @@ IF NOT EXISTS (
 BEGIN
     CREATE INDEX [IX_DonDatHang_YeuCauMuaId] ON [DonDatHang] ([YeuCauMuaId]);
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105142037_KhoiTao'
@@ -784,8 +1021,12 @@ IF NOT EXISTS (
 BEGIN
     CREATE INDEX [IX_GiaoDichThanhToan_CongNoPhaiTraId] ON [GiaoDichThanhToan] ([CongNoPhaiTraId]);
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105142037_KhoiTao'
@@ -793,8 +1034,12 @@ IF NOT EXISTS (
 BEGIN
     CREATE INDEX [IX_HoaDonMuaHang_DonDatHangId] ON [HoaDonMuaHang] ([DonDatHangId]);
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105142037_KhoiTao'
@@ -802,8 +1047,12 @@ IF NOT EXISTS (
 BEGIN
     CREATE UNIQUE INDEX [IX_HoaDonMuaHang_NhaCungCapId_SoHoaDon] ON [HoaDonMuaHang] ([NhaCungCapId], [SoHoaDon]);
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105142037_KhoiTao'
@@ -811,8 +1060,12 @@ IF NOT EXISTS (
 BEGIN
     CREATE INDEX [IX_KetQuaDoiChieu_HoaDonMuaHangId] ON [KetQuaDoiChieu] ([HoaDonMuaHangId]);
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105142037_KhoiTao'
@@ -820,8 +1073,12 @@ IF NOT EXISTS (
 BEGIN
     CREATE INDEX [IX_LichSuPheDuyetDonHang_DonDatHangId] ON [LichSuPheDuyetDonHang] ([DonDatHangId]);
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105142037_KhoiTao'
@@ -829,8 +1086,12 @@ IF NOT EXISTS (
 BEGIN
     CREATE INDEX [IX_LichSuPheDuyetYeuCau_YeuCauMuaId] ON [LichSuPheDuyetYeuCau] ([YeuCauMuaId]);
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105142037_KhoiTao'
@@ -838,8 +1099,12 @@ IF NOT EXISTS (
 BEGIN
     CREATE UNIQUE INDEX [IX_NhaCungCap_MaNhaCungCap] ON [NhaCungCap] ([MaNhaCungCap]);
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105142037_KhoiTao'
@@ -847,8 +1112,12 @@ IF NOT EXISTS (
 BEGIN
     EXEC(N'CREATE UNIQUE INDEX [IX_NhaCungCap_MaSoThue] ON [NhaCungCap] ([MaSoThue]) WHERE [MaSoThue] IS NOT NULL');
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105142037_KhoiTao'
@@ -856,8 +1125,12 @@ IF NOT EXISTS (
 BEGIN
     CREATE INDEX [IX_PhieuNhapHang_DonDatHangId] ON [PhieuNhapHang] ([DonDatHangId]);
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105142037_KhoiTao'
@@ -865,8 +1138,12 @@ IF NOT EXISTS (
 BEGIN
     CREATE UNIQUE INDEX [IX_PhieuNhapHang_SoPhieuNhap] ON [PhieuNhapHang] ([SoPhieuNhap]);
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105142037_KhoiTao'
@@ -874,8 +1151,12 @@ IF NOT EXISTS (
 BEGIN
     CREATE INDEX [IX_VatTu_DanhMucVatTuId] ON [VatTu] ([DanhMucVatTuId]);
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105142037_KhoiTao'
@@ -883,8 +1164,12 @@ IF NOT EXISTS (
 BEGIN
     CREATE UNIQUE INDEX [IX_VatTu_MaVatTu] ON [VatTu] ([MaVatTu]);
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105142037_KhoiTao'
@@ -892,8 +1177,12 @@ IF NOT EXISTS (
 BEGIN
     CREATE INDEX [IX_YeuCauMua_BoPhanId] ON [YeuCauMua] ([BoPhanId]);
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105142037_KhoiTao'
@@ -901,8 +1190,12 @@ IF NOT EXISTS (
 BEGIN
     CREATE UNIQUE INDEX [IX_YeuCauMua_SoYeuCau] ON [YeuCauMua] ([SoYeuCau]);
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105142037_KhoiTao'
@@ -911,14 +1204,26 @@ BEGIN
     INSERT INTO [__EFMigrationsHistory] ([MigrationId], [ProductVersion])
     VALUES (N'20261105142037_KhoiTao', N'8.0.19');
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 COMMIT;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 BEGIN TRANSACTION;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105143217_ThemPhienBanYeuCau'
@@ -926,8 +1231,12 @@ IF NOT EXISTS (
 BEGIN
     ALTER TABLE [YeuCauMua] ADD [RowVersion] rowversion NOT NULL;
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105143217_ThemPhienBanYeuCau'
@@ -936,14 +1245,26 @@ BEGIN
     INSERT INTO [__EFMigrationsHistory] ([MigrationId], [ProductVersion])
     VALUES (N'20261105143217_ThemPhienBanYeuCau', N'8.0.19');
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 COMMIT;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 BEGIN TRANSACTION;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105143739_RangBuocLuaChonBaoGia'
@@ -951,8 +1272,12 @@ IF NOT EXISTS (
 BEGIN
     DROP INDEX [IX_DonDatHang_YeuCauMuaId] ON [DonDatHang];
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105143739_RangBuocLuaChonBaoGia'
@@ -960,8 +1285,12 @@ IF NOT EXISTS (
 BEGIN
     CREATE UNIQUE INDEX [IX_DonDatHang_YeuCauMuaId] ON [DonDatHang] ([YeuCauMuaId]);
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105143739_RangBuocLuaChonBaoGia'
@@ -969,8 +1298,12 @@ IF NOT EXISTS (
 BEGIN
     EXEC(N'CREATE UNIQUE INDEX [IX_BaoGia_YeuCauMuaId] ON [BaoGia] ([YeuCauMuaId]) WHERE [DuocChon] = 1');
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105143739_RangBuocLuaChonBaoGia'
@@ -979,14 +1312,26 @@ BEGIN
     INSERT INTO [__EFMigrationsHistory] ([MigrationId], [ProductVersion])
     VALUES (N'20261105143739_RangBuocLuaChonBaoGia', N'8.0.19');
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 COMMIT;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 BEGIN TRANSACTION;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105144012_ThemChiMucPhieuNhap'
@@ -994,8 +1339,12 @@ IF NOT EXISTS (
 BEGIN
     DROP INDEX [IX_ChiTietPhieuNhap_PhieuNhapHangId] ON [ChiTietPhieuNhap];
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105144012_ThemChiMucPhieuNhap'
@@ -1003,8 +1352,12 @@ IF NOT EXISTS (
 BEGIN
     CREATE UNIQUE INDEX [IX_ChiTietPhieuNhap_PhieuNhapHangId_ChiTietDonDatHangId] ON [ChiTietPhieuNhap] ([PhieuNhapHangId], [ChiTietDonDatHangId]);
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105144012_ThemChiMucPhieuNhap'
@@ -1013,14 +1366,26 @@ BEGIN
     INSERT INTO [__EFMigrationsHistory] ([MigrationId], [ProductVersion])
     VALUES (N'20261105144012_ThemChiMucPhieuNhap', N'8.0.19');
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 COMMIT;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 BEGIN TRANSACTION;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105144324_HoanThienChungTuHoaDon'
@@ -1028,8 +1393,12 @@ IF NOT EXISTS (
 BEGIN
     DROP INDEX [IX_ChiTietHoaDonMuaHang_HoaDonMuaHangId] ON [ChiTietHoaDonMuaHang];
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105144324_HoanThienChungTuHoaDon'
@@ -1037,8 +1406,12 @@ IF NOT EXISTS (
 BEGIN
     ALTER TABLE [HoaDonMuaHang] ADD [RowVersion] rowversion NOT NULL;
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105144324_HoanThienChungTuHoaDon'
@@ -1046,8 +1419,12 @@ IF NOT EXISTS (
 BEGIN
     CREATE UNIQUE INDEX [IX_ChiTietHoaDonMuaHang_HoaDonMuaHangId_ChiTietDonDatHangId] ON [ChiTietHoaDonMuaHang] ([HoaDonMuaHangId], [ChiTietDonDatHangId]);
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105144324_HoanThienChungTuHoaDon'
@@ -1056,14 +1433,26 @@ BEGIN
     INSERT INTO [__EFMigrationsHistory] ([MigrationId], [ProductVersion])
     VALUES (N'20261105144324_HoanThienChungTuHoaDon', N'8.0.19');
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 COMMIT;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 BEGIN TRANSACTION;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105144605_ThemChiMucThanhToan'
@@ -1071,8 +1460,12 @@ IF NOT EXISTS (
 BEGIN
     EXEC(N'CREATE UNIQUE INDEX [IX_GiaoDichThanhToan_MaGiaoDich] ON [GiaoDichThanhToan] ([MaGiaoDich]) WHERE [MaGiaoDich] IS NOT NULL');
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261105144605_ThemChiMucThanhToan'
@@ -1081,14 +1474,26 @@ BEGIN
     INSERT INTO [__EFMigrationsHistory] ([MigrationId], [ProductVersion])
     VALUES (N'20261105144605_ThemChiMucThanhToan', N'8.0.19');
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 COMMIT;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 BEGIN TRANSACTION;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261203101744_ThemThietBiXacThuc'
@@ -1106,8 +1511,12 @@ BEGIN
         CONSTRAINT [FK_ThietBiXacThuc_AspNetUsers_NguoiDungId] FOREIGN KEY ([NguoiDungId]) REFERENCES [AspNetUsers] ([Id]) ON DELETE NO ACTION
     );
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261203101744_ThemThietBiXacThuc'
@@ -1115,8 +1524,12 @@ IF NOT EXISTS (
 BEGIN
     CREATE UNIQUE INDEX [IX_ThietBiXacThuc_MaKhoa] ON [ThietBiXacThuc] ([MaKhoa]);
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261203101744_ThemThietBiXacThuc'
@@ -1124,8 +1537,12 @@ IF NOT EXISTS (
 BEGIN
     CREATE INDEX [IX_ThietBiXacThuc_NguoiDungId] ON [ThietBiXacThuc] ([NguoiDungId]);
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261203101744_ThemThietBiXacThuc'
@@ -1134,14 +1551,26 @@ BEGIN
     INSERT INTO [__EFMigrationsHistory] ([MigrationId], [ProductVersion])
     VALUES (N'20261203101744_ThemThietBiXacThuc', N'8.0.19');
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 COMMIT;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 BEGIN TRANSACTION;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261217110743_TienQuyGiaoBuVaTruyVet'
@@ -1149,8 +1578,12 @@ IF NOT EXISTS (
 BEGIN
     ALTER TABLE [PhieuNhapHang] ADD [BienBanGiaoBuId] int NULL;
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261217110743_TienQuyGiaoBuVaTruyVet'
@@ -1158,8 +1591,12 @@ IF NOT EXISTS (
 BEGIN
     ALTER TABLE [PhieuNhapHang] ADD [KhoaYeuCau] nvarchar(64) NULL;
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261217110743_TienQuyGiaoBuVaTruyVet'
@@ -1167,8 +1604,12 @@ IF NOT EXISTS (
 BEGIN
     ALTER TABLE [PhieuNhapHang] ADD [SoPhieuGiaoNcc] nvarchar(80) NULL;
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261217110743_TienQuyGiaoBuVaTruyVet'
@@ -1176,8 +1617,12 @@ IF NOT EXISTS (
 BEGIN
     ALTER TABLE [LichSuThaoTac] ADD [DuLieuSau] nvarchar(max) NULL;
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261217110743_TienQuyGiaoBuVaTruyVet'
@@ -1185,8 +1630,12 @@ IF NOT EXISTS (
 BEGIN
     ALTER TABLE [LichSuThaoTac] ADD [DuLieuTruoc] nvarchar(max) NULL;
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261217110743_TienQuyGiaoBuVaTruyVet'
@@ -1194,8 +1643,12 @@ IF NOT EXISTS (
 BEGIN
     ALTER TABLE [KetQuaDoiChieu] ADD [ChiTietJson] nvarchar(max) NULL;
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261217110743_TienQuyGiaoBuVaTruyVet'
@@ -1203,8 +1656,12 @@ IF NOT EXISTS (
 BEGIN
     ALTER TABLE [KetQuaDoiChieu] ADD [NguoiThucHienId] nvarchar(450) NULL;
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261217110743_TienQuyGiaoBuVaTruyVet'
@@ -1212,8 +1669,12 @@ IF NOT EXISTS (
 BEGIN
     ALTER TABLE [HoaDonMuaHang] ADD [HoaDonGocId] int NULL;
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261217110743_TienQuyGiaoBuVaTruyVet'
@@ -1221,8 +1682,12 @@ IF NOT EXISTS (
 BEGIN
     ALTER TABLE [HoaDonMuaHang] ADD [LyDoHuy] nvarchar(500) NULL;
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261217110743_TienQuyGiaoBuVaTruyVet'
@@ -1230,8 +1695,12 @@ IF NOT EXISTS (
 BEGIN
     ALTER TABLE [GiaoDichThanhToan] ADD [KhoaYeuCau] nvarchar(64) NULL;
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261217110743_TienQuyGiaoBuVaTruyVet'
@@ -1239,8 +1708,12 @@ IF NOT EXISTS (
 BEGIN
     ALTER TABLE [DonDatHang] ADD [NgayDuKienGiao] datetime2 NULL;
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261217110743_TienQuyGiaoBuVaTruyVet'
@@ -1248,8 +1721,12 @@ IF NOT EXISTS (
 BEGIN
     ALTER TABLE [DonDatHang] ADD [PhienBanNoiDung] int NOT NULL DEFAULT 0;
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261217110743_TienQuyGiaoBuVaTruyVet'
@@ -1257,8 +1734,12 @@ IF NOT EXISTS (
 BEGIN
     ALTER TABLE [BaoGia] ADD [DieuKienGiaoNhan] nvarchar(300) NULL;
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261217110743_TienQuyGiaoBuVaTruyVet'
@@ -1266,8 +1747,12 @@ IF NOT EXISTS (
 BEGIN
     ALTER TABLE [BaoGia] ADD [DieuKienThanhToan] nvarchar(300) NULL;
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261217110743_TienQuyGiaoBuVaTruyVet'
@@ -1275,8 +1760,12 @@ IF NOT EXISTS (
 BEGIN
     ALTER TABLE [BaoGia] ADD [NguoiLuaChonId] nvarchar(450) NULL;
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261217110743_TienQuyGiaoBuVaTruyVet'
@@ -1284,8 +1773,12 @@ IF NOT EXISTS (
 BEGIN
     ALTER TABLE [BaoGia] ADD [ThoiDiemLuaChon] datetime2 NULL;
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261217110743_TienQuyGiaoBuVaTruyVet'
@@ -1293,8 +1786,12 @@ IF NOT EXISTS (
 BEGIN
     ALTER TABLE [AspNetUsers] ADD [BoPhanId] int NULL;
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261217110743_TienQuyGiaoBuVaTruyVet'
@@ -1315,8 +1812,12 @@ BEGIN
         CONSTRAINT [FK_BienBanGiaoBu_ChiTietPhieuNhap_ChiTietPhieuNhapGocId] FOREIGN KEY ([ChiTietPhieuNhapGocId]) REFERENCES [ChiTietPhieuNhap] ([Id]) ON DELETE NO ACTION
     );
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261217110743_TienQuyGiaoBuVaTruyVet'
@@ -1324,8 +1825,12 @@ IF NOT EXISTS (
 BEGIN
     CREATE INDEX [IX_PhieuNhapHang_BienBanGiaoBuId] ON [PhieuNhapHang] ([BienBanGiaoBuId]);
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261217110743_TienQuyGiaoBuVaTruyVet'
@@ -1333,8 +1838,12 @@ IF NOT EXISTS (
 BEGIN
     EXEC(N'CREATE UNIQUE INDEX [IX_PhieuNhapHang_KhoaYeuCau] ON [PhieuNhapHang] ([KhoaYeuCau]) WHERE [KhoaYeuCau] IS NOT NULL');
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261217110743_TienQuyGiaoBuVaTruyVet'
@@ -1342,8 +1851,12 @@ IF NOT EXISTS (
 BEGIN
     EXEC(N'CREATE UNIQUE INDEX [IX_HoaDonMuaHang_HoaDonGocId] ON [HoaDonMuaHang] ([HoaDonGocId]) WHERE [HoaDonGocId] IS NOT NULL');
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261217110743_TienQuyGiaoBuVaTruyVet'
@@ -1351,8 +1864,12 @@ IF NOT EXISTS (
 BEGIN
     CREATE INDEX [IX_HoaDonMuaHang_TrangThai_NgayHoaDon] ON [HoaDonMuaHang] ([TrangThai], [NgayHoaDon]);
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261217110743_TienQuyGiaoBuVaTruyVet'
@@ -1360,8 +1877,12 @@ IF NOT EXISTS (
 BEGIN
     EXEC(N'CREATE UNIQUE INDEX [IX_GiaoDichThanhToan_KhoaYeuCau] ON [GiaoDichThanhToan] ([KhoaYeuCau]) WHERE [KhoaYeuCau] IS NOT NULL');
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261217110743_TienQuyGiaoBuVaTruyVet'
@@ -1369,8 +1890,12 @@ IF NOT EXISTS (
 BEGIN
     CREATE INDEX [IX_DonDatHang_TrangThai_NgayDuKienGiao] ON [DonDatHang] ([TrangThai], [NgayDuKienGiao]);
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261217110743_TienQuyGiaoBuVaTruyVet'
@@ -1378,8 +1903,12 @@ IF NOT EXISTS (
 BEGIN
     CREATE INDEX [IX_AspNetUsers_BoPhanId] ON [AspNetUsers] ([BoPhanId]);
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261217110743_TienQuyGiaoBuVaTruyVet'
@@ -1387,8 +1916,12 @@ IF NOT EXISTS (
 BEGIN
     CREATE INDEX [IX_BienBanGiaoBu_ChiTietPhieuNhapGocId] ON [BienBanGiaoBu] ([ChiTietPhieuNhapGocId]);
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261217110743_TienQuyGiaoBuVaTruyVet'
@@ -1396,8 +1929,12 @@ IF NOT EXISTS (
 BEGIN
     CREATE UNIQUE INDEX [IX_BienBanGiaoBu_SoBienBan] ON [BienBanGiaoBu] ([SoBienBan]);
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261217110743_TienQuyGiaoBuVaTruyVet'
@@ -1405,8 +1942,12 @@ IF NOT EXISTS (
 BEGIN
     ALTER TABLE [AspNetUsers] ADD CONSTRAINT [FK_AspNetUsers_BoPhan_BoPhanId] FOREIGN KEY ([BoPhanId]) REFERENCES [BoPhan] ([Id]) ON DELETE NO ACTION;
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261217110743_TienQuyGiaoBuVaTruyVet'
@@ -1414,8 +1955,12 @@ IF NOT EXISTS (
 BEGIN
     ALTER TABLE [HoaDonMuaHang] ADD CONSTRAINT [FK_HoaDonMuaHang_HoaDonMuaHang_HoaDonGocId] FOREIGN KEY ([HoaDonGocId]) REFERENCES [HoaDonMuaHang] ([Id]) ON DELETE NO ACTION;
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261217110743_TienQuyGiaoBuVaTruyVet'
@@ -1423,8 +1968,12 @@ IF NOT EXISTS (
 BEGIN
     ALTER TABLE [PhieuNhapHang] ADD CONSTRAINT [FK_PhieuNhapHang_BienBanGiaoBu_BienBanGiaoBuId] FOREIGN KEY ([BienBanGiaoBuId]) REFERENCES [BienBanGiaoBu] ([Id]) ON DELETE NO ACTION;
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261217110743_TienQuyGiaoBuVaTruyVet'
@@ -1433,14 +1982,26 @@ BEGIN
     INSERT INTO [__EFMigrationsHistory] ([MigrationId], [ProductVersion])
     VALUES (N'20261217110743_TienQuyGiaoBuVaTruyVet', N'8.0.19');
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 COMMIT;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 BEGIN TRANSACTION;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261217111650_RangBuocDongChungTuDungDon'
@@ -1448,8 +2009,12 @@ IF NOT EXISTS (
 BEGIN
     EXEC(N'CREATE OR ALTER TRIGGER dbo.TR_ChiTietPhieuNhap_DungDon ON dbo.ChiTietPhieuNhap AFTER INSERT,UPDATE AS BEGIN SET NOCOUNT ON; IF EXISTS(SELECT 1 FROM inserted i JOIN dbo.PhieuNhapHang p ON p.Id=i.PhieuNhapHangId JOIN dbo.ChiTietDonDatHang d ON d.Id=i.ChiTietDonDatHangId WHERE p.DonDatHangId<>d.DonDatHangId) THROW 51001,N''Dong chung tu khong thuoc dung don dat hang'',1; END');
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261217111650_RangBuocDongChungTuDungDon'
@@ -1457,8 +2022,12 @@ IF NOT EXISTS (
 BEGIN
     EXEC(N'CREATE OR ALTER TRIGGER dbo.TR_ChiTietHoaDon_DungDon ON dbo.ChiTietHoaDonMuaHang AFTER INSERT,UPDATE AS BEGIN SET NOCOUNT ON; IF EXISTS(SELECT 1 FROM inserted i JOIN dbo.HoaDonMuaHang p ON p.Id=i.HoaDonMuaHangId JOIN dbo.ChiTietDonDatHang d ON d.Id=i.ChiTietDonDatHangId WHERE p.DonDatHangId<>d.DonDatHangId) THROW 51001,N''Dong chung tu khong thuoc dung don dat hang'',1; END');
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261217111650_RangBuocDongChungTuDungDon'
@@ -1466,8 +2035,12 @@ IF NOT EXISTS (
 BEGIN
     EXEC(N'CREATE OR ALTER TRIGGER dbo.TR_PhieuNhap_DungDon ON dbo.PhieuNhapHang AFTER UPDATE AS BEGIN SET NOCOUNT ON; IF EXISTS(SELECT 1 FROM inserted i JOIN dbo.ChiTietPhieuNhap c ON c.PhieuNhapHangId=i.Id JOIN dbo.ChiTietDonDatHang d ON d.Id=c.ChiTietDonDatHangId WHERE i.DonDatHangId<>d.DonDatHangId) THROW 51001,N''Khong the chuyen chung tu sang don khac'',1; END');
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261217111650_RangBuocDongChungTuDungDon'
@@ -1475,8 +2048,12 @@ IF NOT EXISTS (
 BEGIN
     EXEC(N'CREATE OR ALTER TRIGGER dbo.TR_HoaDon_DungDon ON dbo.HoaDonMuaHang AFTER UPDATE AS BEGIN SET NOCOUNT ON; IF EXISTS(SELECT 1 FROM inserted i JOIN dbo.ChiTietHoaDonMuaHang c ON c.HoaDonMuaHangId=i.Id JOIN dbo.ChiTietDonDatHang d ON d.Id=c.ChiTietDonDatHangId WHERE i.DonDatHangId<>d.DonDatHangId) THROW 51001,N''Khong the chuyen chung tu sang don khac'',1; END');
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261217111650_RangBuocDongChungTuDungDon'
@@ -1490,8 +2067,12 @@ BEGIN
     IF @var0 IS NOT NULL EXEC(N'ALTER TABLE [DonDatHang] DROP CONSTRAINT [' + @var0 + '];');
     ALTER TABLE [DonDatHang] ADD DEFAULT 1 FOR [PhienBanNoiDung];
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 IF NOT EXISTS (
     SELECT * FROM [__EFMigrationsHistory]
     WHERE [MigrationId] = N'20261217111650_RangBuocDongChungTuDungDon'
@@ -1500,7 +2081,12 @@ BEGIN
     INSERT INTO [__EFMigrationsHistory] ([MigrationId], [ProductVersion])
     VALUES (N'20261217111650_RangBuocDongChungTuDungDon', N'8.0.19');
 END;
-GO
 
+GO
+IF DB_NAME() NOT LIKE N'%KiemThu%'
+BEGIN
+    ;THROW 51010, N'Script mở rộng chỉ dành cho DB kiểm thử được cho phép; không áp dụng vào database gốc.', 1;
+END;
 COMMIT;
+
 GO

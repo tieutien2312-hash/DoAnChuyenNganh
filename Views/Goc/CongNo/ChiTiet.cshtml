@@ -1,0 +1,52 @@
+@model DAChuyenNganh.Goc.Models.ViewModels.ChiTietCongNoViewModel
+@{
+    ViewData["Title"] = "Chi tiết công nợ";
+}
+<div class="page-heading">
+    <div><p class="eyebrow">KẾ TOÁN</p><h1>Công nợ hóa đơn @Model.CongNo.HoaDonMuaHang?.SoHoaDon</h1></div>
+    @if (User.IsInRole(DAChuyenNganh.Goc.Data.VaiTroHeThong.KeToan) ||
+         User.IsInRole(DAChuyenNganh.Goc.Data.VaiTroHeThong.QuanTriVien))
+    {
+        @if (Model.ConNo > 0)
+        {
+            <a asp-controller="ThanhToan" asp-action="GhiNhan" asp-route-congNoPhaiTraId="@Model.CongNo.Id" class="btn btn-primary">Ghi nhận thanh toán</a>
+        }
+    }
+</div>
+@if (TempData["ThongBao"] is string thongBao)
+{
+    <div class="alert alert-success" role="status">@thongBao</div>
+}
+<div class="row g-3 mb-3">
+    <div class="col-md-4"><div class="metric-card"><span>Phải trả</span><strong>@Model.CongNo.TongTienPhaiTra.ToString("N0") ₫</strong></div></div>
+    <div class="col-md-4"><div class="metric-card"><span>Đã thanh toán</span><strong>@Model.DaThanhToan.ToString("N0") ₫</strong></div></div>
+    <div class="col-md-4"><div class="metric-card"><span>Còn phải trả</span><strong>@Model.ConNo.ToString("N0") ₫</strong></div></div>
+</div>
+<section class="content-card">
+    <dl class="row">
+        <dt class="col-sm-3">Nhà cung cấp</dt><dd class="col-sm-9">@Model.CongNo.NhaCungCap?.TenNhaCungCap</dd>
+        <dt class="col-sm-3">Hạn thanh toán</dt><dd class="col-sm-9">@Model.CongNo.HanThanhToan.ToString("dd/MM/yyyy")</dd>
+    </dl>
+    <h2 class="h5 mt-4">Lịch sử giao dịch thanh toán</h2>
+    <div class="table-responsive">
+        <table class="table align-middle mb-0">
+            <thead><tr><th>Ngày</th><th>Phương thức</th><th>Mã giao dịch</th><th>Ghi chú</th><th class="text-end">Số tiền</th></tr></thead>
+            <tbody>
+            @if (Model.CongNo.GiaoDich.Count == 0)
+            {
+                <tr><td colspan="5" class="py-4 text-center text-secondary">Chưa có thanh toán.</td></tr>
+            }
+            @foreach (var muc in Model.CongNo.GiaoDich.OrderByDescending(x => x.NgayThanhToan))
+            {
+                <tr>
+                    <td>@muc.NgayThanhToan.ToLocalTime().ToString("dd/MM/yyyy")</td>
+                    <td>@(muc.PhuongThuc switch { "ChuyenKhoan" => "Chuyển khoản", "TienMat" => "Tiền mặt", "The" => "Thẻ", _ => muc.PhuongThuc })</td>
+                    <td>@muc.MaGiaoDich</td>
+                    <td>@muc.GhiChu</td>
+                    <td class="text-end">@muc.SoTien.ToString("N0") ₫</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</section>

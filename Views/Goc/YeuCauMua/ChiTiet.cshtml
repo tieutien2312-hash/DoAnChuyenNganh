@@ -1,0 +1,91 @@
+@model DAChuyenNganh.Goc.Models.ViewModels.ChiTietYeuCauMuaViewModel
+@{
+    ViewData["Title"] = "Chi tiết yêu cầu mua";
+    var trangThai = Model.YeuCauMua.TrangThai switch
+    {
+        "Nhap" => "Bản nháp",
+        "ChoPheDuyet" => "Chờ phê duyệt",
+        "DaPheDuyet" => "Đã phê duyệt",
+        "TuChoi" => "Từ chối",
+        "DaHuy" => "Đã hủy",
+        _ => Model.YeuCauMua.TrangThai
+    };
+}
+<div class="page-heading">
+    <div><p class="eyebrow">QUY TRÌNH MUA HÀNG</p><h1>@Model.YeuCauMua.SoYeuCau</h1></div>
+    <span class="badge text-bg-light fs-6">@trangThai</span>
+</div>
+@if (TempData["ThongBao"] is string thongBao)
+{
+    <div class="alert alert-success" role="status">@thongBao</div>
+}
+<section class="content-card mb-3">
+    <dl class="row mb-0">
+        <dt class="col-sm-3">Bộ phận</dt><dd class="col-sm-9">@Model.YeuCauMua.BoPhan?.TenBoPhan</dd>
+        <dt class="col-sm-3">Ngày lập</dt><dd class="col-sm-9">@Model.YeuCauMua.NgayTao.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</dd>
+        <dt class="col-sm-3">Ngày cần hàng</dt><dd class="col-sm-9">@Model.YeuCauMua.NgayCanHang.ToString("dd/MM/yyyy")</dd>
+        <dt class="col-sm-3">Ghi chú</dt><dd class="col-sm-9">@(Model.YeuCauMua.GhiChu ?? "—")</dd>
+    </dl>
+</section>
+<section class="content-card mb-3">
+    <h2 class="h5">Danh sách vật tư</h2>
+    <div class="table-responsive">
+        <table class="table align-middle mb-0">
+            <thead><tr><th>Mã</th><th>Vật tư</th><th>Đơn vị</th><th class="text-end">Số lượng</th></tr></thead>
+            <tbody>
+            @foreach (var chiTiet in Model.YeuCauMua.ChiTiet)
+            {
+                <tr><td>@chiTiet.VatTu?.MaVatTu</td><td>@chiTiet.VatTu?.TenVatTu</td><td>@chiTiet.VatTu?.DonViTinh</td><td class="text-end">@chiTiet.SoLuong.ToString("N3")</td></tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</section>
+<section class="content-card">
+    <h2 class="h5">Lịch sử xử lý</h2>
+    @if (Model.LichSu.Count == 0)
+    {
+        <p class="text-secondary mb-0">Chưa có hoạt động.</p>
+    }
+    else
+    {
+        <ul class="list-group list-group-flush">
+        @foreach (var muc in Model.LichSu)
+        {
+            <li class="list-group-item px-0">
+                <strong>@muc.HanhDong</strong> <span class="text-secondary">— @muc.ThoiDiem.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</span>
+                @if (!string.IsNullOrWhiteSpace(muc.LyDo)) { <div>@muc.LyDo</div> }
+            </li>
+        }
+        </ul>
+    }
+    <div class="d-flex flex-wrap gap-2 mt-3">
+        @if (Model.DuocGuiDuyet)
+        {
+            <a asp-action="ChinhSua" asp-route-id="@Model.YeuCauMua.Id" class="btn btn-outline-primary">Chỉnh sửa bản nháp</a>
+            <form asp-action="GuiDuyet" asp-route-id="@Model.YeuCauMua.Id" method="post" onsubmit="return confirm('Gửi yêu cầu này để phê duyệt?');">
+                <button type="submit" class="btn btn-primary">Gửi phê duyệt</button>
+            </form>
+        }
+        @if (Model.DuocHuy)
+        {
+            <form asp-action="Huy" asp-route-id="@Model.YeuCauMua.Id" method="post" onsubmit="return confirm('Hủy yêu cầu mua này?');">
+                <button type="submit" class="btn btn-outline-danger">Hủy yêu cầu</button>
+            </form>
+        }
+        @if (User.IsInRole(DAChuyenNganh.Goc.Data.VaiTroHeThong.NguoiPheDuyet) ||
+             User.IsInRole(DAChuyenNganh.Goc.Data.VaiTroHeThong.QuanTriVien))
+        {
+            <a asp-controller="PheDuyetYeuCau" asp-action="DanhSach" class="btn btn-outline-primary">Danh sách chờ duyệt</a>
+        }
+        @if (User.IsInRole(DAChuyenNganh.Goc.Data.VaiTroHeThong.NhanVienThuMua) ||
+             User.IsInRole(DAChuyenNganh.Goc.Data.VaiTroHeThong.QuanTriVien))
+        {
+            @if (Model.YeuCauMua.TrangThai == "DaPheDuyet")
+            {
+                <a asp-controller="BaoGia" asp-action="DanhSach" asp-route-yeuCauMuaId="@Model.YeuCauMua.Id" class="btn btn-outline-primary">Báo giá</a>
+            }
+        }
+        <a asp-action="DanhSach" class="btn btn-light">Quay lại</a>
+    </div>
+</section>

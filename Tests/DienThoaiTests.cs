@@ -15,7 +15,7 @@ public sealed class DienThoaiFixture : WebFixture
 public sealed class DienThoaiTests(DienThoaiFixture f) : IClassFixture<DienThoaiFixture>
 {
     private static async Task OK(HttpResponseMessage r)=>Assert.True(r.StatusCode==HttpStatusCode.OK,await r.Content.ReadAsStringAsync());
-    [Fact] public async Task MOBILE_PASSKEY_HTTPS_dang_ky_va_duyet_bang_thiet_bi()
+    [SqlFact] public async Task MOBILE_PASSKEY_HTTPS_dang_ky_va_duyet_bang_thiet_bi()
     {
         using var device=new ThietBiAo(DienThoaiFixture.Domain);var p=await f.Login("pheduyet",DienThoaiFixture.Origin);
         p.Client.DefaultRequestHeaders.UserAgent.ParseAdd("Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/131.0 Mobile Safari/537.36");
@@ -29,21 +29,21 @@ public sealed class DienThoaiTests(DienThoaiFixture f) : IClassFixture<DienThoai
         Assert.Equal(HttpStatusCode.Redirect,(await p.Form("/PheDuyetYeuCau/PheDuyet/"+id,new(){["xacThucId"]=proof!})).StatusCode);
         Assert.Equal("DaPheDuyet",await f.Db(db=>db.YeuCauMua.Where(x=>x.Id==id).Select(x=>x.TrangThai).SingleAsync()));
     }
-    [Fact] public async Task MOBILE_PASSKEY_chan_thiet_bi_co_RP_hash_sai()
+    [SqlFact] public async Task MOBILE_PASSKEY_chan_thiet_bi_co_RP_hash_sai()
     {
         using var device=new ThietBiAo("gia-mao.example.test");var p=await f.Login("pheduyet",DienThoaiFixture.Origin);
         var start=await p.Json("DangKyTuyChon",new {matKhau=DAChuyenNganh.Data.DuLieuKiemThu.MatKhau});await OK(start);var body=await start.Content.ReadFromJsonAsync<JsonElement>();
         var response=await p.Json("DangKyHoanTat",new {phienId=body.GetProperty("phienId").GetString(),credential=device.DangKy(body.GetProperty("options"),DienThoaiFixture.Origin)});
         Assert.Equal(HttpStatusCode.BadRequest,response.StatusCode);
     }
-    [Fact] public async Task MOBILE_OTP_host_mang_noi_bo_duyet_dung_phien()
+    [SqlFact] public async Task MOBILE_OTP_host_mang_noi_bo_duyet_dung_phien()
     {
         var p=await f.Login("pheduyet","http://192.0.2.10:5176");var id=await f.PendingRequest();
         var html=await p.Client.GetStringAsync("/XacThucPheDuyet/XacNhan/"+id+"?loai=YeuCau");Assert.Contains("data-api=\"/XacThucPheDuyet/\"",html);
         var proof=await f.EmailProof(p,"YeuCau",id);
         Assert.Equal(HttpStatusCode.Redirect,(await p.Form("/PheDuyetYeuCau/PheDuyet/"+id,new(){["xacThucId"]=proof})).StatusCode);
     }
-    [Fact] public async Task MOBILE_bang_chung_khong_chuyen_sang_phien_thiet_bi_khac()
+    [SqlFact] public async Task MOBILE_bang_chung_khong_chuyen_sang_phien_thiet_bi_khac()
     {
         var first=await f.Login("pheduyet",DienThoaiFixture.Origin);var second=await f.Login("pheduyet",DienThoaiFixture.Origin);
         var id=await f.PendingRequest();var proof=await f.EmailProof(first,"YeuCau",id);

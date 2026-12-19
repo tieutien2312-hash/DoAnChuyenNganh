@@ -1,0 +1,8 @@
+@model DAChuyenNganh.Goc.Models.ViewModels.VatTuFormViewModel
+@{
+    ViewData["Title"] = "Thêm vật tư";
+    ViewData["TenHanhDong"] = "ThemMoi";
+}
+<div class="page-heading"><div><p class="eyebrow">DỮ LIỆU DANH MỤC</p><h1>Thêm vật tư</h1></div></div>
+<partial name="_BieuMau" model="Model" />
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

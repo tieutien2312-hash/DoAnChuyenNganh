@@ -7,7 +7,7 @@ using Xunit;
 namespace ThuMua.Tests;
 public class T08DocLapTests
 {
-    [Fact] public async Task T08_no800k_kytruoc_phatsinh2tr_tra1tr2_du_no1tr6_SQL_khop()
+    [SqlFact] public async Task T08_no800k_kytruoc_phatsinh2tr_tra1tr2_du_no1tr6_SQL_khop()
     {
         var name="ThuMuaVatTuKhachSan_Test_KiemThu_T08_"+Guid.NewGuid().ToString("N");
         if(!name.StartsWith("ThuMuaVatTuKhachSan_Test_KiemThu_T08_"))throw new InvalidOperationException();

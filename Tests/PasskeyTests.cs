@@ -14,11 +14,11 @@ public partial class ChucNangTests
         var body=await start.Content.ReadFromJsonAsync<JsonElement>();
         await Status(await p.Json("DangKyHoanTat",new {phienId=body.GetProperty("phienId").GetString(),credential=device.DangKy(body.GetProperty("options"))}),HttpStatusCode.OK);
     }
-    [Fact] public async Task FR08_passkey_can_mat_khau_truoc_khi_dang_ky()
+    [SqlFact] public async Task FR08_passkey_can_mat_khau_truoc_khi_dang_ky()
     {
         var p=await f.Login("pheduyet");await Status(await p.Json("DangKyTuyChon",new {matKhau="Sai!"}),HttpStatusCode.BadRequest);
     }
-    [Theory][InlineData("https://gia-mao.test",true)][InlineData("http://localhost:5176",false)]
+    [SqlTheory][InlineData("https://gia-mao.test",true)][InlineData("http://localhost:5176",false)]
     public async Task FR08_passkey_chan_sai_origin_hoac_khong_xac_minh_nguoi_dung(string origin,bool uv)
     {
         using var device=new ThietBiAo();var p=await f.Login("pheduyet");await DangKy(p,device);var id=await f.PendingRequest();
@@ -27,7 +27,7 @@ public partial class ChucNangTests
         await Status(await p.Json("KiemTraPasskey",new {loai="YeuCau",id,phienId=proof,credential=device.XacThuc(body.GetProperty("options"),origin:origin,uv:uv)}),HttpStatusCode.BadRequest);
         await Status(await p.Form("/PheDuyetYeuCau/PheDuyet/"+id,new(){["xacThucId"]=proof!}),HttpStatusCode.BadRequest);
     }
-    [Fact] public async Task FR08_passkey_chu_ky_that_duyet_dung_chung_tu()
+    [SqlFact] public async Task FR08_passkey_chu_ky_that_duyet_dung_chung_tu()
     {
         using var device=new ThietBiAo();var p=await f.Login("pheduyet");await DangKy(p,device);var id=await f.PendingRequest();
         var start=await p.Json("TuyChonPasskey",new {loai="YeuCau",id});var body=await start.Content.ReadFromJsonAsync<JsonElement>();

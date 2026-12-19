@@ -1,5 +1,7 @@
 # Kịch bản demo Tiên Quý trong 7 đến 10 phút
 
+> Kịch bản dưới đây là hồ sơ của DB demo trước đây, đã xóa theo yêu cầu. Các mã TQ không còn là dữ liệu của DB gốc. Chạy bản hiện hành theo [README](../README.md), dùng tài khoản/chứng từ đang có trong database nhóm.
+
 Mở `http://localhost:5188`. Bản demo dùng SQL Server riêng `ThuMuaVatTuKhachSan_KiemThu_TienQuy_20261217`. Mật khẩu đã được người dùng cung cấp và lưu cấu hình riêng, không ghi vào tài liệu. Các email được liệt kê trong README.
 
 ## Trình tự trình bày

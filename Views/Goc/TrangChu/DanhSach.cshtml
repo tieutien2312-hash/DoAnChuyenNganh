@@ -1,0 +1,25 @@
+@model DAChuyenNganh.Goc.Models.ViewModels.TrangChuViewModel
+@{
+    ViewData["Title"] = "Tổng quan";
+}
+
+<section class="tq-welcome"><div class="tq-welcome-copy"><p class="tq-overline"><span></span> TIÊN QUÝ · VẬN HÀNH KHÁCH SẠN</p><h1>Tổng quan hoạt động</h1><p class="page-description">Theo dõi yêu cầu, chứng từ và tiến độ thu mua trong cùng một quy trình.</p></div><figure class="tq-welcome-photo"><img src="~/images/phong-khach-san-pexels-6782338.jpg" alt="Phòng nghỉ sáng với chất liệu tự nhiên" width="1124" height="750"/><figcaption><span>CHỈN CHU TỪNG CHI TIẾT</span><a href="https://www.pexels.com/photo/bedroom-in-light-colors-with-soft-bed-6782338/" target="_blank" rel="noopener noreferrer">Max Vakhtbovych / Pexels ↗</a></figcaption></figure></section>
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-xl-3">
+        <div class="metric-card"><span>Vật tư đang hoạt động</span><strong>@Model.SoVatTu</strong></div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="metric-card"><span>Nhà cung cấp</span><strong>@Model.SoNhaCungCap</strong></div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="metric-card"><span>Yêu cầu chờ duyệt</span><strong>@Model.SoYeuCauChoDuyet</strong></div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="metric-card"><span>Hóa đơn chờ đối chiếu</span><strong>@Model.SoHoaDonChoDoiChieu</strong></div>
+    </div>
+</div>
+
+<section class="content-card">
+    <h2 class="h5">Bắt đầu công việc</h2>
+    <p class="text-secondary mb-0">Các khu vực nghiệp vụ sẽ xuất hiện khi tài khoản được cấp vai trò tương ứng.</p>
+</section>

@@ -30,7 +30,7 @@ public partial class Tuan8Tests(WebFixture f):IClassFixture<WebFixture>
     private async Task<int> No(DonDatHang d){await Nhan(d,20);var h=await HoaDon(d,20);Assert.True(await DoiChieu(h));return await f.Db(db=>db.CongNoPhaiTra.Where(x=>x.HoaDonMuaHangId==h).Select(x=>x.Id).SingleAsync());}
     private static Dictionary<string,string> Tien(int no,decimal tien,string? nonce=null)=>new(){["CongNoPhaiTraId"]=no.ToString(),["SoTien"]=tien.ToString(System.Globalization.CultureInfo.InvariantCulture),["NgayThanhToan"]=QuyUoc.HomNay.ToString("yyyy-MM-dd"),["PhuongThuc"]="ChuyenKhoan",["MaGiaoDich"]=QuyUoc.So("T8TT"),["KhoaYeuCau"]=nonce??Guid.NewGuid().ToString("N")};
 
-    [Fact] public async Task T02_R32_nhan20_hong2_giao_bu_doi_chieu_lai_giu_lich_su()
+    [SqlFact] public async Task T02_R32_nhan20_hong2_giao_bu_doi_chieu_lai_giu_lich_su()
     {
         var d=await Don();var pn=await Nhan(d,20,2);
         Assert.Equal("DaGiaoMotPhan",await f.Db(db=>db.DonDatHang.Where(x=>x.Id==d.Id).Select(x=>x.TrangThai).SingleAsync()));
@@ -48,7 +48,7 @@ public partial class Tuan8Tests(WebFixture f):IClassFixture<WebFixture>
         Assert.Equal(new[]{false,true},await f.Db(db=>db.KetQuaDoiChieu.Where(x=>x.HoaDonMuaHangId==hd).OrderBy(x=>x.Id).Select(x=>x.HopLe).ToArrayAsync()));
         Assert.Equal(1,await f.Db(db=>db.CongNoPhaiTra.CountAsync(x=>x.HoaDonMuaHangId==hd)));
     }
-    [Fact] public async Task T03_luong_tot_khong_duoc_dung_lai_va_kiem_tra_tung_dong()
+    [SqlFact] public async Task T03_luong_tot_khong_duoc_dung_lai_va_kiem_tra_tung_dong()
     {
         var d=await Don(2);await Nhan(d,18);
         Assert.Equal("DaGiaoMotPhan",await f.Db(db=>db.DonDatHang.Where(x=>x.Id==d.Id).Select(x=>x.TrangThai).SingleAsync()));
@@ -59,7 +59,7 @@ public partial class Tuan8Tests(WebFixture f):IClassFixture<WebFixture>
         var hd=await f.Db(async db=>{var h=new HoaDonMuaHang{SoHoaDon=QuyUoc.So("T8HD"),DonDatHangId=d.Id,NhaCungCapId=d.NhaCungCapId,NgayHoaDon=QuyUoc.HomNay,HanThanhToan=QuyUoc.HomNay.AddDays(10),TongTien=400000,TrangThai="ChoDoiChieu",ChiTiet=[new(){ChiTietDonDatHangId=d.ChiTiet.First().Id,SoLuong=2,DonGia=90000},new(){ChiTietDonDatHangId=d.ChiTiet.Last().Id,SoLuong=2,DonGia=110000}]};db.Add(h);await db.SaveChangesAsync();return h.Id;});
         Assert.False(await DoiChieu(hd));
     }
-    [Fact] public async Task T07_hai_phien_tra600k_khi_con800k_chi_mot_lan_duoc_ghi()
+    [SqlFact] public async Task T07_hai_phien_tra600k_khi_con800k_chi_mot_lan_duoc_ghi()
     {
         var d=await Don();var no=await No(d);var a=await f.Login("ketoan");var b=await f.Login("ketoan");
         Assert.Equal(HttpStatusCode.Redirect,(await a.Form("/ThanhToan/GhiNhan",Tien(no,1200000))).StatusCode);
@@ -67,7 +67,7 @@ public partial class Tuan8Tests(WebFixture f):IClassFixture<WebFixture>
         Assert.Single(results,x=>x.StatusCode==HttpStatusCode.Redirect);
         Assert.Equal(1800000m,await f.Db(db=>db.GiaoDichThanhToan.Where(x=>x.CongNoPhaiTraId==no).SumAsync(x=>x.SoTien)));
     }
-    [Fact] public async Task T07_nhan_hang_dong_thoi_va_gui_lai_cung_nonce()
+    [SqlFact] public async Task T07_nhan_hang_dong_thoi_va_gui_lai_cung_nonce()
     {
         var d=await Don();var nonce=Guid.NewGuid().ToString("N");
         var one=await Nhan(d,8,nonce:nonce);Assert.Equal(one,await Nhan(d,8,nonce:nonce));
@@ -75,13 +75,13 @@ public partial class Tuan8Tests(WebFixture f):IClassFixture<WebFixture>
         Assert.Single(await Task.WhenAll(Try(),Try()),x=>x);
         Assert.Equal(18m,await f.Db(db=>db.ChiTietPhieuNhap.Where(x=>x.ChiTietDonDatHang!.DonDatHangId==d.Id).SumAsync(x=>x.SoLuongThucNhan)));
     }
-    [Fact] public async Task T07_hai_hoa_don_dong_thoi_khong_dung_chung_hang_tot()
+    [SqlFact] public async Task T07_hai_hoa_don_dong_thoi_khong_dung_chung_hang_tot()
     {
         var d=await Don();await Nhan(d,20);var h1=await HoaDon(d,12);var h2=await HoaDon(d,12);
         Assert.Single(await Task.WhenAll(DoiChieu(h1),DoiChieu(h2)),x=>x);
         Assert.Equal(1,await f.Db(db=>db.CongNoPhaiTra.CountAsync(x=>x.HoaDonMuaHangId==h1||x.HoaDonMuaHangId==h2)));
     }
-    [Fact] public async Task T10_loi_sau_tao_no_rollback_toan_bo_va_thu_lai_mot_lan()
+    [SqlFact] public async Task T10_loi_sau_tao_no_rollback_toan_bo_va_thu_lai_mot_lan()
     {
         var d=await Don();await Nhan(d,20);var h=await HoaDon(d,20);
         await Assert.ThrowsAsync<InvalidOperationException>(()=>DoiChieu(h,new SuCoKiemThu{Diem="SauTaoCongNo"}));
@@ -90,7 +90,7 @@ public partial class Tuan8Tests(WebFixture f):IClassFixture<WebFixture>
         Assert.Equal("ChoDoiChieu",await f.Db(db=>db.HoaDonMuaHang.Where(x=>x.Id==h).Select(x=>x.TrangThai).SingleAsync()));
         Assert.True(await DoiChieu(h));await Assert.ThrowsAsync<LoiNghiepVu>(()=>DoiChieu(h));
     }
-    [Fact] public async Task T10_loi_sau_thanh_toan_khong_ghi_tien_hoac_nhat_ky_gia()
+    [SqlFact] public async Task T10_loi_sau_thanh_toan_khong_ghi_tien_hoac_nhat_ky_gia()
     {
         var no=await No(await Don());var p=await f.Login("ketoan");var fields=Tien(no,1200000);
         f.App.Fault.Diem="SauThanhToan";
@@ -101,7 +101,7 @@ public partial class Tuan8Tests(WebFixture f):IClassFixture<WebFixture>
         Assert.Equal(HttpStatusCode.Redirect,(await p.Form("/ThanhToan/GhiNhan",fields)).StatusCode);
         Assert.Equal(1,await f.Db(db=>db.GiaoDichThanhToan.CountAsync(x=>x.CongNoPhaiTraId==no)));
     }
-    [Fact] public async Task T06_SQL_chan_dong_phieu_thuoc_don_khac()
+    [SqlFact] public async Task T06_SQL_chan_dong_phieu_thuoc_don_khac()
     {
         var a=await Don();var b=await Don();
         await Assert.ThrowsAsync<LoiNghiepVu>(()=>Nhan(a,1,bb:int.MaxValue));

@@ -9,14 +9,23 @@
     }
   },
   "profiles": {
+    "goc": {
+      "commandName": "Project",
+      "dotnetRunMessages": true,
+      "launchBrowser": false,
+      "applicationUrl": "http://localhost:5188",
+      "environmentVariables": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "Passkey__Origins__0": "http://localhost:5188"
+      }
+    },
     "dien-thoai-giao-dien": {
       "commandName": "Project",
       "dotnetRunMessages": true,
       "launchBrowser": false,
       "applicationUrl": "http://0.0.0.0:5176",
       "environmentVariables": {
-        "ASPNETCORE_ENVIRONMENT": "Development",
-        "ConnectionStrings__KetNoiMacDinh": "Server=(localdb)\\MSSQLLocalDB;Database=ThuMuaKhachSan_KiemThu;Trusted_Connection=True;TrustServerCertificate=True"
+        "ASPNETCORE_ENVIRONMENT": "Development"
       }
     },
     "kiemthu": {
@@ -25,8 +34,7 @@
       "launchBrowser": true,
       "applicationUrl": "http://localhost:5176",
       "environmentVariables": {
-        "ASPNETCORE_ENVIRONMENT": "Development",
-        "ConnectionStrings__KetNoiMacDinh": "Server=(localdb)\\MSSQLLocalDB;Database=ThuMuaKhachSan_KiemThu;Trusted_Connection=True;MultipleActiveResultSets=true;TrustServerCertificate=True"
+        "ASPNETCORE_ENVIRONMENT": "Development"
       }
     },
     "http": {
@@ -61,7 +69,6 @@
       "applicationUrl": "http://localhost:5188",
       "environmentVariables": {
         "ASPNETCORE_ENVIRONMENT": "Development",
-        "ConnectionStrings__KetNoiMacDinh": "Server=localhost;Database=ThuMuaVatTuKhachSan_KiemThu_TienQuy_20261217;Integrated Security=True;Encrypt=True;TrustServerCertificate=True;MultipleActiveResultSets=False",
         "Passkey__Origins__0": "http://localhost:5188"
       }
     }

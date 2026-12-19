@@ -1,0 +1,127 @@
+@{ var trangDangNhap = ViewData["TrangDangNhap"] is true; }
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Tiên Quý</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/DAChuyenNganh.Goc.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/interface.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/hospitality.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/tienquy.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/tienquy-refined.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/tienquy-type.css" asp-append-version="true" />
+</head>
+<body class="@(trangDangNhap ? "login-page" : null)">
+    <div class="app-shell">
+        <aside class="sidebar">
+            <a class="brand" asp-controller="TrangChu" asp-action="DanhSach">
+                <svg class="arch-mark" width="38" height="42" viewBox="0 0 38 42" aria-hidden="true"><path d="M3 39V19a16 16 0 0 1 32 0v20M9 39V19a10 10 0 0 1 20 0v20M0 39h38" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="brand-title">Tiên Quý<small>Thu mua vật tư</small></span>
+            </a>
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <div class="nav-caption">Không gian làm việc</div>
+                <nav class="side-nav">
+                    <a asp-controller="TrangChu" asp-action="DanhSach"><span>◫</span> Tổng quan</a>
+                    @if (User.IsInRole(DAChuyenNganh.Goc.Data.VaiTroHeThong.QuanTriVien) ||
+                         User.IsInRole(DAChuyenNganh.Goc.Data.VaiTroHeThong.NhanVienThuMua))
+                    {
+                        <a asp-controller="VatTu" asp-action="DanhSach"><span>▤</span> Danh mục vật tư</a>
+                        <a asp-controller="DanhMucVatTu" asp-action="DanhSach"><span>▥</span> Nhóm vật tư</a>
+                        <a asp-controller="NhaCungCap" asp-action="DanhSach"><span>⌂</span> Nhà cung cấp</a>
+                    }
+                    @if (User.IsInRole(DAChuyenNganh.Goc.Data.VaiTroHeThong.QuanTriVien) ||
+                         User.IsInRole(DAChuyenNganh.Goc.Data.VaiTroHeThong.NhanVienBoPhan) ||
+                         User.IsInRole(DAChuyenNganh.Goc.Data.VaiTroHeThong.NguoiPheDuyet) ||
+                         User.IsInRole(DAChuyenNganh.Goc.Data.VaiTroHeThong.NhanVienThuMua))
+                    {
+                        <a asp-controller="YeuCauMua" asp-action="DanhSach"><span>☷</span> Yêu cầu mua</a>
+                    }
+                    @if (User.IsInRole(DAChuyenNganh.Goc.Data.VaiTroHeThong.QuanTriVien) ||
+                         User.IsInRole(DAChuyenNganh.Goc.Data.VaiTroHeThong.NguoiPheDuyet))
+                    {
+                        <a asp-controller="PheDuyetYeuCau" asp-action="DanhSach"><span>✓</span> Phê duyệt yêu cầu</a>
+                    }
+                    @if (User.IsInRole(DAChuyenNganh.Goc.Data.VaiTroHeThong.QuanTriVien) ||
+                         User.IsInRole(DAChuyenNganh.Goc.Data.VaiTroHeThong.NhanVienThuMua) ||
+                         User.IsInRole(DAChuyenNganh.Goc.Data.VaiTroHeThong.NguoiPheDuyet) ||
+                         User.IsInRole(DAChuyenNganh.Goc.Data.VaiTroHeThong.NhanVienKho) ||
+                         User.IsInRole(DAChuyenNganh.Goc.Data.VaiTroHeThong.KeToan))
+                    {
+                        <a asp-controller="DonDatHang" asp-action="DanhSach"><span>▣</span> Đơn đặt hàng</a>
+                    }
+                    @if (User.IsInRole(DAChuyenNganh.Goc.Data.VaiTroHeThong.QuanTriVien) ||
+                         User.IsInRole(DAChuyenNganh.Goc.Data.VaiTroHeThong.NguoiPheDuyet))
+                    {
+                        <a asp-controller="PheDuyetDonHang" asp-action="DanhSach"><span>✓</span> Phê duyệt đơn hàng</a>
+                    }
+                    @if (User.IsInRole(DAChuyenNganh.Goc.Data.VaiTroHeThong.QuanTriVien) ||
+                         User.IsInRole(DAChuyenNganh.Goc.Data.VaiTroHeThong.NhanVienKho) ||
+                         User.IsInRole(DAChuyenNganh.Goc.Data.VaiTroHeThong.KeToan))
+                    {
+                        <a asp-controller="NhapHang" asp-action="DanhSach"><span>⇩</span> Tiếp nhận vật tư</a>
+                    }
+                    @if (User.IsInRole(DAChuyenNganh.Goc.Data.VaiTroHeThong.QuanTriVien) ||
+                         User.IsInRole(DAChuyenNganh.Goc.Data.VaiTroHeThong.KeToan))
+                    {
+                        <a asp-controller="HoaDonMuaHang" asp-action="DanhSach"><span>▧</span> Hóa đơn mua hàng</a>
+                        <a asp-controller="DoiChieuChungTu" asp-action="DanhSach"><span>⇄</span> Đối chiếu chứng từ</a>
+                        <a asp-controller="CongNo" asp-action="DanhSach"><span>◷</span> Công nợ phải trả</a>
+                        <a asp-controller="ThanhToan" asp-action="DanhSach"><span>₫</span> Thanh toán</a>
+                    }
+                    @if (User.IsInRole(DAChuyenNganh.Goc.Data.VaiTroHeThong.QuanLyKhachSan))
+                    {
+                        <a asp-controller="CongNo" asp-action="DanhSach"><span>◷</span> Công nợ phải trả</a>
+                    }
+                    @if (User.IsInRole(DAChuyenNganh.Goc.Data.VaiTroHeThong.QuanTriVien) ||
+                         User.IsInRole(DAChuyenNganh.Goc.Data.VaiTroHeThong.KeToan) ||
+                         User.IsInRole(DAChuyenNganh.Goc.Data.VaiTroHeThong.QuanLyKhachSan))
+                    {
+                        <a asp-controller="BaoCao" asp-action="DanhSach"><span>▥</span> Báo cáo</a>
+                    }
+                    @if (User.IsInRole(DAChuyenNganh.Goc.Data.VaiTroHeThong.QuanTriVien))
+                    {
+                        <a asp-controller="BoPhan" asp-action="DanhSach"><span>▧</span> Bộ phận</a>
+                        <a asp-controller="TaiKhoan" asp-action="QuanLy"><span>⚙</span> Tài khoản</a>
+                    }
+                </nav>
+            }
+            <div class="sidebar-bottom">
+                <span>Hệ thống nội bộ</span>
+                <small>Quản lý quy trình thu mua</small>
+            </div>
+        </aside>
+        <div class="main-shell">
+            <header class="topbar">
+                <div class="topbar-context"><button type="button" class="nav-toggle" aria-label="Mở menu" aria-expanded="false">☰</button><div><span class="topbar-title">Tiên Quý · Thu mua vật tư</span><strong>@ViewData["Title"]</strong></div></div>
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <div class="user-menu">
+                        <span class="user-avatar">@(User.Identity.Name?.Substring(0, 1).ToUpperInvariant() ?? "U")</span>
+                        <span class="user-email">@User.Identity.Name</span>
+                        <form asp-controller="TaiKhoan" asp-action="DangXuat" method="post">
+                            <button class="btn btn-sm btn-outline-secondary" type="submit">Đăng xuất</button>
+                        </form>
+                    </div>
+                }
+                else if (!trangDangNhap)
+                {
+                    <a asp-controller="TaiKhoan" asp-action="DangNhap" class="btn btn-sm btn-primary">Đăng nhập</a>
+                }
+            </header>
+            <main class="main-content">
+                @RenderBody()
+                <partial name="_PhanTrang" />
+            </main>
+            <footer class="footer">Tiên Quý · Thu mua vật tư</footer>
+        </div>
+    </div>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/tienquy.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

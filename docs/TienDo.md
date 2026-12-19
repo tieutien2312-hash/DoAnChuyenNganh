@@ -1,5 +1,7 @@
 # Tiến độ bản Tiên Quý — 17/12/2026
 
+> 19/12/2026: đã xóa 64 database do phiên làm việc tạo theo yêu cầu, giữ ThuMuaVatTuKhachSan; sửa tương thích schema gốc, bỏ kết nối demo bị ép và bỏ khởi tạo dữ liệu lúc chạy. Các mốc dưới đây là lịch sử.
+
 **Bàn giao Git ngày 18/12/2026:** người dùng đã yêu cầu commit và đẩy code hiện tại lên nhánh `Abu-dev`. Những dòng “không push/chưa push” bên dưới ghi lại phạm vi được yêu cầu tại thời điểm chốt cục bộ ngày 17/12, không phải hạn chế cho yêu cầu mới.
 
 **Cập nhật mới hơn:** người dùng đã yêu cầu tinh chỉnh giao diện sau bàn giao. CSS và ba tệp Razor được sửa; build 0 lỗi/0 cảnh báo, 22/22 ca mở trang/đăng nhập đạt. Bản chốt giao diện cũ đã lưu riêng. Các kết luận “không sửa Razor sau 153” bên dưới mô tả mốc bàn giao trước yêu cầu mới, không mô tả source giao diện hiện tại. Xem `GiaoDienMoi.md`.

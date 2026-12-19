@@ -62,6 +62,7 @@ public class WebFixture : IAsyncLifetime
     public virtual UngDungKiemThu App {get;}=new();
     public async Task InitializeAsync()
     {
+        ChoPhepSqlTests.KiemTra();
         using var scope=App.Services.CreateScope();
         var db=scope.ServiceProvider.GetRequiredService<QuanLyThuMuaDbContext>();
         if(db.Database.GetDbConnection().Database!=App.DatabaseName || !App.DatabaseName.StartsWith("ThuMuaVatTuKhachSan_Test_KiemThu_")) throw new InvalidOperationException("Sai CSDL thử, không chạy migration.");

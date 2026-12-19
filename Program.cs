@@ -9,8 +9,19 @@ using Microsoft.AspNetCore.RateLimiting;
 using Fido2NetLib;
 
 var builder = WebApplication.CreateBuilder(args);
+var laKiemThu=builder.Environment.EnvironmentName.StartsWith("Testing",StringComparison.Ordinal);
+if(!laKiemThu)builder.Configuration.AddJsonFile("appsettings.Local.json",optional:true,reloadOnChange:false).AddEnvironmentVariables().AddCommandLine(args);
+var cheDoCauHinh=builder.Configuration["CoSoDuLieu:CheDo"];
+if(builder.Environment.IsEnvironment("TestingGoc")||(laKiemThu&&cheDoCauHinh=="Goc"))
+{await DAChuyenNganh.Goc.UngDungGoc.ChayAsync(builder,new("kiem-thu","DB GUID riêng","Goc","Kiểm thử mô hình gốc",6));return;}
+if(!laKiemThu&&!builder.Configuration.GetValue<bool>("tao-du-lieu-kiem-thu"))
+{
+    var ketNoi=await KiemTraKetNoi.DocAsync(builder.Configuration.GetConnectionString("KetNoiMacDinh"));
+    if(ketNoi.LaGoc&&cheDoCauHinh!="MoRong"){await DAChuyenNganh.Goc.UngDungGoc.ChayAsync(builder,ketNoi);return;}
+    if(!ketNoi.LaMoRong){await KiemTraKetNoi.HienHuongDanAsync(builder,ketNoi);return;}
+}
 
-builder.Services.AddControllersWithViews(options=>options.Filters.Add<BoLocLoi>());
+builder.Services.AddControllersWithViews(options=>options.Filters.Add<BoLocLoi>()).ConfigureApplicationPartManager(manager=>manager.FeatureProviders.Add(new DAChuyenNganh.Goc.LocControllerMoRong()));
 builder.Services.AddScoped<BaoCaoService>();
 builder.Services.AddScoped<DieuHanhService>();
 builder.Services.AddScoped<NhapHangService>();
@@ -107,8 +118,7 @@ if (!app.Environment.IsEnvironment("Testing"))
         Console.WriteLine("Đã tạo dữ liệu kiểm thử. Xem hướng dẫn và kịch bản tại README.md và docs/Demo.md.");
         return;
     }
-    await KhoiTaoDuLieu.TaoVaiTroAsync(quanLyVaiTro);
-    await KhoiTaoDuLieu.TaoQuanTriNeuCauHinhAsync(quanLyNguoiDung, app.Configuration);
+    // Khởi động bình thường không tự ghi vai trò/admin vào database đang có.
 }
 
 if (!app.Environment.IsDevelopment())

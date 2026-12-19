@@ -1,0 +1,69 @@
+@model DAChuyenNganh.Goc.Models.ViewModels.ChiTietDonDatHangViewModel
+@{
+    ViewData["Title"] = "Chi tiết đơn đặt hàng";
+    var tenTrangThai = Model.DonDatHang.TrangThai switch
+    {
+        "ChoPheDuyet" => "Chờ phê duyệt",
+        "DaPheDuyet" => "Đã phê duyệt",
+        "TuChoi" => "Từ chối",
+        "DaGiaoMotPhan" => "Đã giao một phần",
+        "DaGiaoDu" => "Đã giao đủ",
+        _ => Model.DonDatHang.TrangThai
+    };
+}
+<div class="page-heading">
+    <div><p class="eyebrow">CHỨNG TỪ MUA HÀNG</p><h1>@Model.DonDatHang.SoDonDatHang</h1></div>
+    <span class="badge text-bg-light fs-6">@tenTrangThai</span>
+</div>
+@if (TempData["ThongBao"] is string thongBao)
+{
+    <div class="alert alert-success" role="status">@thongBao</div>
+}
+<section class="content-card mb-3">
+    <dl class="row mb-0">
+        <dt class="col-sm-3">Yêu cầu mua</dt><dd class="col-sm-9">@Model.DonDatHang.YeuCauMua?.SoYeuCau</dd>
+        <dt class="col-sm-3">Nhà cung cấp</dt><dd class="col-sm-9">@Model.DonDatHang.NhaCungCap?.TenNhaCungCap</dd>
+        <dt class="col-sm-3">Ngày lập</dt><dd class="col-sm-9">@Model.DonDatHang.NgayLap.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</dd>
+    </dl>
+</section>
+<section class="content-card">
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead><tr><th>Vật tư</th><th class="text-end">Đặt mua</th><th class="text-end">Đã nhận</th><th class="text-end">Còn thiếu</th><th class="text-end">Đơn giá</th><th class="text-end">Thành tiền</th></tr></thead>
+            <tbody>
+            @foreach (var dong in Model.DonDatHang.ChiTiet)
+            {
+                var daNhan = Model.SoLuongDaNhanTheoDong.GetValueOrDefault(dong.Id);
+                <tr>
+                    <td>@dong.VatTu?.TenVatTu <small class="text-secondary">(@dong.VatTu?.DonViTinh)</small></td>
+                    <td class="text-end">@dong.SoLuong.ToString("N3")</td>
+                    <td class="text-end">@daNhan.ToString("N3")</td>
+                    <td class="text-end">@Math.Max(0, dong.SoLuong - daNhan).ToString("N3")</td>
+                    <td class="text-end">@dong.DonGia.ToString("N0") ₫</td>
+                    <td class="text-end">@((dong.SoLuong * dong.DonGia).ToString("N0")) ₫</td>
+                </tr>
+            }
+            </tbody>
+            <tfoot><tr><th colspan="5" class="text-end">Tổng đơn</th><th class="text-end">@Model.DonDatHang.TongTien.ToString("N0") ₫</th></tr></tfoot>
+        </table>
+    </div>
+    <div class="d-flex gap-2">
+        @if (User.IsInRole(DAChuyenNganh.Goc.Data.VaiTroHeThong.NhanVienKho) ||
+             User.IsInRole(DAChuyenNganh.Goc.Data.VaiTroHeThong.QuanTriVien))
+        {
+            @if (Model.DonDatHang.TrangThai is "DaPheDuyet" or "DaGiaoMotPhan")
+            {
+                <a asp-controller="NhapHang" asp-action="ThemMoi" asp-route-donDatHangId="@Model.DonDatHang.Id" class="btn btn-primary">Ghi nhận nhập hàng</a>
+            }
+        }
+        @if (User.IsInRole(DAChuyenNganh.Goc.Data.VaiTroHeThong.KeToan) ||
+             User.IsInRole(DAChuyenNganh.Goc.Data.VaiTroHeThong.QuanTriVien))
+        {
+            @if (Model.DonDatHang.TrangThai is "DaPheDuyet" or "DaGiaoMotPhan" or "DaGiaoDu")
+            {
+                <a asp-controller="HoaDonMuaHang" asp-action="ThemMoi" asp-route-donDatHangId="@Model.DonDatHang.Id" class="btn btn-outline-primary">Ghi nhận hóa đơn</a>
+            }
+        }
+        <a asp-action="DanhSach" class="btn btn-light">Quay lại</a>
+    </div>
+</section>

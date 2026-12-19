@@ -1,0 +1,72 @@
+@model DAChuyenNganh.Goc.Models.ViewModels.BaoGiaFormViewModel
+@{
+    ViewData["Title"] = "Ghi nhận báo giá";
+}
+<div class="page-heading"><div><p class="eyebrow">LỰA CHỌN NHÀ CUNG CẤP</p><h1>Ghi nhận báo giá</h1><p class="text-secondary mb-0">Yêu cầu @Model.SoYeuCau</p></div></div>
+<form asp-action="ThemMoi" method="post">
+    <input asp-for="YeuCauMuaId" type="hidden" />
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+    <section class="content-card mb-3">
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label asp-for="NhaCungCapId" class="form-label">Nhà cung cấp</label>
+                <select asp-for="NhaCungCapId" asp-items="Model.NhaCungCap" class="form-select"><option value="">-- Chọn nhà cung cấp --</option></select>
+                <span asp-validation-for="NhaCungCapId" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="SoBaoGia" class="form-label">Số báo giá của nhà cung cấp</label>
+                <input asp-for="SoBaoGia" class="form-control" />
+                <span asp-validation-for="SoBaoGia" class="text-danger"></span>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="NgayBaoGia" class="form-label">Ngày báo giá</label>
+                <input asp-for="NgayBaoGia" asp-format="{0:yyyy-MM-dd}" type="date" class="form-control" />
+                <span asp-validation-for="NgayBaoGia" class="text-danger"></span>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="NgayHetHan" class="form-label">Ngày hết hạn</label>
+                <input asp-for="NgayHetHan" asp-format="{0:yyyy-MM-dd}" type="date" class="form-control" />
+                <span asp-validation-for="NgayHetHan" class="text-danger"></span>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="ThoiGianGiaoHangNgay" class="form-label">Thời gian giao (ngày)</label>
+                <input asp-for="ThoiGianGiaoHangNgay" type="number" min="0" class="form-control" />
+                <span asp-validation-for="ThoiGianGiaoHangNgay" class="text-danger"></span>
+            </div>
+        </div>
+    </section>
+    <section class="content-card">
+        <h2 class="h5 mb-3">Đơn giá theo yêu cầu</h2>
+        <div asp-validation-for="ChiTiet" class="text-danger mb-2"></div>
+        <div class="table-responsive">
+            <table class="table align-middle">
+                <thead><tr><th>Vật tư</th><th>Số lượng yêu cầu</th><th>Đơn giá (₫)</th></tr></thead>
+                <tbody>
+                @for (var chiSo = 0; chiSo < Model.ChiTiet.Count; chiSo++)
+                {
+                    <tr>
+                        <td>
+                            @Model.ChiTiet[chiSo].TenVatTu
+                            <input type="hidden" name="ChiTiet[@chiSo].VatTuId" value="@Model.ChiTiet[chiSo].VatTuId" />
+                            <input type="hidden" name="ChiTiet[@chiSo].TenVatTu" value="@Model.ChiTiet[chiSo].TenVatTu" />
+                        </td>
+                        <td>
+                            @Model.ChiTiet[chiSo].SoLuong.ToString("N3")
+                            <input type="hidden" name="ChiTiet[@chiSo].SoLuong" value="@Model.ChiTiet[chiSo].SoLuong" />
+                        </td>
+                        <td>
+                            <input name="ChiTiet[@chiSo].DonGia" value="@Model.ChiTiet[chiSo].DonGia" type="number" min="0" step="0.01" class="form-control" required />
+                            <span class="text-danger">@Html.ValidationMessage($"ChiTiet[{chiSo}].DonGia")</span>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+        <div class="d-flex gap-2 mt-3">
+            <button type="submit" class="btn btn-primary">Lưu báo giá</button>
+            <a asp-action="DanhSach" asp-route-yeuCauMuaId="@Model.YeuCauMuaId" class="btn btn-light">Hủy</a>
+        </div>
+    </section>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

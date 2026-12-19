@@ -1,0 +1,75 @@
+@model DAChuyenNganh.Goc.Models.ViewModels.DanhSachVatTuViewModel
+@{
+    ViewData["Title"] = "Danh mục vật tư";
+}
+
+<div class="page-heading">
+    <div><p class="eyebrow">DỮ LIỆU DANH MỤC</p><h1>Danh sách vật tư</h1></div>
+    <div class="d-flex gap-2">
+        <a asp-controller="DanhMucVatTu" asp-action="DanhSach" class="btn btn-outline-primary">Nhóm vật tư</a>
+        <a asp-action="ThemMoi" class="btn btn-primary">Thêm vật tư</a>
+    </div>
+</div>
+@if (TempData["ThongBao"] is string thongBao)
+{
+    <div class="alert alert-success" role="status">@thongBao</div>
+}
+<section class="content-card">
+    <form method="get" class="row g-2 align-items-end mb-4">
+        <div class="col-md-5">
+            <label for="timKiem" class="form-label">Tìm theo mã hoặc tên</label>
+            <input id="timKiem" name="timKiem" value="@Model.TimKiem" class="form-control" />
+        </div>
+        <div class="col-md-4">
+            <label for="danhMucVatTuId" class="form-label">Nhóm vật tư</label>
+            <select id="danhMucVatTuId" name="danhMucVatTuId" asp-items="Model.DanhMuc" class="form-select">
+                <option value="">Tất cả nhóm</option>
+            </select>
+        </div>
+        <div class="col-md-3 d-flex gap-2">
+            <button type="submit" class="btn btn-outline-primary">Tìm kiếm</button>
+            <a asp-action="DanhSach" class="btn btn-light">Xóa lọc</a>
+        </div>
+    </form>
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead><tr><th>Mã vật tư</th><th>Tên vật tư</th><th>Nhóm</th><th>Đơn vị tính</th><th></th></tr></thead>
+            <tbody>
+            @if (Model.VatTu.Count == 0)
+            {
+                <tr><td colspan="5" class="py-4 text-center text-secondary">Chưa có vật tư phù hợp.</td></tr>
+            }
+            @foreach (var vatTu in Model.VatTu)
+            {
+                <tr>
+                    <td class="fw-semibold">@vatTu.MaVatTu</td>
+                    <td>@vatTu.TenVatTu</td>
+                    <td>@vatTu.DanhMucVatTu?.TenDanhMuc</td>
+                    <td>@vatTu.DonViTinh</td>
+                    <td class="text-end">
+                        <a asp-action="ChinhSua" asp-route-id="@vatTu.Id" class="btn btn-sm btn-outline-primary">Sửa</a>
+                        <form asp-action="NgungHoatDong" asp-route-id="@vatTu.Id" method="post" class="d-inline"
+                              onsubmit="return confirm('Ngừng sử dụng vật tư này?');">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">Ngừng</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+    @if (Model.TongSoTrang > 1)
+    {
+        <nav aria-label="Phân trang vật tư">
+            <ul class="pagination pagination-sm mb-0">
+                @for (var trang = 1; trang <= Model.TongSoTrang; trang++)
+                {
+                    <li class="page-item @(trang == Model.Trang ? "active" : "")">
+                        <a class="page-link" asp-action="DanhSach" asp-route-trang="@trang"
+                           asp-route-timKiem="@Model.TimKiem" asp-route-danhMucVatTuId="@Model.DanhMucVatTuId">@trang</a>
+                    </li>
+                }
+            </ul>
+        </nav>
+    }
+</section>

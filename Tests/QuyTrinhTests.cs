@@ -6,7 +6,7 @@ namespace ThuMua.Tests;
 
 public partial class ChucNangTests
 {
-    [Fact] public async Task FR06_den_FR21_quy_trinh_xuyen_suot_bay_vai_tro_va_cac_khoa_ngoai()
+    [SqlFact] public async Task FR06_den_FR21_quy_trinh_xuyen_suot_bay_vai_tro_va_cac_khoa_ngoai()
     {
         var marker="E2E-"+Guid.NewGuid().ToString("N")[..10];
         var department=await f.Db(db=>db.BoPhan.Select(x=>x.Id).FirstAsync());

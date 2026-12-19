@@ -1,5 +1,7 @@
 # Thiết kế triển khai Tiên Quý
 
+> Tài liệu dưới đây mô tả mô hình mở rộng. Bản tương thích database gốc hiện dùng namespace Goc và ánh xạ từ master, không áp dụng các cột/bảng mới vào DB nhóm. Xem [mô tả hiện hành](KhacPhucDatabaseGoc.md).
+
 Bản 17/12/2026 mở rộng ứng dụng .NET 8 hiện có. Cấu trúc và tên bảng dưới đây lấy từ DbContext, migrations và SQL thử; không dùng schema `Tuan4` của bản .NET 10 làm mô hình hiện hành.
 
 ## Kiến trúc và trách nhiệm

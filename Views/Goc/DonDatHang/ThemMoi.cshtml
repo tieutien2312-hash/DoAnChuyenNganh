@@ -1,0 +1,24 @@
+@model DAChuyenNganh.Goc.Models.ViewModels.DonDatHangFormViewModel
+@{
+    ViewData["Title"] = "Lập đơn đặt hàng";
+}
+<div class="page-heading"><div><p class="eyebrow">QUY TRÌNH MUA HÀNG</p><h1>Lập đơn đặt hàng</h1><p class="text-secondary mb-0">Yêu cầu @Model.SoYeuCau</p></div></div>
+<div class="content-card">
+    <p>Đơn hàng sẽ lấy vật tư, số lượng và đơn giá từ báo giá đã được lựa chọn; tổng tiền được tính phía máy chủ.</p>
+    <form asp-action="ThemMoi" method="post">
+        <input asp-for="YeuCauMuaId" type="hidden" />
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+        <div class="mb-3">
+            <label asp-for="BaoGiaId" class="form-label">Báo giá được lựa chọn</label>
+            <select asp-for="BaoGiaId" asp-items="Model.BaoGia" class="form-select"><option value="">-- Chọn báo giá --</option></select>
+            <span asp-validation-for="BaoGiaId" class="text-danger"></span>
+        </div>
+        @if (Model.BaoGia.Count == 0)
+        {
+            <div class="alert alert-warning">Chưa có báo giá nào được lựa chọn. Hãy quay lại so sánh báo giá trước.</div>
+        }
+        <button type="submit" class="btn btn-primary" disabled="@(Model.BaoGia.Count == 0)">Tạo và gửi phê duyệt</button>
+        <a asp-controller="BaoGia" asp-action="DanhSach" asp-route-yeuCauMuaId="@Model.YeuCauMuaId" class="btn btn-light">Quay lại</a>
+    </form>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

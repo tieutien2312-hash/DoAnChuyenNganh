@@ -1,0 +1,47 @@
+@model DAChuyenNganh.Goc.Models.ViewModels.DanhSachDonDatHangViewModel
+@{
+    ViewData["Title"] = "Đơn đặt hàng";
+}
+<div class="page-heading"><div><p class="eyebrow">QUY TRÌNH MUA HÀNG</p><h1>Đơn đặt hàng</h1></div></div>
+@if (TempData["ThongBao"] is string thongBao)
+{
+    <div class="alert alert-success" role="status">@thongBao</div>
+}
+@if (TempData["Loi"] is string loi)
+{
+    <div class="alert alert-danger" role="alert">@loi</div>
+}
+<section class="content-card">
+    <div class="table-responsive">
+        <table class="table align-middle mb-0">
+            <thead><tr><th>Số đơn</th><th>Số yêu cầu</th><th>Nhà cung cấp</th><th>Ngày lập</th><th class="text-end">Tổng tiền</th><th>Trạng thái</th><th></th></tr></thead>
+            <tbody>
+            @if (Model.DonDatHang.Count == 0)
+            {
+                <tr><td colspan="7" class="py-4 text-center text-secondary">Chưa có đơn đặt hàng.</td></tr>
+            }
+            @foreach (var don in Model.DonDatHang)
+            {
+                var tenTrangThai = don.TrangThai switch
+                {
+                    "ChoPheDuyet" => "Chờ phê duyệt",
+                    "DaPheDuyet" => "Đã phê duyệt",
+                    "TuChoi" => "Từ chối",
+                    "DaGiaoMotPhan" => "Đã giao một phần",
+                    "DaGiaoDu" => "Đã giao đủ",
+                    _ => don.TrangThai
+                };
+                <tr>
+                    <td class="fw-semibold">@don.SoDonDatHang</td>
+                    <td>@don.YeuCauMua?.SoYeuCau</td>
+                    <td>@don.NhaCungCap?.TenNhaCungCap</td>
+                    <td>@don.NgayLap.ToLocalTime().ToString("dd/MM/yyyy")</td>
+                    <td class="text-end">@don.TongTien.ToString("N0") ₫</td>
+                    <td><span class="badge text-bg-light">@tenTrangThai</span></td>
+                    <td class="text-end"><a asp-action="ChiTiet" asp-route-id="@don.Id" class="btn btn-sm btn-outline-primary">Chi tiết</a></td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</section>

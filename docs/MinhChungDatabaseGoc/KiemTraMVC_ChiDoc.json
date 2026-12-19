@@ -1,0 +1,127 @@
+{
+  "Database": "ThuMuaVatTuKhachSan",
+  "Before": "53:6:2:0:0",
+  "After": "53:6:2:0:0",
+  "SoTrang": 23,
+  "SoLenhSELECT": 69,
+  "CoChanLenhGhi": true,
+  "AnhXaCotKhop": true,
+  "Routes": [
+    {
+      "Role": "QuanTriVien",
+      "Route": "/TrangChu/DanhSach",
+      "Status": 200
+    },
+    {
+      "Role": "NhanVienBoPhan",
+      "Route": "/TrangChu/DanhSach",
+      "Status": 200
+    },
+    {
+      "Role": "NguoiPheDuyet",
+      "Route": "/TrangChu/DanhSach",
+      "Status": 200
+    },
+    {
+      "Role": "NhanVienThuMua",
+      "Route": "/TrangChu/DanhSach",
+      "Status": 200
+    },
+    {
+      "Role": "NhanVienKho",
+      "Route": "/TrangChu/DanhSach",
+      "Status": 200
+    },
+    {
+      "Role": "KeToan",
+      "Route": "/TrangChu/DanhSach",
+      "Status": 200
+    },
+    {
+      "Role": "QuanLyKhachSan",
+      "Route": "/TrangChu/DanhSach",
+      "Status": 200
+    },
+    {
+      "Role": "QuanTriVien",
+      "Route": "/TaiKhoan/QuanLy",
+      "Status": 200
+    },
+    {
+      "Role": "QuanTriVien",
+      "Route": "/BoPhan",
+      "Status": 200
+    },
+    {
+      "Role": "NhanVienThuMua",
+      "Route": "/VatTu",
+      "Status": 200
+    },
+    {
+      "Role": "NhanVienThuMua",
+      "Route": "/DanhMucVatTu",
+      "Status": 200
+    },
+    {
+      "Role": "NhanVienThuMua",
+      "Route": "/NhaCungCap",
+      "Status": 200
+    },
+    {
+      "Role": "NhanVienBoPhan",
+      "Route": "/YeuCauMua",
+      "Status": 200
+    },
+    {
+      "Role": "NhanVienBoPhan",
+      "Route": "/YeuCauMua/ThemMoi",
+      "Status": 200
+    },
+    {
+      "Role": "NhanVienThuMua",
+      "Route": "/DonDatHang",
+      "Status": 200
+    },
+    {
+      "Role": "NguoiPheDuyet",
+      "Route": "/PheDuyetYeuCau",
+      "Status": 200
+    },
+    {
+      "Role": "NguoiPheDuyet",
+      "Route": "/PheDuyetDonHang",
+      "Status": 200
+    },
+    {
+      "Role": "NhanVienKho",
+      "Route": "/NhapHang",
+      "Status": 200
+    },
+    {
+      "Role": "KeToan",
+      "Route": "/HoaDonMuaHang",
+      "Status": 200
+    },
+    {
+      "Role": "KeToan",
+      "Route": "/DoiChieuChungTu",
+      "Status": 200
+    },
+    {
+      "Role": "KeToan",
+      "Route": "/CongNo",
+      "Status": 200
+    },
+    {
+      "Role": "KeToan",
+      "Route": "/ThanhToan",
+      "Status": 200
+    },
+    {
+      "Role": "QuanLyKhachSan",
+      "Route": "/BaoCao",
+      "Status": 200
+    }
+  ],
+  "LuuY": "Ch\u1EC9 GET v\u1EDBi t\u00E1c nh\u00E2n gi\u1EA3 l\u1EADp trong TestServer; kh\u00F4ng ki\u1EC3m \u0111\u0103ng nh\u1EADp m\u1EADt kh\u1EA9u hay thao t\u00E1c ghi th\u1EADt."
+}

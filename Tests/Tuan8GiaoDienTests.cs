@@ -9,7 +9,7 @@ using Xunit;
 namespace ThuMua.Tests;
 public partial class Tuan8Tests
 {
-    [Fact] public async Task T06_sua_hoa_don_sai_giu_lich_su_chot_no_thi_khoa_sua_huy()
+    [SqlFact] public async Task T06_sua_hoa_don_sai_giu_lich_su_chot_no_thi_khoa_sua_huy()
     {
         var d=await Don();await Nhan(d,18);var h=await HoaDon(d,20);Assert.False(await DoiChieu(h));var p=await f.Login("ketoan");
         var hd=await f.Db(db=>db.HoaDonMuaHang.SingleAsync(x=>x.Id==h));
@@ -21,7 +21,7 @@ public partial class Tuan8Tests
         Assert.Equal(HttpStatusCode.Conflict,(await p.Form("/HoaDonMuaHang/Huy/"+h,new(){["lyDo"]="Không được hủy hóa đơn có nợ",["phienBan"]=Convert.ToBase64String(hd.RowVersion)})).StatusCode);
         Assert.Equal(2,await f.Db(db=>db.KetQuaDoiChieu.CountAsync(x=>x.HoaDonMuaHangId==h)));
     }
-    [Fact] public async Task T06_thay_the_hoa_don_sai_giu_tham_chieu_goc()
+    [SqlFact] public async Task T06_thay_the_hoa_don_sai_giu_tham_chieu_goc()
     {
         var d=await Don();await Nhan(d,20);var h=await HoaDon(d,20,110000);Assert.False(await DoiChieu(h));var p=await f.Login("ketoan");var so=QuyUoc.So("T8THAY");
         var data=new Dictionary<string,string>{["HoaDonGocId"]=h.ToString(),["DonDatHangId"]=d.Id.ToString(),["SoHoaDon"]=so,["NgayHoaDon"]=QuyUoc.HomNay.ToString("yyyy-MM-dd"),["HanThanhToan"]=QuyUoc.HomNay.AddDays(30).ToString("yyyy-MM-dd"),["TongTienKeKhai"]="2000000",["ChiTiet[0].ChiTietDonDatHangId"]=d.ChiTiet.First().Id.ToString(),["ChiTiet[0].SoLuong"]="20",["ChiTiet[0].DonGia"]="100000"};
@@ -29,7 +29,7 @@ public partial class Tuan8Tests
         Assert.Equal("Huy",await f.Db(db=>db.HoaDonMuaHang.Where(x=>x.Id==h).Select(x=>x.TrangThai).SingleAsync()));
         var id=await f.Db(db=>db.HoaDonMuaHang.Where(x=>x.SoHoaDon==so&&x.HoaDonGocId==h).Select(x=>x.Id).SingleAsync());Assert.True(await DoiChieu(id));Assert.False(await f.Db(db=>db.CongNoPhaiTra.AnyAsync(x=>x.HoaDonMuaHangId==h)));
     }
-    [Fact] public async Task T04_don_tu_choi_sua_phien_ban_cung_ID_va_gui_lai_tu_dau()
+    [SqlFact] public async Task T04_don_tu_choi_sua_phien_ban_cung_ID_va_gui_lai_tu_dau()
     {
         var d=await Don();await f.Db(async db=>{var row=await db.DonDatHang.SingleAsync(x=>x.Id==d.Id);row.TrangThai="TuChoi";db.LichSuPheDuyetDonHang.Add(new(){DonDatHangId=d.Id,NguoiThucHienId="kt-pheduyet",HanhDong="TuChoi",LyDo="Cần xem lại ngày giao"});return await db.SaveChangesAsync();});
         var p=await f.Login("thumua");Assert.Equal(HttpStatusCode.Conflict,(await p.Form("/DonDatHang/GuiDuyet/"+d.Id)).StatusCode);
@@ -40,19 +40,19 @@ public partial class Tuan8Tests
         Assert.True(await f.Db(db=>db.DonDatHang.AnyAsync(x=>x.Id==d.Id&&x.PhienBanNoiDung==2&&x.TrangThai=="ChoPheDuyet")));
         Assert.True(await f.Db(db=>db.LichSuPheDuyetDonHang.AnyAsync(x=>x.DonDatHangId==d.Id&&x.HanhDong=="TuChoi")));
     }
-    [Fact] public async Task T09_quan_ly_chi_doc_khong_tu_ghi_no_thanh_toan()
+    [SqlFact] public async Task T09_quan_ly_chi_doc_khong_tu_ghi_no_thanh_toan()
     {
         var d=await Don();await Nhan(d,20);var h=await HoaDon(d,20);var p=await f.Login("quanly");
         Assert.Equal(HttpStatusCode.OK,(await p.Client.GetAsync("/DoiChieuChungTu/XemTruoc/"+h)).StatusCode);
         foreach(var url in new[]{"/DoiChieuChungTu/DoiChieu/"+h,"/HoaDonMuaHang/Huy/"+h,"/ThanhToan/GhiNhan"}){var r=await p.Form(url);Assert.Equal(HttpStatusCode.Redirect,r.StatusCode);Assert.Contains("TuChoi",r.Headers.Location!.ToString());}
         Assert.False(await f.Db(db=>db.CongNoPhaiTra.AnyAsync(x=>x.HoaDonMuaHangId==h)));
     }
-    [Fact] public async Task T11_CSV_dung_bo_loc_BOM_va_chan_cong_thuc()
+    [SqlFact] public async Task T11_CSV_dung_bo_loc_BOM_va_chan_cong_thuc()
     {
         var d=await Don();await f.Db(async db=>{var ncc=new NhaCungCap{MaNhaCungCap=QuyUoc.So("CSV"),TenNhaCungCap="=1+1"};db.Add(ncc);await db.SaveChangesAsync();var order=await db.DonDatHang.SingleAsync(x=>x.Id==d.Id);order.NhaCungCapId=ncc.Id;var q=await db.BaoGia.SingleAsync(x=>x.Id==order.BaoGiaId);q.NhaCungCapId=ncc.Id;d.NhaCungCapId=ncc.Id;return await db.SaveChangesAsync();});
         await No(d);var p=await f.Login("quanly");var today=QuyUoc.HomNay.ToString("yyyy-MM-dd");var r=await p.Client.GetAsync($"/BaoCao/Xuat?tuNgay={today}&denNgay={today}&nhaCungCapId={d.NhaCungCapId}");Assert.Equal(HttpStatusCode.OK,r.StatusCode);var bytes=await r.Content.ReadAsByteArrayAsync();Assert.Equal(new byte[]{239,187,191},bytes.Take(3));var text=Encoding.UTF8.GetString(bytes);Assert.Contains("\"'=1+1\"",text);Assert.Contains("2000000",text);Assert.Contains("text/csv",r.Content.Headers.ContentType!.ToString());
     }
-    [Fact] public async Task T11_phan_trang_tim_kiem_va_thoi_gian_HTTP_mau15()
+    [SqlFact] public async Task T11_phan_trang_tim_kiem_va_thoi_gian_HTTP_mau15()
     {
         await f.Db(async db=>{var c=new DAChuyenNganh.Controllers.CongNoController(db){ControllerContext=new Microsoft.AspNetCore.Mvc.ControllerContext{HttpContext=new Microsoft.AspNetCore.Http.DefaultHttpContext()}};var result=await c.DanhSach();Assert.IsType<Microsoft.AspNetCore.Mvc.ViewResult>(result);return 0;});
         var p=await f.Login("quanly");var routes=new[]{"/TrangChu/DanhSach","/DonDatHang/DanhSach?trang=1","/TraCuu/DanhSach?tuKhoa=KT"};var rows=new List<object>();

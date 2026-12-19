@@ -1,5 +1,7 @@
 # Cơ sở dữ liệu Tiên Quý
 
+> Cập nhật 19/12/2026: DB demo và các DB thử đã được xóa theo yêu cầu. Bản hiện hành chạy schema gốc, không cần các script tạo/cập nhật bên dưới. Không áp dụng migration mở rộng vào ThuMuaVatTuKhachSan. Xem [README hiện hành](../README.md).
+
 Ứng dụng hiện chạy trên SQL Server mặc định `localhost`, Windows Authentication, máy đã xác minh `LAPTOP-2M0DQDG7`, SQL Server `16.0.1000.6`.
 
 - DB chính `ThuMuaVatTuKhachSan`: chỉ đọc để xác minh; không áp dụng migration mới, không sửa dữ liệu hoặc schema `Tuan4`.
