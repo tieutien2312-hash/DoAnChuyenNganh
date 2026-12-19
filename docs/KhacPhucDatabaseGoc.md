@@ -14,7 +14,7 @@ Database `ThuMuaVatTuKhachSan` trên máy chủ `LAPTOP-2M0DQDG7` vẫn có 53 b
 - Phê duyệt gốc giữ OTP dùng một lần, gắn tài khoản/phiên/nội dung chứng từ, chặn tự duyệt. Passkey cần bảng thiết bị nên không giả rằng schema gốc đã hỗ trợ. Giao bù có bảng riêng cũng không được đưa vào giao diện gốc khi chưa có cấu trúc tương ứng.
 - Giữ giao diện Tiên Quý/ảnh thật. Báo cáo và điều kiện hàng tốt dùng các cột gốc; không đổi schema để thực hiện.
 - Sửa typography bằng Be Vietnam Pro có đủ dấu tiếng Việt, lưu font tại máy chủ; thống nhất cỡ chữ, độ đậm, khoảng dòng và sửa tên thương hiệu bị ẩn ở khung 851–1024 px. Trang đăng nhập được kiểm tra tại 390/924/1440 px, không tràn ngang.
-- `global.json` cho SDK 8.0.100 trở lên trong các feature band 8; không còn yêu cầu đúng 8.0.419.
+- `global.json` dùng SDK ổn định mới nhất đã cài, tối thiểu 8.0.100 (`latestMajor`), để C# Dev Kit mới có thể chọn SDK 10.0.400 trên máy này. Target ứng dụng vẫn là net8.0, không đổi schema/database.
 - Công cụ EF cho bản mở rộng chặn database không có tên kiểm thử; script mở rộng có chốt ở từng batch. Chạy web gốc không cần dùng chúng.
 
 ## Dọn database theo yêu cầu

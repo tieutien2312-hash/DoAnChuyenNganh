@@ -17,7 +17,9 @@ dotnet run --project .\DAChuyenNganh.csproj
 
 Trong `appsettings.Local.json`, sửa **Server** đúng tên máy/instance đang kết nối trong SSMS; giữ Database là database gốc của nhóm. Ví dụ instance mặc định dùng `localhost`, instance có tên phải ghi đúng tên đó. Cấu hình này không đưa Git. Biến môi trường và tham số dòng lệnh vẫn có thể ghi đè cấu hình, nên kiểm tra nếu đã đặt connection string ở máy khác.
 
-Profile đầu tiên `goc` chỉ lắng nghe **http://localhost:5188** và không ép sang DB thử. F5 trong VS Code chọn **Tiên Quý - database nhóm (tự nhận diện)**. `global.json` cho phép các feature band SDK 8 đã cài, không còn buộc đúng SDK 8.0.419.
+Profile đầu tiên `goc` chỉ lắng nghe **http://localhost:5188** và không ép sang DB thử. F5 trong VS Code chọn **Tiên Quý - database nhóm (tự nhận diện)**. `global.json` dùng SDK ổn định mới nhất đã cài, tối thiểu 8.0.100 (`latestMajor`); máy có SDK 10.0.400 sẽ dùng bản đó để tương thích C# Dev Kit mới. Ứng dụng vẫn target `net8.0`, cần runtime ASP.NET Core 8.
+
+Nếu build báo MSB3027/MSB3021, file exe đang bị một bản web đang chạy khóa: dừng bản đó bằng Ctrl+C trong terminal đã chạy web rồi chạy lại. Chỉ chạy một bản ở cổng 5188. Khi đổi SDK, VS Code có thể cần **Developer: Reload Window** rồi **C# Doctor: Recheck**.
 
 Đăng nhập bằng **tài khoản đang có trong database gốc**. Không dùng danh sách bảy tài khoản demo của DB đã xóa. Không reset mật khẩu, tạo admin hoặc gán vai trò tự động. Để nhận OTP qua email cần cấu hình gửi thư riêng; không gửi mật khẩu ứng dụng Gmail lên Git/chat.
 
