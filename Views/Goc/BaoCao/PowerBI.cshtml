@@ -1,0 +1,11 @@
+@model string
+@{ ViewData["Title"]="Phân tích Power BI"; }
+<div class="page-heading"><div><p class="eyebrow">PHÂN TÍCH THU MUA</p><h1>Power BI</h1><p class="page-description">Theo dõi chi phí, công nợ và tiến độ thu mua từ dữ liệu của nhóm.</p></div><a asp-action="DanhSach" class="btn btn-light">Về báo cáo</a></div>
+@if(!string.IsNullOrWhiteSpace(Model)){
+<section class="content-card mb-4"><p class="form-note">Đăng nhập Microsoft bằng tài khoản được cấp quyền báo cáo. Số liệu theo lần làm mới gần nhất trên Power BI.</p><iframe src="@Model" title="Báo cáo Power BI Tiên Quý" style="width:100%;height:75vh;min-height:450px;border:0" allowfullscreen></iframe></section>
+}else{
+<section class="content-card mb-4"><h2>Mở báo cáo bằng Power BI Desktop</h2><p>Chưa liên kết báo cáo trên Power BI Service. Bạn có thể tải dự án để mở trên máy và kết nối database của nhóm.</p>
+<ol><li>Tải và giải nén dự án, mở <strong>TienQuy.pbip</strong> bằng Power BI Desktop hỗ trợ PBIP/PBIR.</li><li>Trong Transform data → Edit parameters, đặt <strong>MayChu</strong> và <strong>CoSoDuLieu</strong> theo máy SQL Server của bạn.</li><li>Chọn Windows authentication hoặc tài khoản SQL được cấp quyền đọc, sau đó Refresh. Kiểm tra số liệu trước khi sử dụng báo cáo.</li></ol>
+<div class="d-flex flex-wrap gap-2"><a asp-action="DuAnPowerBI" class="btn btn-primary">Tải dự án Power BI</a><a asp-action="KetNoiPowerBI" class="btn btn-outline-primary">Tải kết nối SQL</a></div></section>
+}
+<section class="content-card"><h2>Nội dung phân tích</h2><div class="row g-3"><div class="col-md-4"><h3 class="h6">Tổng quan tài chính</h3><p>Chi phí hóa đơn hợp lệ, thanh toán theo ngày giao dịch và dư nợ hiện tại.</p></div><div class="col-md-4"><h3 class="h6">Chi phí và nhà cung cấp</h3><p>Phân tích theo bộ phận, nhóm vật tư và các khoản còn phải trả.</p></div><div class="col-md-4"><h3 class="h6">Tiến độ thu mua</h3><p>Trạng thái yêu cầu, đơn hàng, tổng số phiếu nhận và số phiếu có hàng hỏng.</p></div></div><p class="form-note">Dư nợ là số dư tại lúc làm mới dữ liệu. Biểu đồ chi phí và thanh toán theo ngày phát sinh riêng; không cộng khoản thanh toán vào chi phí mua hàng.</p></section>

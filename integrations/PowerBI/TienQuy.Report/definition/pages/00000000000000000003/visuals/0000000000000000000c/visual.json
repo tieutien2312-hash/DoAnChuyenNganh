@@ -1,0 +1,78 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "0000000000000000000c",
+  "position": {
+    "x": 20,
+    "y": 20,
+    "z": 40,
+    "width": 610,
+    "height": 450,
+    "tabOrder": 40
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "YeuCau"
+                    }
+                  },
+                  "Property": "TrangThai"
+                }
+              },
+              "queryRef": "YeuCau.TrangThai",
+              "nativeQueryRef": "TrangThai"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "YeuCau"
+                    }
+                  },
+                  "Property": "Số yêu cầu"
+                }
+              },
+              "queryRef": "YeuCau.Số yêu cầu",
+              "nativeQueryRef": "Số yêu cầu"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Trạng thái yêu cầu'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

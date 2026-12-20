@@ -1,0 +1,78 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "0000000000000000000a",
+  "position": {
+    "x": 20,
+    "y": 370,
+    "z": 390,
+    "width": 610,
+    "height": 330,
+    "tabOrder": 390
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ChiPhi"
+                    }
+                  },
+                  "Property": "Nhom"
+                }
+              },
+              "queryRef": "ChiPhi.Nhom",
+              "nativeQueryRef": "Nhom"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ChiPhi"
+                    }
+                  },
+                  "Property": "Chi phí theo dòng"
+                }
+              },
+              "queryRef": "ChiPhi.Chi phí theo dòng",
+              "nativeQueryRef": "Chi phí theo dòng"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Chi phí theo nhóm vật tư'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

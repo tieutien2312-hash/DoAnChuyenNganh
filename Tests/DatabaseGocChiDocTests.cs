@@ -5,6 +5,7 @@ using System.Text.Encodings.Web;
 using System.Text.Json;
 using DAChuyenNganh.Goc.Data;
 using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
 using Microsoft.Data.SqlClient;
@@ -58,6 +59,7 @@ public sealed class AppDocDatabaseGoc:WebApplicationFactory<Program>
         builder.ConfigureAppConfiguration((_,config)=>config.AddInMemoryCollection(new Dictionary<string,string?>{{"CoSoDuLieu:CheDo","Goc"},{"ConnectionStrings:KetNoiMacDinh",Connection},{"Logging:LogLevel:Default","Warning"}}));
         builder.ConfigureServices(services=>
         {
+            services.AddDataProtection().UseEphemeralDataProtectionProvider(); // Chỉ TestServer; không ghi khóa vào hồ sơ Windows.
             services.RemoveAll<DbContextOptions<CoSoDuLieuGoc>>();
             services.AddDbContext<CoSoDuLieuGoc>(options=>options.UseSqlServer(Connection).AddInterceptors(Guard));
             services.AddAuthentication(options=>{options.DefaultAuthenticateScheme="ChiDoc";options.DefaultChallengeScheme="ChiDoc";}).AddScheme<AuthenticationSchemeOptions,XacThucDocGoc>("ChiDoc",_=>{});

@@ -13,6 +13,9 @@ public sealed class GuiMaXacThuc(IConfiguration config, IWebHostEnvironment env)
     public async Task GuiAsync(string email, string soChungTu, string ma, CancellationToken cancellationToken = default)
     {
         var section = config.GetSection("Email");
+        var mode = section["Mode"] ?? "Smtp";
+        if (mode is not ("Smtp" or "PickupDirectory")) throw new InvalidOperationException("Chế độ gửi email không hợp lệ.");
+        if (mode == "PickupDirectory" && !env.IsDevelopment()) throw new InvalidOperationException("Hộp thư cục bộ chỉ dùng trong Development.");
         var from = section["From"];
         if (string.IsNullOrWhiteSpace(from)) throw new InvalidOperationException("Chưa cấu hình địa chỉ email gửi mã xác thực.");
         using var message = new MailMessage(from, email)
@@ -23,7 +26,7 @@ public sealed class GuiMaXacThuc(IConfiguration config, IWebHostEnvironment env)
             SubjectEncoding = System.Text.Encoding.UTF8
         };
         using var smtp = new SmtpClient();
-        if (section["Mode"] == "PickupDirectory" && env.IsDevelopment())
+        if (mode == "PickupDirectory")
         {
             // Explicit local development delivery. Never served by the web application.
             var folder = Path.GetFullPath(section["PickupDirectory"] ?? Path.Combine(env.ContentRootPath, ".local", "mail"));
@@ -43,6 +46,8 @@ public sealed class GuiMaXacThuc(IConfiguration config, IWebHostEnvironment env)
             smtp.Credentials = new NetworkCredential(section["Username"], section["Password"]);
             smtp.Timeout = 15000;
         }
-        await smtp.SendMailAsync(message, cancellationToken);
+        using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+        timeout.CancelAfter(TimeSpan.FromSeconds(15));
+        await smtp.SendMailAsync(message, timeout.Token);
     }
 }

@@ -1,0 +1,102 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "0000000000000000000b",
+  "position": {
+    "x": 650,
+    "y": 370,
+    "z": 1020,
+    "width": 610,
+    "height": 330,
+    "tabOrder": 1020
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CongNo"
+                    }
+                  },
+                  "Property": "NhaCungCap"
+                }
+              },
+              "queryRef": "CongNo.NhaCungCap",
+              "nativeQueryRef": "NhaCungCap"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CongNo"
+                    }
+                  },
+                  "Property": "SoHoaDon"
+                }
+              },
+              "queryRef": "CongNo.SoHoaDon",
+              "nativeQueryRef": "SoHoaDon"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CongNo"
+                    }
+                  },
+                  "Property": "Han"
+                }
+              },
+              "queryRef": "CongNo.Han",
+              "nativeQueryRef": "Han"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "CongNo"
+                    }
+                  },
+                  "Property": "ConNo"
+                }
+              },
+              "queryRef": "CongNo.ConNo",
+              "nativeQueryRef": "ConNo"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Công nợ tại lần Refresh gần nhất'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "00000000000000000007",
+  "position": {
+    "x": 20,
+    "y": 210,
+    "z": 230,
+    "width": 1240,
+    "height": 480,
+    "tabOrder": 230
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DongTien"
+                    }
+                  },
+                  "Property": "Thang"
+                }
+              },
+              "queryRef": "DongTien.Thang",
+              "nativeQueryRef": "Thang"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DongTien"
+                    }
+                  },
+                  "Property": "Chi phí hợp lệ"
+                }
+              },
+              "queryRef": "DongTien.Chi phí hợp lệ",
+              "nativeQueryRef": "Chi phí hợp lệ"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DongTien"
+                    }
+                  },
+                  "Property": "Đã thanh toán"
+                }
+              },
+              "queryRef": "DongTien.Đã thanh toán",
+              "nativeQueryRef": "Đã thanh toán"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Chi phí theo tháng hóa đơn và thanh toán theo tháng giao dịch'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

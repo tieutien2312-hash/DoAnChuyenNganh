@@ -1,0 +1,60 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "0000000000000000000f",
+  "position": {
+    "x": 650,
+    "y": 500,
+    "z": 1150,
+    "width": 610,
+    "height": 180,
+    "tabOrder": 1150
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "PhieuNhan"
+                    }
+                  },
+                  "Property": "Phiếu có hàng hỏng"
+                }
+              },
+              "queryRef": "PhieuNhan.Phiếu có hàng hỏng",
+              "nativeQueryRef": "Phiếu có hàng hỏng"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Phiếu có hàng hỏng'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

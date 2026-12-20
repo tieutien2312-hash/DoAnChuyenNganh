@@ -8,6 +8,8 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <EmbeddedResource Include="integrations\PowerBI\**\*" LogicalName="PowerBI/%(RecursiveDir)%(Filename)%(Extension)" />
+    <Content Update="integrations\**" CopyToPublishDirectory="Never" />
     <Compile Remove="Tests\**\*.cs" />
     <Content Remove="Tests\**" />
     <None Remove="Tests\**" />

@@ -1,0 +1,78 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "0000000000000000000d",
+  "position": {
+    "x": 650,
+    "y": 20,
+    "z": 670,
+    "width": 610,
+    "height": 450,
+    "tabOrder": 670
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DonHang"
+                    }
+                  },
+                  "Property": "TrangThai"
+                }
+              },
+              "queryRef": "DonHang.TrangThai",
+              "nativeQueryRef": "TrangThai"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DonHang"
+                    }
+                  },
+                  "Property": "Số đơn"
+                }
+              },
+              "queryRef": "DonHang.Số đơn",
+              "nativeQueryRef": "Số đơn"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Trạng thái đơn hàng'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

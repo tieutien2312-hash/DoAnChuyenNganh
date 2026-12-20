@@ -73,7 +73,7 @@ Trên máy phát triển, Email.Mode=PickupDirectory lưu thư OTP ở .local/ma
 
 Bản tương thích schema gốc đang dùng OTP; sinh trắc học/Windows Hello chưa có trong bản này. Giao bù lưu ghi chú và số lượng trên các cột hiện có, chưa có biên bản đổi/trả hay quy trình duyệt giao bù riêng. Phần thanh toán là ghi nhận kế toán, không tích hợp ngân hàng; hóa đơn là chứng từ nội bộ, không phát hành hóa đơn điện tử thuế.
 
-Excel là file .xlsx thật với 5 sheet (TongQuan, ChiPhiThang, NhaCungCap, BoPhan, NhomVatTu); PDF có font tiếng Việt và phân trang; CSV có BOM. Có thể nhập các sheet Excel vào Power BI Desktop để tự dựng báo cáo. Chưa có file .pbix hay dashboard Power BI đã công bố.
+Excel là file .xlsx thật với 5 sheet (TongQuan, ChiPhiThang, NhaCungCap, BoPhan, NhomVatTu); PDF có font tiếng Việt và phân trang; CSV có BOM. Bản bổ sung có dự án Power BI PBIP gồm 3 trang, 12 thẻ/biểu đồ và 6 bảng đọc SQL, tải tại Báo cáo → Phân tích với Power BI. Các file đã được kiểm tra schema và truy vấn SQL; vẫn cần mở/Refresh trong Desktop trước khi nghiệm thu và chưa có dashboard được publish. Cách cấu hình Gmail thật và Power BI tại [hướng dẫn bổ sung](PowerBI_Gmail.md).
 
 Chi phí kỳ lấy theo ngày hóa đơn hợp lệ, thanh toán kỳ theo ngày giao dịch, công nợ hiện tại lấy tất cả kỳ. Bộ lọc nhóm vật tư áp dụng phần phân tích chi phí, không phân bổ giả định khoản thanh toán/công nợ cho từng nhóm.
 

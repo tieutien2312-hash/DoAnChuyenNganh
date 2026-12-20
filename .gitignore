@@ -26,6 +26,9 @@ secrets.json
 .local/
 TestResults/
 docs/MinhChungHoanThienGoc/
+**/.pbi/
+*.pbix
+*.abf
 __pycache__/
 *.pyc
 

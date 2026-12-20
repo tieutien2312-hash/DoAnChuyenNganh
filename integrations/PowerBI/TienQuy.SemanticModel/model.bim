@@ -1,0 +1,378 @@
+{
+  "name": "TienQuy",
+  "compatibilityLevel": 1567,
+  "model": {
+    "culture": "vi-VN",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "expressions": [
+      {
+        "name": "MayChu",
+        "kind": "m",
+        "expression": "\"localhost\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+      },
+      {
+        "name": "CoSoDuLieu",
+        "kind": "m",
+        "expression": "\"ThuMuaVatTuKhachSan\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+      }
+    ],
+    "tables": [
+      {
+        "name": "DongTien",
+        "columns": [
+          {
+            "name": "Id",
+            "dataType": "int64",
+            "sourceColumn": "Id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Ngay",
+            "dataType": "dateTime",
+            "sourceColumn": "Ngay",
+            "summarizeBy": "none",
+            "formatString": "dd/MM/yyyy"
+          },
+          {
+            "name": "Thang",
+            "dataType": "dateTime",
+            "sourceColumn": "Thang",
+            "summarizeBy": "none",
+            "formatString": "dd/MM/yyyy"
+          },
+          {
+            "name": "Loai",
+            "dataType": "string",
+            "sourceColumn": "Loai",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "SoTien",
+            "dataType": "decimal",
+            "sourceColumn": "SoTien",
+            "summarizeBy": "none",
+            "formatString": "#,##0.00"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Chi phí hợp lệ",
+            "expression": "CALCULATE(SUM(DongTien[SoTien]), DongTien[Loai] = \"ChiPhi\")",
+            "formatString": "#,##0.##"
+          },
+          {
+            "name": "Đã thanh toán",
+            "expression": "CALCULATE(SUM(DongTien[SoTien]), DongTien[Loai] = \"ThanhToan\")",
+            "formatString": "#,##0.##"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DongTien",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Sql.Database(MayChu, CoSoDuLieu, [Query=\"SELECT h.Id AS Id,CAST(h.NgayHoaDon AS date) AS Ngay,DATEFROMPARTS(YEAR(h.NgayHoaDon),MONTH(h.NgayHoaDon),1) AS Thang,N'ChiPhi' AS Loai,h.TongTien AS SoTien FROM dbo.HoaDonMuaHang h WHERE h.TrangThai=N'HopLe' UNION ALL SELECT t.Id,CAST(t.NgayThanhToan AS date),DATEFROMPARTS(YEAR(t.NgayThanhToan),MONTH(t.NgayThanhToan),1),N'ThanhToan',t.SoTien FROM dbo.GiaoDichThanhToan t\", CreateNavigationProperties=false])",
+                "in",
+                "    Source"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "CongNo",
+        "columns": [
+          {
+            "name": "Id",
+            "dataType": "int64",
+            "sourceColumn": "Id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "NhaCungCap",
+            "dataType": "string",
+            "sourceColumn": "NhaCungCap",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "SoHoaDon",
+            "dataType": "string",
+            "sourceColumn": "SoHoaDon",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Han",
+            "dataType": "dateTime",
+            "sourceColumn": "Han",
+            "summarizeBy": "none",
+            "formatString": "dd/MM/yyyy"
+          },
+          {
+            "name": "PhaiTra",
+            "dataType": "decimal",
+            "sourceColumn": "PhaiTra",
+            "summarizeBy": "none",
+            "formatString": "#,##0.00"
+          },
+          {
+            "name": "DaTra",
+            "dataType": "decimal",
+            "sourceColumn": "DaTra",
+            "summarizeBy": "none",
+            "formatString": "#,##0.00"
+          },
+          {
+            "name": "ConNo",
+            "dataType": "decimal",
+            "sourceColumn": "ConNo",
+            "summarizeBy": "none",
+            "formatString": "#,##0.00"
+          },
+          {
+            "name": "QuaHan",
+            "dataType": "decimal",
+            "sourceColumn": "QuaHan",
+            "summarizeBy": "none",
+            "formatString": "#,##0.00"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Còn nợ hiện tại",
+            "expression": "SUM(CongNo[ConNo])",
+            "formatString": "#,##0.##"
+          },
+          {
+            "name": "Nợ quá hạn",
+            "expression": "SUM(CongNo[QuaHan])",
+            "formatString": "#,##0.##"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "CongNo",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Sql.Database(MayChu, CoSoDuLieu, [Query=\"SELECT c.Id,n.MaNhaCungCap+N' · '+n.TenNhaCungCap AS NhaCungCap,h.SoHoaDon,c.HanThanhToan AS Han,c.TongTienPhaiTra AS PhaiTra,COALESCE(t.DaTra,0) AS DaTra,c.TongTienPhaiTra-COALESCE(t.DaTra,0) AS ConNo,CASE WHEN c.HanThanhToan<CAST(GETDATE() AS date) AND c.TongTienPhaiTra>COALESCE(t.DaTra,0) THEN c.TongTienPhaiTra-COALESCE(t.DaTra,0) ELSE 0 END AS QuaHan FROM dbo.CongNoPhaiTra c JOIN dbo.HoaDonMuaHang h ON h.Id=c.HoaDonMuaHangId JOIN dbo.NhaCungCap n ON n.Id=c.NhaCungCapId LEFT JOIN (SELECT CongNoPhaiTraId,SUM(SoTien) AS DaTra FROM dbo.GiaoDichThanhToan GROUP BY CongNoPhaiTraId) t ON t.CongNoPhaiTraId=c.Id WHERE h.TrangThai=N'HopLe'\", CreateNavigationProperties=false])",
+                "in",
+                "    Source"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "ChiPhi",
+        "columns": [
+          {
+            "name": "Id",
+            "dataType": "int64",
+            "sourceColumn": "Id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Ngay",
+            "dataType": "dateTime",
+            "sourceColumn": "Ngay",
+            "summarizeBy": "none",
+            "formatString": "dd/MM/yyyy"
+          },
+          {
+            "name": "NhaCungCap",
+            "dataType": "string",
+            "sourceColumn": "NhaCungCap",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "BoPhan",
+            "dataType": "string",
+            "sourceColumn": "BoPhan",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Nhom",
+            "dataType": "string",
+            "sourceColumn": "Nhom",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ThanhTien",
+            "dataType": "decimal",
+            "sourceColumn": "ThanhTien",
+            "summarizeBy": "none",
+            "formatString": "#,##0.00"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Chi phí theo dòng",
+            "expression": "SUM(ChiPhi[ThanhTien])",
+            "formatString": "#,##0.##"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "ChiPhi",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Sql.Database(MayChu, CoSoDuLieu, [Query=\"SELECT c.Id,CAST(h.NgayHoaDon AS date) AS Ngay,n.MaNhaCungCap+N' · '+n.TenNhaCungCap AS NhaCungCap,b.MaBoPhan+N' · '+b.TenBoPhan AS BoPhan,g.MaDanhMuc+N' · '+g.TenDanhMuc AS Nhom,CAST(ROUND(c.SoLuong*c.DonGia,2) AS decimal(18,2)) AS ThanhTien FROM dbo.ChiTietHoaDonMuaHang c JOIN dbo.HoaDonMuaHang h ON h.Id=c.HoaDonMuaHangId JOIN dbo.DonDatHang d ON d.Id=h.DonDatHangId JOIN dbo.YeuCauMua y ON y.Id=d.YeuCauMuaId JOIN dbo.BoPhan b ON b.Id=y.BoPhanId JOIN dbo.NhaCungCap n ON n.Id=h.NhaCungCapId JOIN dbo.ChiTietDonDatHang cd ON cd.Id=c.ChiTietDonDatHangId JOIN dbo.VatTu v ON v.Id=cd.VatTuId JOIN dbo.DanhMucVatTu g ON g.Id=v.DanhMucVatTuId WHERE h.TrangThai=N'HopLe'\", CreateNavigationProperties=false])",
+                "in",
+                "    Source"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "YeuCau",
+        "columns": [
+          {
+            "name": "Id",
+            "dataType": "int64",
+            "sourceColumn": "Id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Ma",
+            "dataType": "string",
+            "sourceColumn": "Ma",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "TrangThai",
+            "dataType": "string",
+            "sourceColumn": "TrangThai",
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Số yêu cầu",
+            "expression": "COUNTROWS(YeuCau)",
+            "formatString": "#,##0.##"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "YeuCau",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Sql.Database(MayChu, CoSoDuLieu, [Query=\"SELECT Id,SoYeuCau AS Ma,TrangThai FROM dbo.YeuCauMua\", CreateNavigationProperties=false])",
+                "in",
+                "    Source"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "DonHang",
+        "columns": [
+          {
+            "name": "Id",
+            "dataType": "int64",
+            "sourceColumn": "Id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Ma",
+            "dataType": "string",
+            "sourceColumn": "Ma",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "TrangThai",
+            "dataType": "string",
+            "sourceColumn": "TrangThai",
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Số đơn",
+            "expression": "COUNTROWS(DonHang)",
+            "formatString": "#,##0.##"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "DonHang",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Sql.Database(MayChu, CoSoDuLieu, [Query=\"SELECT Id,SoDonDatHang AS Ma,TrangThai FROM dbo.DonDatHang\", CreateNavigationProperties=false])",
+                "in",
+                "    Source"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "PhieuNhan",
+        "columns": [
+          {
+            "name": "Id",
+            "dataType": "int64",
+            "sourceColumn": "Id",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Ngay",
+            "dataType": "dateTime",
+            "sourceColumn": "Ngay",
+            "summarizeBy": "none",
+            "formatString": "dd/MM/yyyy"
+          },
+          {
+            "name": "CoHangHong",
+            "dataType": "int64",
+            "sourceColumn": "CoHangHong",
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Số phiếu nhận",
+            "expression": "COUNTROWS(PhieuNhan)",
+            "formatString": "#,##0.##"
+          },
+          {
+            "name": "Phiếu có hàng hỏng",
+            "expression": "CALCULATE(COUNTROWS(PhieuNhan), PhieuNhan[CoHangHong] = 1)",
+            "formatString": "#,##0.##"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "PhieuNhan",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Sql.Database(MayChu, CoSoDuLieu, [Query=\"SELECT p.Id,CAST(p.NgayNhap AS date) AS Ngay,COALESCE(MAX(CASE WHEN c.SoLuongHong>0 THEN 1 ELSE 0 END),0) AS CoHangHong FROM dbo.PhieuNhapHang p LEFT JOIN dbo.ChiTietPhieuNhap c ON c.PhieuNhapHangId=p.Id GROUP BY p.Id,p.NgayNhap\", CreateNavigationProperties=false])",
+                "in",
+                "    Source"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

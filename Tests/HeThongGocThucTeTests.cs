@@ -29,6 +29,7 @@ public sealed class AppHeThongGoc : WebApplicationFactory<Program>
         {
             ["ConnectionStrings:KetNoiMacDinh"]="Server=localhost;Database=ThuMuaVatTuKhachSan;Integrated Security=True;Encrypt=True;TrustServerCertificate=True",
             ["Logging:LogLevel:Default"]="Warning"
+            ,["Email:Mode"]="PickupDirectory"
         }));
         builder.ConfigureServices(s => { s.RemoveAll<IGuiMaXacThuc>(); s.AddSingleton<IGuiMaXacThuc>(Mail); s.RemoveAll<TimeProvider>(); s.AddSingleton<TimeProvider>(Clock); });
     }

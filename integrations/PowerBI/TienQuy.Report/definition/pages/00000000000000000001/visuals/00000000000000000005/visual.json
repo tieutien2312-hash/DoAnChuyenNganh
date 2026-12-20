@@ -1,0 +1,60 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "00000000000000000005",
+  "position": {
+    "x": 440,
+    "y": 20,
+    "z": 460,
+    "width": 400,
+    "height": 160,
+    "tabOrder": 460
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DongTien"
+                    }
+                  },
+                  "Property": "Đã thanh toán"
+                }
+              },
+              "queryRef": "DongTien.Đã thanh toán",
+              "nativeQueryRef": "Đã thanh toán"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Đã thanh toán (VND)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

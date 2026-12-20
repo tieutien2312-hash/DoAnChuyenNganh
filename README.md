@@ -21,7 +21,7 @@ Profile đầu tiên `goc` chỉ lắng nghe **http://localhost:5188** và khôn
 
 Nếu build báo MSB3027/MSB3021, file exe đang bị một bản web đang chạy khóa: dừng bản đó bằng Ctrl+C trong terminal đã chạy web rồi chạy lại. Chỉ chạy một bản ở cổng 5188. Khi đổi SDK, VS Code có thể cần **Developer: Reload Window** rồi **C# Doctor: Recheck**.
 
-Đăng nhập bằng **tài khoản đang có trong database gốc**. Theo yêu cầu mới, bảy tài khoản của nhóm đã được bật để thử đủ vai trò; danh sách và cách thao tác tại [hướng dẫn kiểm thử dữ liệu mẫu](docs/HuongDanTestDuLieuMau.md). Mật khẩu được cung cấp riêng, không lưu trong Git. Ứng dụng không reset mật khẩu, tạo admin hoặc gán vai trò tự động. OTP trên máy phát triển lưu vào hộp thư cục bộ; gửi Gmail thật cần cấu hình SMTP riêng.
+Đăng nhập bằng **tài khoản đang có trong database gốc**. Theo yêu cầu mới, bảy tài khoản của nhóm đã được bật để thử đủ vai trò; danh sách và cách thao tác tại [hướng dẫn kiểm thử dữ liệu mẫu](docs/HuongDanTestDuLieuMau.md). Mật khẩu được cung cấp riêng, không lưu trong Git. Ứng dụng không reset mật khẩu, tạo admin hoặc gán vai trò tự động. OTP trên máy phát triển lưu vào hộp thư cục bộ; gửi Gmail thật cần cấu hình SMTP riêng theo [hướng dẫn Power BI và Gmail](docs/PowerBI_Gmail.md).
 
 SQL Server đúng instance phải có trạng thái **Running**. Nếu chưa kết nối đúng, web hiển thị trang cấu hình hoặc thông báo kết nối thay cho stack trace. Không chạy `update-database` hoặc tạo DB mới để khắc phục. Có thể xem `/HeThong/KetNoi` trong Development để xác nhận database/mô hình, không chứa mật khẩu.
 

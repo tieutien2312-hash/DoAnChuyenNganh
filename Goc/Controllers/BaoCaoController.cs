@@ -43,11 +43,25 @@ public class BaoCaoController : Controller
     }
 
     [HttpGet]
-    public async Task<IActionResult> Xuat(DateTime tuNgay, DateTime denNgay, string dinhDang="xlsx", int? boPhanId=null, int? nhaCungCapId=null, int? nhomId=null)
+    public IActionResult PowerBI() => View(model:PowerBIService.EmbedUrl(HttpContext.RequestServices.GetRequiredService<IConfiguration>()));
+
+    [HttpGet]
+    [ResponseCache(NoStore=true,Location=ResponseCacheLocation.None)]
+    public IActionResult KetNoiPowerBI() => File(PowerBIService.KetNoi(HttpContext.RequestServices.GetRequiredService<IConfiguration>().GetConnectionString("KetNoiMacDinh")),"application/json","TienQuy.pbids");
+
+    [HttpGet]
+    public IActionResult DuAnPowerBI() => File(PowerBIService.DuAn(),"application/zip","TienQuy-PowerBI.zip");
+
+    [HttpGet]
+    public async Task<IActionResult> Xuat(DateTime tuNgay, DateTime denNgay, string? dinhDang="xlsx", int? boPhanId=null, int? nhaCungCapId=null, int? nhomId=null)
     {
+        if(!ModelState.IsValid || tuNgay==default || denNgay==default)
+            return BadRequest("Cần nhập đủ ngày bắt đầu và ngày kết thúc hợp lệ.");
         if(tuNgay.Date>denNgay.Date || (denNgay.Date-tuNgay.Date).TotalDays>366)
             return BadRequest("Chọn kỳ báo cáo đúng thứ tự, tối đa 366 ngày.");
-        var format=dinhDang.ToLowerInvariant();
+        if(Request.Query.TryGetValue(nameof(dinhDang),out var dinhDangGuiLen) && string.IsNullOrWhiteSpace(dinhDangGuiLen.ToString()))
+            return BadRequest("Định dạng báo cáo không được để trống.");
+        var format=dinhDang?.ToLowerInvariant();
         if(format is not ("xlsx" or "pdf" or "csv"))return BadRequest("Định dạng báo cáo không được hỗ trợ.");
         var m=await _baoCaoService.LayBaoCaoAsync(tuNgay,denNgay,boPhanId,nhaCungCapId,nhomId);
         var name=$"TienQuy-BaoCao-{tuNgay:yyyyMMdd}-{denNgay:yyyyMMdd}."+format;

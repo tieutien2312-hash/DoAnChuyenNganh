@@ -25,7 +25,8 @@ public class XacThucPheDuyetController(UserManager<NguoiDung> users, ChungTuXacT
         if(vm is null)return Conflict("Chứng từ không tồn tại hoặc không còn ở trạng thái chờ duyệt.");
         var user=await users.GetUserAsync(User);
         if(user is null)return Forbid();
-        vm.Email=CheEmail(user.Email??"");
+        try { vm.Email=EmailPheDuyet.CheDiaChi(EmailPheDuyet.NguoiNhan(user.Email??"",config,environment.IsDevelopment())); }
+        catch(InvalidOperationException) { vm.Email="chưa cấu hình email nhận thực tế"; }
         vm.CoPasskey=false;
         vm.HopThuCucBo=environment.IsDevelopment() && config["Email:Mode"]=="PickupDirectory";
         await documents.NguCanhAsync(vm.DauVanTay);
@@ -43,16 +44,19 @@ public class XacThucPheDuyetController(UserManager<NguoiDung> users, ChungTuXacT
         if(context is null || user is null)return Forbid();
         if(!user.EmailConfirmed || string.IsNullOrWhiteSpace(user.Email))
             return BadRequest(new {loi="Tài khoản cần có email đã được xác nhận để nhận mã."});
+        string recipient;
+        try { recipient=EmailPheDuyet.NguoiNhan(user.Email,config,environment.IsDevelopment()); }
+        catch(InvalidOperationException) { return StatusCode(503,new {loi="Chưa cấu hình email nhận thực tế cho tài khoản này. Liên hệ quản trị viên để thiết lập gửi mã."}); }
         if(!store.ChoPhepGuiEmail(user.Id))return StatusCode(429,new {loi="Vui lòng chờ trước khi gửi lại mã. Mỗi 5 phút được gửi tối đa 3 lần."});
         var otp=RandomNumberGenerator.GetInt32(1000000).ToString("D6");
         var phien=store.Tao(context,"Email","",otp);
-        try { await mail.GuiAsync(user.Email,doc.SoChungTu,otp,HttpContext.RequestAborted); }
+        try { await mail.GuiAsync(recipient,doc.SoChungTu,otp,HttpContext.RequestAborted); }
         catch(Exception ex)
         {
             logger.LogWarning(ex,"Không gửi được mã xác thực phê duyệt.");
             return StatusCode(503,new {loi="Chưa gửi được email xác thực. Vui lòng kiểm tra cấu hình gửi thư và liên hệ người quản trị."});
         }
-        return Json(new {phienId=phien.Id,email=CheEmail(user.Email),hieuLucGiay=300});
+        return Json(new {phienId=phien.Id,email=EmailPheDuyet.CheDiaChi(recipient),hieuLucGiay=300});
     }
 
     [HttpPost]
@@ -66,5 +70,4 @@ public class XacThucPheDuyetController(UserManager<NguoiDung> users, ChungTuXacT
         return Json(new {phienId=input.PhienId,thanhCong=true});
     }
 
-    private static string CheEmail(string email) {var split=email.Split('@');return split.Length==2?split[0][..Math.Min(2,split[0].Length)]+"***@"+split[1]:"email của bạn";}
 }
