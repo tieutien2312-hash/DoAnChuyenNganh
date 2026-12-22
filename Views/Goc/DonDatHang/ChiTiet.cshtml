@@ -23,7 +23,7 @@
     <dl class="row mb-0">
         <dt class="col-sm-3">Yêu cầu mua</dt><dd class="col-sm-9">@Model.DonDatHang.YeuCauMua?.SoYeuCau</dd>
         <dt class="col-sm-3">Nhà cung cấp</dt><dd class="col-sm-9">@Model.DonDatHang.NhaCungCap?.TenNhaCungCap</dd>
-        <dt class="col-sm-3">Ngày lập</dt><dd class="col-sm-9">@Model.DonDatHang.NgayLap.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</dd>
+        <dt class="col-sm-3">Ngày lập</dt><dd class="col-sm-9">@DAChuyenNganh.Services.QuyUoc.GioVietNam(Model.DonDatHang.NgayLap).ToString("dd/MM/yyyy HH:mm")</dd>
     </dl>
 </section>
 <section class="content-card">

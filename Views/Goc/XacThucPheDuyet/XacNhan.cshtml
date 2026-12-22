@@ -20,17 +20,18 @@
     </section>
     <section class="content-card verification-panel">
         <div class="verification-icon" aria-hidden="true">✓</div><h2>Xác thực phê duyệt</h2>
-        <p class="text-secondary">Xác thực bằng mã email cho chứng từ này.</p>
+        <p class="text-secondary">Dùng passkey của thiết bị hoặc mã email cho chứng từ này.</p>
         <div id="verification-message" class="alert d-none" role="status" aria-live="polite"></div>
-        <button type="button" class="btn btn-primary w-100 d-none" disabled id="verify-passkey">Vân tay / Face ID / Passkey</button>
-        <p class="form-note" id="device-note">Xác nhận bằng mã gửi đến email tài khoản của bạn.</p>
-        <details class="device-enrollment d-none" id="device-enrollment">
+        <button type="button" class="btn btn-primary w-100" id="verify-passkey">Vân tay / Face ID / Passkey</button>
+        <p class="form-note" id="device-note">Thiết bị xác nhận bằng vân tay, Face ID hoặc mã mở khóa. Website không chụp và lưu khuôn mặt hay vân tay.</p>
+        <details class="device-enrollment" id="device-enrollment">
             <summary>Đăng ký thiết bị xác thực cho tài khoản</summary>
             <p class="form-note mt-3">Nhập mật khẩu tài khoản web, rồi làm theo hộp thoại bảo mật. Bạn có thể chọn thiết bị hiện tại hoặc điện thoại/thiết bị khác nếu trình duyệt cung cấp lựa chọn đó.</p>
             <label class="form-label" for="device-password">Mật khẩu tài khoản web</label>
             <input id="device-password" type="password" class="form-control" autocomplete="current-password" maxlength="128" />
             <button type="button" class="btn btn-outline-primary w-100 mt-3" id="register-passkey">Đăng ký vân tay / Face ID / Passkey</button>
         </details>
+        <a asp-action="ThietBi" class="d-inline-block small mt-2">Quản lý các passkey đã đăng ký</a>
         <div class="auth-divider"><span>hoặc dùng mã email</span></div>
         @if(Model.HopThuCucBo){<p class="alert alert-warning small">Chế độ kiểm thử: thư xác thực được lưu vào hộp thư cục bộ. Cần cấu hình SMTP để nhận mã qua email thật.</p>}
         <p class="form-note">Nhận mã tại <strong>@Model.Email</strong>. Mã có hiệu lực 5 phút và được dùng cho chứng từ này.</p>

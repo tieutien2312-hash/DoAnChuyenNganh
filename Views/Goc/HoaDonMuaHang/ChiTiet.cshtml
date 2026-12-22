@@ -6,7 +6,16 @@
         "ChoDoiChieu" => "Chờ đối chiếu",
         "KhongHopLe" => "Đối chiếu chưa đạt",
         "HopLe" => "Đã đối chiếu hợp lệ",
+        "DaHuy" => "Đã hủy",
         _ => Model.HoaDon.TrangThai
+    };
+    string TenHanhDong(string action) => action switch
+    {
+        "TaoHoaDon" => "Tiếp nhận hóa đơn", "TruocDieuChinh" => "Nội dung trước điều chỉnh",
+        "SuaHoaDon" => "Đã sửa hóa đơn", "HoaDonThayThe" => "Tiếp nhận hóa đơn thay thế",
+        "HuyDeThayThe" => "Hủy để thay thế", "ThamChieuHoaDonGoc" => "Hóa đơn được thay thế",
+        "TruocHuy" => "Nội dung trước khi hủy", "HuyHoaDon" => "Đã hủy hóa đơn",
+        _ when action.EndsWith("ChiTiet") => "Chi tiết chứng từ", _ => action
     };
 }
 <div class="page-heading">
@@ -61,19 +70,32 @@
         {
             <li class="list-group-item px-0">
                 <strong>@(ketQua.HopLe ? "Đạt" : "Không đạt")</strong>
-                <span class="text-secondary">— @ketQua.ThoiDiem.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</span>
+                <span class="text-secondary">— @DAChuyenNganh.Services.QuyUoc.GioVietNam(ketQua.ThoiDiem).ToString("dd/MM/yyyy HH:mm")</span>
                 <div>@ketQua.GhiChu</div>
             </li>
         }
         </ul>
     }
     <div class="d-flex gap-2">
-        @if (Model.HoaDon.TrangThai != "HopLe")
+        @if (Model.HoaDon.TrangThai is "ChoDoiChieu" or "KhongHopLe")
         {
             <form asp-controller="DoiChieuChungTu" asp-action="DoiChieu" asp-route-id="@Model.HoaDon.Id" method="post">
                 <button type="submit" class="btn btn-primary">Đối chiếu 3 bên</button>
             </form>
         }
+        @if (Model.ChoPhepDieuChinh)
+        {
+            <a asp-action="Sua" asp-route-id="@Model.HoaDon.Id" class="btn btn-outline-primary">Sửa hóa đơn</a>
+            <a asp-action="ThayThe" asp-route-id="@Model.HoaDon.Id" class="btn btn-light">Thay thế bằng hóa đơn mới</a>
+        }
         <a asp-action="DanhSach" class="btn btn-light">Quay lại</a>
     </div>
 </section>
+@if (Model.ChoPhepDieuChinh)
+{
+    <section class="content-card mt-3"><h2 class="h5">Hủy hóa đơn chưa ghi nợ</h2><form asp-action="Huy" asp-route-id="@Model.HoaDon.Id" method="post"><input type="hidden" name="RowVersion" value="@Convert.ToBase64String(Model.HoaDon.RowVersion)" /><label for="ly-do-huy" class="form-label">Lý do hủy *</label><textarea id="ly-do-huy" name="LyDo" maxlength="300" required class="form-control mb-3"></textarea><button class="btn btn-outline-danger">Xác nhận hủy hóa đơn</button></form></section>
+}
+@if (Model.LichSu.Count > 0)
+{
+    <section class="content-card mt-3"><h2 class="h5">Lịch sử tiếp nhận và điều chỉnh</h2><ul class="list-group list-group-flush">@foreach (var item in Model.LichSu) { <li class="list-group-item px-0"><strong>@TenHanhDong(item.HanhDong)</strong><span class="text-secondary"> · @DAChuyenNganh.Services.QuyUoc.GioVietNam(item.ThoiDiem).ToString("dd/MM/yyyy HH:mm") · @Model.TenNguoiDung.GetValueOrDefault(item.NguoiDungId, "Tài khoản đã lưu trữ")</span><div>@item.ChiTiet</div></li> }</ul></section>
+}

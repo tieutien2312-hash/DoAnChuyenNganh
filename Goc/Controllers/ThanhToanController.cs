@@ -37,7 +37,8 @@ public class ThanhToanController : Controller
     {
         var moHinh = await NapThongTinCongNoAsync(new GhiNhanThanhToanViewModel
         {
-            CongNoPhaiTraId = congNoPhaiTraId
+            CongNoPhaiTraId = congNoPhaiTraId,
+            MaYeuCau = Guid.NewGuid().ToString("N")
         });
         if (moHinh is null)
         {
@@ -56,12 +57,14 @@ public class ThanhToanController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> GhiNhan(GhiNhanThanhToanViewModel moHinh)
     {
+        if (!Guid.TryParseExact(moHinh.MaYeuCau, "N", out _))
+            ModelState.AddModelError(nameof(moHinh.MaYeuCau), "Mã biểu mẫu không hợp lệ. Hãy mở lại trang thanh toán.");
         if (!PhuongThucHopLe.Contains(moHinh.PhuongThuc))
         {
             ModelState.AddModelError(nameof(moHinh.PhuongThuc), "Phương thức thanh toán không hợp lệ.");
         }
 
-        if (moHinh.NgayThanhToan.Date > DateTime.Today)
+        if (moHinh.NgayThanhToan.Date > DAChuyenNganh.Services.QuyUoc.HomNay)
         {
             ModelState.AddModelError(nameof(moHinh.NgayThanhToan), "Ngày thanh toán không được ở tương lai.");
         }
@@ -78,7 +81,11 @@ public class ThanhToanController : Controller
             return Forbid();
         }
 
+        var donId = await _coSoDuLieu.CongNoPhaiTra.AsNoTracking().Where(x => x.Id == moHinh.CongNoPhaiTraId)
+            .Select(x => (int?)x.HoaDonMuaHang!.DonDatHangId).SingleOrDefaultAsync();
+        if (donId is null) return NotFound();
         await using var giaoDich = await _coSoDuLieu.Database.BeginTransactionAsync(IsolationLevel.Serializable);
+        await DAChuyenNganh.Goc.Services.GiaoDichNghiepVu.KhoaDonAsync(_coSoDuLieu, donId.Value);
         var congNo = await _coSoDuLieu.CongNoPhaiTra
             .Include(x => x.HoaDonMuaHang)
             .SingleOrDefaultAsync(x => x.Id == moHinh.CongNoPhaiTraId);
@@ -91,6 +98,22 @@ public class ThanhToanController : Controller
         {
             return Conflict("Chỉ hóa đơn đã đối chiếu hợp lệ mới được thanh toán.");
         }
+
+        // Cùng mã biểu mẫu luôn trả kết quả đã lưu, kể cả mã ngân hàng bỏ trống.
+        // Nhật ký và thanh toán được ghi nguyên tử trong cùng transaction.
+        var maBienNhan = $"TT-{congNo.Id}-{moHinh.MaYeuCau}";
+        var bienNhan = await _coSoDuLieu.LichSuThaoTac.SingleOrDefaultAsync(x =>
+            x.NghiepVu == "ThanhToan" && x.HanhDong == "GhiNhanThanhToan" && x.MaChungTu == maBienNhan);
+        if (bienNhan is not null)
+        {
+            if (bienNhan.NguoiDungId != nguoiDungId || !bienNhan.ChiTiet!.StartsWith($"Công nợ {congNo.Id};", StringComparison.Ordinal))
+                return Conflict("Mã biểu mẫu đã được sử dụng cho giao dịch khác.");
+            TempData["ThongBao"] = "Giao dịch này đã được ghi nhận trước đó; không tạo thanh toán lặp.";
+            return RedirectToAction("ChiTiet", "CongNo", new { id = congNo.Id });
+        }
+
+        if (moHinh.NgayThanhToan.Date < congNo.HoaDonMuaHang.NgayHoaDon.Date)
+            ModelState.AddModelError(nameof(moHinh.NgayThanhToan), "Ngày thanh toán không được trước ngày hóa đơn.");
 
         var daThanhToan = await _coSoDuLieu.GiaoDichThanhToan
             .Where(x => x.CongNoPhaiTraId == congNo.Id)
@@ -106,9 +129,8 @@ public class ThanhToanController : Controller
             ModelState.AddModelError(nameof(moHinh.SoTien), $"Số tiền vượt số dư còn lại {conNo:N2} ₫.");
         }
 
-        var maGiaoDich = string.IsNullOrWhiteSpace(moHinh.MaGiaoDich) ? null : moHinh.MaGiaoDich.Trim();
-        if (maGiaoDich is not null &&
-            await _coSoDuLieu.GiaoDichThanhToan.AnyAsync(x => x.MaGiaoDich == maGiaoDich))
+        var maGiaoDich = string.IsNullOrWhiteSpace(moHinh.MaGiaoDich) ? maBienNhan : moHinh.MaGiaoDich.Trim();
+        if (await _coSoDuLieu.GiaoDichThanhToan.AnyAsync(x => x.MaGiaoDich == maGiaoDich))
         {
             ModelState.AddModelError(nameof(moHinh.MaGiaoDich), "Mã giao dịch đã tồn tại.");
         }
@@ -139,11 +161,12 @@ public class ThanhToanController : Controller
             NguoiDungId = nguoiDungId,
             NghiepVu = "ThanhToan",
             HanhDong = "GhiNhanThanhToan",
-            MaChungTu = maGiaoDich ?? congNo.HoaDonMuaHang.SoHoaDon,
-            ChiTiet = $"Công nợ {congNo.Id}; số tiền {moHinh.SoTien:N2}; phương thức {moHinh.PhuongThuc}.",
+            MaChungTu = maBienNhan,
+            ChiTiet = $"Công nợ {congNo.Id}; số tiền {moHinh.SoTien:N2}; phương thức {moHinh.PhuongThuc}; mã giao dịch {maGiaoDich}.",
             ThoiDiem = DateTime.UtcNow
         });
         await _coSoDuLieu.SaveChangesAsync();
+        HttpContext.RequestServices.GetRequiredService<DAChuyenNganh.Services.DiemKiemThu>().SauKhiLuu("Goc.SauThanhToan");
         await giaoDich.CommitAsync();
         TempData["ThongBao"] = $"Đã ghi nhận thanh toán {moHinh.SoTien:N0} ₫.";
         return RedirectToAction("ChiTiet", "CongNo", new { id = congNo.Id });

@@ -29,6 +29,8 @@ public class ChiTietCongNoViewModel
 
 public class GhiNhanThanhToanViewModel
 {
+    [Required(ErrorMessage = "Phiên ghi nhận đã hết. Hãy mở lại biểu mẫu thanh toán.")]
+    public string MaYeuCau { get; set; } = string.Empty;
     public int CongNoPhaiTraId { get; set; }
     public string? SoHoaDon { get; set; }
     public string? TenNhaCungCap { get; set; }
@@ -39,7 +41,7 @@ public class GhiNhanThanhToanViewModel
     public decimal SoTien { get; set; }
 
     [DataType(DataType.Date)]
-    public DateTime NgayThanhToan { get; set; } = DateTime.Today;
+    public DateTime NgayThanhToan { get; set; } = DAChuyenNganh.Services.QuyUoc.HomNay;
 
     [Required(ErrorMessage = "Vui lòng chọn phương thức thanh toán."), StringLength(30)]
     public string PhuongThuc { get; set; } = string.Empty;

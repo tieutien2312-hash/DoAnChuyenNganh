@@ -57,8 +57,8 @@ public class NhaCungCapController : Controller
 
         _coSoDuLieu.NhaCungCap.Add(new NhaCungCap
         {
-            MaNhaCungCap = moHinh.MaNhaCungCap.Trim(),
-            TenNhaCungCap = moHinh.TenNhaCungCap.Trim(),
+            MaNhaCungCap = (moHinh.MaNhaCungCap ?? string.Empty).Trim(),
+            TenNhaCungCap = (moHinh.TenNhaCungCap ?? string.Empty).Trim(),
             DiaChi = moHinh.DiaChi?.Trim(),
             SoDienThoai = moHinh.SoDienThoai?.Trim(),
             Email = moHinh.Email?.Trim(),
@@ -115,8 +115,8 @@ public class NhaCungCapController : Controller
             return View(moHinh);
         }
 
-        nhaCungCap.MaNhaCungCap = moHinh.MaNhaCungCap.Trim();
-        nhaCungCap.TenNhaCungCap = moHinh.TenNhaCungCap.Trim();
+        nhaCungCap.MaNhaCungCap = (moHinh.MaNhaCungCap ?? string.Empty).Trim();
+        nhaCungCap.TenNhaCungCap = (moHinh.TenNhaCungCap ?? string.Empty).Trim();
         nhaCungCap.DiaChi = moHinh.DiaChi?.Trim();
         nhaCungCap.SoDienThoai = moHinh.SoDienThoai?.Trim();
         nhaCungCap.Email = moHinh.Email?.Trim();
@@ -167,7 +167,7 @@ public class NhaCungCapController : Controller
 
     private async Task KiemTraNhaCungCapAsync(NhaCungCapFormViewModel moHinh, int? boQuaId = null)
     {
-        var maNhaCungCap = moHinh.MaNhaCungCap.Trim();
+        var maNhaCungCap = (moHinh.MaNhaCungCap ?? string.Empty).Trim();
         if (await _coSoDuLieu.NhaCungCap.AnyAsync(x =>
                 x.MaNhaCungCap == maNhaCungCap && (!boQuaId.HasValue || x.Id != boQuaId.Value)))
         {

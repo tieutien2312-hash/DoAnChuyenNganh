@@ -16,8 +16,9 @@ public class BaoCaoService
     public async Task<BaoCaoViewModel> LayBaoCaoAsync(DateTime tuNgay, DateTime denNgay,int? boPhanId=null,int? nhaCungCapId=null,int? nhomId=null)
     {
         var dauKy = tuNgay.Date;
-        var yeuCauTrongKy = _coSoDuLieu.YeuCauMua.AsNoTracking().Where(x=>x.NgayTao>=dauKy);
-        var donTrongKy = _coSoDuLieu.DonDatHang.AsNoTracking().Where(x=>x.NgayLap>=dauKy);
+        var dauKyUtc = DAChuyenNganh.Services.QuyUoc.DauNgayUtc(tuNgay);
+        var yeuCauTrongKy = _coSoDuLieu.YeuCauMua.AsNoTracking().Where(x=>x.NgayTao>=dauKyUtc);
+        var donTrongKy = _coSoDuLieu.DonDatHang.AsNoTracking().Where(x=>x.NgayLap>=dauKyUtc);
         var phieuTrongKy = _coSoDuLieu.PhieuNhapHang.AsNoTracking().Where(x=>x.NgayNhap>=dauKy);
         var thanhToanTrongKy = _coSoDuLieu.GiaoDichThanhToan.AsNoTracking().Where(x=>x.NgayThanhToan>=dauKy);
         var hoaDonHopLe = _coSoDuLieu.HoaDonMuaHang.AsNoTracking()
@@ -32,9 +33,10 @@ public class BaoCaoService
         if(denNgay.Date<DateTime.MaxValue.Date)
         {
             var hetKy=denNgay.Date.AddDays(1);
+            var hetKyUtc=DAChuyenNganh.Services.QuyUoc.DauNgayUtc(hetKy);
             hoaDonHopLe=hoaDonHopLe.Where(x=>x.NgayHoaDon<hetKy);
-            yeuCauTrongKy=yeuCauTrongKy.Where(x=>x.NgayTao<hetKy);
-            donTrongKy=donTrongKy.Where(x=>x.NgayLap<hetKy);
+            yeuCauTrongKy=yeuCauTrongKy.Where(x=>x.NgayTao<hetKyUtc);
+            donTrongKy=donTrongKy.Where(x=>x.NgayLap<hetKyUtc);
             phieuTrongKy=phieuTrongKy.Where(x=>x.NgayNhap<hetKy);
             thanhToanTrongKy=thanhToanTrongKy.Where(x=>x.NgayThanhToan<hetKy);
         }
@@ -81,7 +83,7 @@ public class BaoCaoService
         var soDuCongNo = cacKhoanCongNo.Select(x => new
         {
             ConNo = Math.Max(0, x.TongTienPhaiTra - x.DaThanhToan),
-            QuaHan = x.HanThanhToan.Date < DateTime.Today
+            QuaHan = x.HanThanhToan.Date < DAChuyenNganh.Services.QuyUoc.HomNay
         }).ToList();
 
         return new BaoCaoViewModel

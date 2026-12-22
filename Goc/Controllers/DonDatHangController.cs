@@ -71,12 +71,15 @@ public class DonDatHangController : Controller
         {
             ModelState.AddModelError(nameof(moHinh.BaoGiaId), "Báo giá đã chọn không hợp lệ.");
         }
-        else if (baoGia.NgayHetHan.HasValue && baoGia.NgayHetHan.Value.Date < DateTime.Today)
+        else if (baoGia.NgayBaoGia.Date > DAChuyenNganh.Services.QuyUoc.HomNay ||
+                 (baoGia.NgayHetHan.HasValue && baoGia.NgayHetHan.Value.Date < DAChuyenNganh.Services.QuyUoc.HomNay))
         {
-            ModelState.AddModelError(nameof(moHinh.BaoGiaId), "Báo giá đã hết hạn.");
+            ModelState.AddModelError(nameof(moHinh.BaoGiaId), "Báo giá chưa có hiệu lực hoặc đã hết hạn.");
         }
         else if (baoGia.NhaCungCap is not { DangHoatDong: true })
             ModelState.AddModelError(nameof(moHinh.BaoGiaId), "Nhà cung cấp đã ngừng hoạt động; cần chọn báo giá phù hợp khác.");
+        if (baoGia is not null && baoGia.ChiTiet.Sum(x => DAChuyenNganh.Goc.Models.TienTe.ThanhTien(x.SoLuong, x.DonGia)) > DAChuyenNganh.Goc.Models.TienTe.GioiHanSoTien)
+            ModelState.AddModelError(nameof(moHinh.BaoGiaId), "Giá trị báo giá vượt giới hạn lưu trữ của đơn hàng.");
 
         if (await _coSoDuLieu.DonDatHang.AnyAsync(x => x.YeuCauMuaId == yeuCau.Id))
         {
@@ -96,6 +99,13 @@ public class DonDatHangController : Controller
         }
 
         await using var giaoDich = await _coSoDuLieu.Database.BeginTransactionAsync(IsolationLevel.Serializable);
+        await DAChuyenNganh.Goc.Services.GiaoDichNghiepVu.KhoaYeuCauAsync(_coSoDuLieu, yeuCau.Id);
+        // Đọc lại dưới khóa để lựa chọn báo giá và lập đơn không thể chen ngang nhau.
+        baoGia = await _coSoDuLieu.BaoGia.AsNoTracking().Include(x => x.ChiTiet).Include(x => x.NhaCungCap)
+            .SingleOrDefaultAsync(x => x.Id == moHinh.BaoGiaId && x.YeuCauMuaId == yeuCau.Id && x.DuocChon);
+        if (baoGia is null || baoGia.NgayBaoGia.Date > DAChuyenNganh.Services.QuyUoc.HomNay ||
+            baoGia.NgayHetHan?.Date < DAChuyenNganh.Services.QuyUoc.HomNay || baoGia.NhaCungCap is not { DangHoatDong: true })
+            return Conflict("Báo giá nguồn vừa thay đổi hoặc không còn phù hợp. Hãy tải lại trang.");
         if (await _coSoDuLieu.DonDatHang.AnyAsync(x => x.YeuCauMuaId == yeuCau.Id))
         {
             return Conflict("Yêu cầu này đã có đơn đặt hàng.");
@@ -138,6 +148,7 @@ public class DonDatHangController : Controller
         try
         {
             await _coSoDuLieu.SaveChangesAsync();
+            HttpContext.RequestServices.GetRequiredService<DAChuyenNganh.Services.DiemKiemThu>().SauKhiLuu("Goc.SauTaoDon");
             await giaoDich.CommitAsync();
         }
         catch (DbUpdateException loi)
@@ -156,11 +167,11 @@ public class DonDatHangController : Controller
     public async Task<IActionResult> GuiDuyet(int id)
     {
         var actor = User.FindFirstValue(ClaimTypes.NameIdentifier);
-        var order = await _coSoDuLieu.DonDatHang.Include(x => x.BaoGia).SingleOrDefaultAsync(x => x.Id == id);
+        var order = await _coSoDuLieu.DonDatHang.Include(x => x.BaoGia).Include(x => x.NhaCungCap).SingleOrDefaultAsync(x => x.Id == id);
         if (order is null) return NotFound();
         if (string.IsNullOrWhiteSpace(actor) || (order.NguoiTaoId != actor && !User.IsInRole(VaiTroHeThong.QuanTriVien))) return Forbid();
         if (order.TrangThai != "Nhap") return Conflict("Chỉ đơn nháp mới có thể gửi duyệt.");
-        if (order.BaoGia is null || !order.BaoGia.DuocChon || order.BaoGia.NgayHetHan?.Date < DateTime.Today)
+        if (order.BaoGia is null || !order.BaoGia.DuocChon || order.BaoGia.NgayBaoGia.Date > DAChuyenNganh.Services.QuyUoc.HomNay || order.BaoGia.NgayHetHan?.Date < DAChuyenNganh.Services.QuyUoc.HomNay || order.NhaCungCap is not { DangHoatDong: true })
             return Conflict("Cần báo giá đã chọn còn hiệu lực trước khi gửi duyệt.");
         order.TrangThai = "ChoPheDuyet";
         _coSoDuLieu.LichSuPheDuyetDonHang.Add(new LichSuPheDuyetDonHang { DonDatHangId = id, NguoiThucHienId = actor, HanhDong = "GuiDuyet", ThoiDiem = DateTime.UtcNow });

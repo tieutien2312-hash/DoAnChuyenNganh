@@ -1,0 +1,12 @@
+@model List<DAChuyenNganh.Goc.Services.KhoaPasskeyGoc>
+@{ ViewData["Title"] = "Thiết bị xác thực"; }
+<div class="page-heading"><div><p class="eyebrow">TÀI KHOẢN PHÊ DUYỆT</p><h1>Passkey của bạn</h1><p class="page-description">Quản lý thiết bị xác nhận danh tính khi duyệt chứng từ.</p></div><a asp-controller="PheDuyetYeuCau" asp-action="DanhSach" class="btn btn-light">Về danh sách chờ duyệt</a></div>
+@if (TempData["ThongBao"] is string msg) { <div class="alert alert-success">@msg</div> }
+<section class="content-card"><p>Đã đăng ký @Model.Count/5 passkey. Để thêm thiết bị, mở một chứng từ chờ duyệt và chọn “Đăng ký thiết bị xác thực”. Mỗi địa chỉ web có bộ passkey riêng.</p><p class="form-note">Laptop cần Windows Hello/PIN hoặc thiết bị hỗ trợ. Điện thoại cần bật khóa màn hình và dùng HTTPS. Thông tin sinh trắc được xử lý trên thiết bị.</p>
+@if (Model.Count == 0) { <p class="text-secondary mb-0">Bạn chưa đăng ký passkey.</p> }
+@for (var i = 0; i < Model.Count; i++)
+{
+    var key = Model[i];
+    <div class="border rounded p-3 mb-3"><h2 class="h6">Passkey @(i + 1)</h2><p class="text-secondary">Đăng ký @DAChuyenNganh.Services.QuyUoc.GioVietNam(key.CreatedAt).ToString("dd/MM/yyyy HH:mm")</p><form asp-action="GoThietBi" method="post" class="d-flex gap-2 flex-wrap"><input type="hidden" name="credentialId" value="@key.CredentialId" /><label class="visually-hidden" for="pw-@i">Mật khẩu tài khoản web</label><input id="pw-@i" name="matKhau" type="password" class="form-control" style="max-width:320px" autocomplete="current-password" required placeholder="Mật khẩu tài khoản web" /><button class="btn btn-outline-danger">Gỡ passkey</button></form></div>
+}
+</section>

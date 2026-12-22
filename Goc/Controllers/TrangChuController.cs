@@ -42,7 +42,7 @@ public class TrangChuController : Controller
         if (!User.IsInRole(VaiTroHeThong.NhanVienBoPhan) && !User.IsInRole(VaiTroHeThong.QuanLyKhachSan))
             moHinh.DonGanDay = await _coSoDuLieu.DonDatHang.AsNoTracking().Include(x => x.NhaCungCap).OrderByDescending(x => x.NgayLap).ThenByDescending(x => x.Id).Take(6).ToListAsync();
         if (User.IsInRole(VaiTroHeThong.QuanTriVien) || User.IsInRole(VaiTroHeThong.KeToan) || User.IsInRole(VaiTroHeThong.QuanLyKhachSan))
-            moHinh.TaiChinh = await _baoCao.LayBaoCaoAsync(new DateTime(DateTime.Today.Year, DateTime.Today.Month, 1).AddMonths(-5), DateTime.Today);
+            moHinh.TaiChinh = await _baoCao.LayBaoCaoAsync(new DateTime(DAChuyenNganh.Services.QuyUoc.HomNay.Year, DAChuyenNganh.Services.QuyUoc.HomNay.Month, 1).AddMonths(-5), DAChuyenNganh.Services.QuyUoc.HomNay);
         return View(moHinh);
     }
 }

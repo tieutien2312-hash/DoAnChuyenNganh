@@ -14,9 +14,10 @@ namespace DAChuyenNganh.Goc.Controllers;
 [AutoValidateAntiforgeryToken]
 [EnableRateLimiting("xac-thuc")]
 [RequestSizeLimit(65536)]
-public class XacThucPheDuyetController(UserManager<NguoiDung> users, ChungTuXacThucService documents,
+public partial class XacThucPheDuyetController(UserManager<NguoiDung> users, ChungTuXacThucService documents,
     PhienXacThucStore store, IGuiMaXacThuc mail, ILogger<XacThucPheDuyetController> logger,
-    IConfiguration config, IWebHostEnvironment environment):Controller
+    IConfiguration config, IWebHostEnvironment environment, CoSoDuLieuGoc db, SignInManager<NguoiDung> signIn,
+    Fido2NetLib.IFido2 fido, PasskeyGocStore keys):Controller
 {
     [HttpGet]
     public async Task<IActionResult> XacNhan(string loai, int id)
@@ -27,7 +28,7 @@ public class XacThucPheDuyetController(UserManager<NguoiDung> users, ChungTuXacT
         if(user is null)return Forbid();
         try { vm.Email=EmailPheDuyet.CheDiaChi(EmailPheDuyet.NguoiNhan(user.Email??"",config,environment.IsDevelopment())); }
         catch(InvalidOperationException) { vm.Email="chưa cấu hình email nhận thực tế"; }
-        vm.CoPasskey=false;
+        vm.CoPasskey=(await keys.LayAsync(user.Id)).Count > 0;
         vm.HopThuCucBo=environment.IsDevelopment() && config["Email:Mode"]=="PickupDirectory";
         await documents.NguCanhAsync(vm.DauVanTay);
         return View(vm);

@@ -24,7 +24,7 @@ public class CongNoController : Controller
             .Include(x => x.GiaoDich).AsQueryable();
         if (quaHan)
         {
-            truyVan = truyVan.Where(x => x.HanThanhToan < DateTime.Today);
+            truyVan = truyVan.Where(x => x.HanThanhToan < DAChuyenNganh.Services.QuyUoc.HomNay);
         }
 
         var danhSach = await truyVan.OrderBy(x => x.HanThanhToan).ToListAsync();
@@ -44,7 +44,7 @@ public class CongNoController : Controller
             TongPhaiTra = cacKhoan.Sum(x => x.CongNo.TongTienPhaiTra),
             TongDaThanhToan = cacKhoan.Sum(x => x.DaThanhToan),
             TongConNo = cacKhoan.Sum(x => x.ConNo),
-            SoKhoanQuaHan = cacKhoan.Count(x => x.ConNo > 0 && x.CongNo.HanThanhToan.Date < DateTime.Today),
+            SoKhoanQuaHan = cacKhoan.Count(x => x.ConNo > 0 && x.CongNo.HanThanhToan.Date < DAChuyenNganh.Services.QuyUoc.HomNay),
             ChiXemQuaHan = quaHan
         });
     }

@@ -8,6 +8,7 @@ using Microsoft.AspNetCore.Mvc.ApplicationParts;
 using Microsoft.AspNetCore.Mvc.Controllers;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.EntityFrameworkCore;
+using Fido2NetLib;
 using System.Threading.RateLimiting;
 using BaoCaoService=DAChuyenNganh.Goc.Services.BaoCaoService;
 using ChungTuXacThucService=DAChuyenNganh.Goc.Services.ChungTuXacThucService;
@@ -27,6 +28,15 @@ public static class UngDungGoc
         builder.Services.AddScoped<BaoCaoService>();builder.Services.AddScoped<DAChuyenNganh.Goc.Services.XuatBaoCaoService>();builder.Services.AddHttpContextAccessor();builder.Services.AddMemoryCache();builder.Services.AddDistributedMemoryCache();
         builder.Services.AddSession(options=>{options.Cookie.HttpOnly=true;options.Cookie.IsEssential=true;options.Cookie.SameSite=SameSiteMode.Lax;options.IdleTimeout=TimeSpan.FromMinutes(20);});
         builder.Services.AddSingleton(TimeProvider.System);builder.Services.AddSingleton<PhienXacThucStore>();builder.Services.AddScoped<ChungTuXacThucService>();builder.Services.AddScoped<IGuiMaXacThuc,GuiMaXacThuc>();
+        builder.Services.AddSingleton<DiemKiemThu>();
+        builder.Services.AddScoped<DAChuyenNganh.Goc.Services.PasskeyGocStore>();
+        builder.Services.AddFido2(options =>
+        {
+            options.ServerDomain = builder.Configuration["Passkey:Domain"] ?? "localhost";
+            options.ServerName = "Tiên Quý · Thu mua vật tư";
+            options.Origins = builder.Configuration.GetSection("Passkey:Origins").Get<HashSet<string>>()
+                ?? ["http://localhost:5188", "https://localhost:7171"];
+        });
         builder.Services.AddAntiforgery(options=>options.HeaderName="X-CSRF-TOKEN");
         builder.Services.AddRateLimiter(options=>{options.RejectionStatusCode=429;options.AddPolicy("xac-thuc",context=>RateLimitPartition.GetFixedWindowLimiter(context.User.Identity?.Name??"anonymous",_=>new FixedWindowRateLimiterOptions{PermitLimit=60,Window=TimeSpan.FromMinutes(1),QueueLimit=0}));});
         builder.Services.AddIdentity<NguoiDung,IdentityRole>(options=>

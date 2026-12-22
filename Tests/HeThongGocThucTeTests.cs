@@ -22,6 +22,7 @@ public sealed class AppHeThongGoc : WebApplicationFactory<Program>
 {
     public HopThuKiemThu Mail { get; } = new();
     public DongHoKiemThu Clock { get; } = new();
+    public SuCoKiemThu Fault { get; } = new();
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
         builder.UseEnvironment("TestingGoc");
@@ -30,8 +31,9 @@ public sealed class AppHeThongGoc : WebApplicationFactory<Program>
             ["ConnectionStrings:KetNoiMacDinh"]="Server=localhost;Database=ThuMuaVatTuKhachSan;Integrated Security=True;Encrypt=True;TrustServerCertificate=True",
             ["Logging:LogLevel:Default"]="Warning"
             ,["Email:Mode"]="PickupDirectory"
+            ,["Passkey:Domain"]="localhost",["Passkey:Origins:0"]="http://localhost:5188"
         }));
-        builder.ConfigureServices(s => { s.RemoveAll<IGuiMaXacThuc>(); s.AddSingleton<IGuiMaXacThuc>(Mail); s.RemoveAll<TimeProvider>(); s.AddSingleton<TimeProvider>(Clock); });
+        builder.ConfigureServices(s => { s.RemoveAll<IGuiMaXacThuc>(); s.AddSingleton<IGuiMaXacThuc>(Mail); s.RemoveAll<TimeProvider>(); s.AddSingleton<TimeProvider>(Clock); s.RemoveAll<DiemKiemThu>(); s.AddSingleton<DiemKiemThu>(Fault); });
     }
     public async Task<T> Db<T>(Func<CoSoDuLieuGoc, Task<T>> action)
     { using var scope=Services.CreateScope(); return await action(scope.ServiceProvider.GetRequiredService<CoSoDuLieuGoc>()); }
@@ -167,10 +169,12 @@ public class HeThongGocThucTeTests
         await Approve("DonHang",orderId,"/PheDuyetDonHang/PheDuyet/");
         var lineId=await app.Db(d=>d.ChiTietDonDatHang.Where(x=>x.DonDatHangId==orderId).Select(x=>x.Id).SingleAsync());
 
-        Dictionary<string,string> Receipt(string quantity,string bad,string note="")=>new(){["DonDatHangId"]=orderId.ToString(),["NgayNhap"]=DateTime.Today.ToString("yyyy-MM-dd"),["GhiChu"]=note,["ChiTiet[0].ChiTietDonDatHangId"]=lineId.ToString(),["ChiTiet[0].TenVatTu"]="Vật tư kiểm thử",["ChiTiet[0].SoLuongThucNhan"]=quantity,["ChiTiet[0].SoLuongHong"]=bad};
+        int? damagedLineId = null;
+        Dictionary<string,string> Receipt(string quantity,string bad,string note="")=>new(){["MaYeuCau"]=Guid.NewGuid().ToString("N"),["DonDatHangId"]=orderId.ToString(),["NgayNhap"]=DateTime.Today.ToString("yyyy-MM-dd"),["GhiChu"]=note,["ChiTiet[0].ChiTietDonDatHangId"]=lineId.ToString(),["ChiTiet[0].TenVatTu"]="Vật tư kiểm thử",["ChiTiet[0].SoLuongThucNhan"]=quantity,["ChiTiet[0].SoLuongHong"]=bad,["ChiTiet[0].ChiTietPhieuNhapGocId"]=damagedLineId?.ToString()??"",["XacNhanNhaCungCap"]=string.IsNullOrEmpty(note)?"":"KIỂM THỬ · NCC xác nhận thay hai khăn hỏng"};
         Assert.Equal(HttpStatusCode.OK,(await warehouse.Form("/NhapHang/ThemMoi",Receipt("2","3"))).StatusCode);
         Assert.Equal(0,await app.Db(d=>d.PhieuNhapHang.CountAsync(x=>x.DonDatHangId==orderId)));
         Assert.Equal(HttpStatusCode.Redirect,(await warehouse.Form("/NhapHang/ThemMoi",Receipt("20","2"))).StatusCode);
+        damagedLineId = await app.Db(d=>d.ChiTietPhieuNhap.Where(x=>x.PhieuNhapHang!.DonDatHangId==orderId).Select(x=>x.Id).SingleAsync());
         Assert.Equal("DaGiaoMotPhan",await app.Db(d=>d.DonDatHang.Where(x=>x.Id==orderId).Select(x=>x.TrangThai).SingleAsync()));
         var invoiceForm=new Dictionary<string,string>{{"DonDatHangId",orderId.ToString()},{"SoHoaDon",tag+"-HD"},{"NgayHoaDon",DateTime.Today.ToString("yyyy-MM-dd")},{"HanThanhToan",DateTime.Today.AddDays(30).ToString("yyyy-MM-dd")},{"ChiTiet[0].ChiTietDonDatHangId",lineId.ToString()},{"ChiTiet[0].TenVatTu","Vật tư kiểm thử"},{"ChiTiet[0].SoLuong","20"},{"ChiTiet[0].DonGia","100000"}};
         invoiceForm["SoHoaDon"]=tag+"-HD-SAI";
@@ -193,7 +197,7 @@ public class HeThongGocThucTeTests
         Assert.Equal(HttpStatusCode.Redirect,(await accountant.Form("/DoiChieuChungTu/DoiChieu/"+invoiceId)).StatusCode);
         Assert.Equal(HttpStatusCode.Conflict,(await accountant.Form("/DoiChieuChungTu/DoiChieu/"+invoiceId)).StatusCode);
         var debtId=await app.Db(d=>d.CongNoPhaiTra.Where(x=>x.HoaDonMuaHangId==invoiceId).Select(x=>x.Id).SingleAsync());
-        Dictionary<string,string> Pay(string amount,string reference)=>new(){["CongNoPhaiTraId"]=debtId.ToString(),["NgayThanhToan"]=DateTime.Today.ToString("yyyy-MM-dd"),["SoTien"]=amount,["PhuongThuc"]="ChuyenKhoan",["MaGiaoDich"]=tag+reference,["GhiChu"]="KIỂM THỬ · không phát sinh chuyển tiền thực tế"};
+        Dictionary<string,string> Pay(string amount,string reference)=>new(){["MaYeuCau"]=Guid.NewGuid().ToString("N"),["CongNoPhaiTraId"]=debtId.ToString(),["NgayThanhToan"]=DateTime.Today.ToString("yyyy-MM-dd"),["SoTien"]=amount,["PhuongThuc"]="ChuyenKhoan",["MaGiaoDich"]=tag+reference,["GhiChu"]="KIỂM THỬ · không phát sinh chuyển tiền thực tế"};
         Assert.Equal(HttpStatusCode.OK,(await accountant.Form("/ThanhToan/GhiNhan",Pay("2000001","-VUOT"))).StatusCode);
         Assert.Equal(0,await app.Db(d=>d.GiaoDichThanhToan.CountAsync(x=>x.CongNoPhaiTraId==debtId)));
         Assert.Equal(HttpStatusCode.Redirect,(await accountant.Form("/ThanhToan/GhiNhan",Pay("1200000","-TT1"))).StatusCode);

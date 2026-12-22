@@ -15,7 +15,7 @@
             @foreach (var muc in Model)
             {
                 <tr>
-                    <td>@muc.NgayThanhToan.ToLocalTime().ToString("dd/MM/yyyy")</td>
+                    <td>@muc.NgayThanhToan.ToString("dd/MM/yyyy")</td>
                     <td>@muc.CongNoPhaiTra?.NhaCungCap?.TenNhaCungCap</td>
                     <td><a asp-controller="CongNo" asp-action="ChiTiet" asp-route-id="@muc.CongNoPhaiTraId">@muc.CongNoPhaiTra?.HoaDonMuaHang?.SoHoaDon</a></td>
                     <td>@(muc.PhuongThuc switch { "ChuyenKhoan" => "Chuyển khoản", "TienMat" => "Tiền mặt", "The" => "Thẻ", _ => muc.PhuongThuc })</td>

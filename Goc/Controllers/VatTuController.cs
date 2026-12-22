@@ -70,9 +70,9 @@ public class VatTuController : Controller
 
         _coSoDuLieu.VatTu.Add(new VatTu
         {
-            MaVatTu = moHinh.MaVatTu.Trim(),
-            TenVatTu = moHinh.TenVatTu.Trim(),
-            DonViTinh = moHinh.DonViTinh.Trim(),
+            MaVatTu = (moHinh.MaVatTu ?? string.Empty).Trim(),
+            TenVatTu = (moHinh.TenVatTu ?? string.Empty).Trim(),
+            DonViTinh = (moHinh.DonViTinh ?? string.Empty).Trim(),
             MoTa = moHinh.MoTa?.Trim(),
             DanhMucVatTuId = moHinh.DanhMucVatTuId
         });
@@ -126,9 +126,9 @@ public class VatTuController : Controller
             return View(moHinh);
         }
 
-        vatTu.MaVatTu = moHinh.MaVatTu.Trim();
-        vatTu.TenVatTu = moHinh.TenVatTu.Trim();
-        vatTu.DonViTinh = moHinh.DonViTinh.Trim();
+        vatTu.MaVatTu = (moHinh.MaVatTu ?? string.Empty).Trim();
+        vatTu.TenVatTu = (moHinh.TenVatTu ?? string.Empty).Trim();
+        vatTu.DonViTinh = (moHinh.DonViTinh ?? string.Empty).Trim();
         vatTu.MoTa = moHinh.MoTa?.Trim();
         vatTu.DanhMucVatTuId = moHinh.DanhMucVatTuId;
         await _coSoDuLieu.SaveChangesAsync();
@@ -154,7 +154,7 @@ public class VatTuController : Controller
 
     private async Task KiemTraVatTuAsync(VatTuFormViewModel moHinh, int? boQuaId = null)
     {
-        var maVatTu = moHinh.MaVatTu.Trim();
+        var maVatTu = (moHinh.MaVatTu ?? string.Empty).Trim();
         var biTrungMa = await _coSoDuLieu.VatTu.AnyAsync(x =>
             x.MaVatTu == maVatTu && (!boQuaId.HasValue || x.Id != boQuaId.Value));
         if (biTrungMa)

@@ -12,6 +12,7 @@ public sealed class DoChinhXacThapPhanAttribute(int digits) : ValidationAttribut
 
 public static class TienTe
 {
+    public const decimal GioiHanSoTien = 9999999999999999.99m;
     public static decimal ThanhTien(decimal quantity, decimal unitPrice)
         => decimal.Round(quantity * unitPrice, 2, MidpointRounding.AwayFromZero);
 }

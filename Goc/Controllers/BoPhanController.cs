@@ -30,7 +30,7 @@ public class BoPhanController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> ThemMoi(BoPhanViewModel moHinh)
     {
-        var maBoPhan = moHinh.MaBoPhan.Trim();
+        var maBoPhan = (moHinh.MaBoPhan ?? string.Empty).Trim();
         if (await _coSoDuLieu.BoPhan.AnyAsync(x => x.MaBoPhan == maBoPhan))
         {
             ModelState.AddModelError(nameof(moHinh.MaBoPhan), "Mã bộ phận đã tồn tại.");
@@ -45,7 +45,7 @@ public class BoPhanController : Controller
         _coSoDuLieu.BoPhan.Add(new BoPhan
         {
             MaBoPhan = maBoPhan,
-            TenBoPhan = moHinh.TenBoPhan.Trim()
+            TenBoPhan = (moHinh.TenBoPhan ?? string.Empty).Trim()
         });
         await _coSoDuLieu.SaveChangesAsync();
         TempData["ThongBao"] = "Đã thêm bộ phận.";

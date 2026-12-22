@@ -5,6 +5,14 @@ namespace DAChuyenNganh.Goc.Models.ViewModels;
 
 public class HoaDonFormViewModel
 {
+    public int? HoaDonGocId { get; set; }
+    public bool LaThayThe { get; set; }
+    public string? RowVersion { get; set; }
+    [StringLength(300)]
+    public string? LyDo { get; set; }
+    [Range(typeof(decimal), "0", "9999999999999999.99")]
+    [DAChuyenNganh.Goc.Models.DoChinhXacThapPhan(2)]
+    public decimal? TongTienKeKhai { get; set; }
     public int DonDatHangId { get; set; }
     public string? SoDonDatHang { get; set; }
 
@@ -12,10 +20,10 @@ public class HoaDonFormViewModel
     public string SoHoaDon { get; set; } = string.Empty;
 
     [DataType(DataType.Date)]
-    public DateTime NgayHoaDon { get; set; } = DateTime.Today;
+    public DateTime NgayHoaDon { get; set; } = DAChuyenNganh.Services.QuyUoc.HomNay;
 
     [DataType(DataType.Date)]
-    public DateTime HanThanhToan { get; set; } = DateTime.Today.AddDays(30);
+    public DateTime HanThanhToan { get; set; } = DAChuyenNganh.Services.QuyUoc.HomNay.AddDays(30);
 
     [MinLength(1, ErrorMessage = "Hóa đơn phải có ít nhất một dòng.")]
     public List<ChiTietHoaDonInputViewModel> ChiTiet { get; set; } = [];
@@ -45,4 +53,15 @@ public class ChiTietHoaDonViewModel
 {
     public HoaDonMuaHang HoaDon { get; set; } = new();
     public List<KetQuaDoiChieu> KetQuaDoiChieu { get; set; } = [];
+    public bool ChoPhepDieuChinh { get; set; }
+    public List<LichSuThaoTac> LichSu { get; set; } = [];
+    public Dictionary<string, string> TenNguoiDung { get; set; } = [];
+}
+
+public class HuyHoaDonViewModel
+{
+    [Required, StringLength(300)]
+    public string LyDo { get; set; } = string.Empty;
+    [Required]
+    public string RowVersion { get; set; } = string.Empty;
 }

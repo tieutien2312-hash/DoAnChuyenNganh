@@ -6,6 +6,8 @@ using DAChuyenNganh.Goc.Models.ViewModels;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using DAChuyenNganh.Goc.Services;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace DAChuyenNganh.Goc.Controllers;
 
@@ -44,7 +46,9 @@ public class NhapHangController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> ThemMoi(PhieuNhapFormViewModel moHinh)
     {
-        if (moHinh.NgayNhap.Date > DateTime.Today)
+        if (!Guid.TryParseExact(moHinh.MaYeuCau, "N", out _))
+            ModelState.AddModelError(nameof(moHinh.MaYeuCau), "Mã biểu mẫu không hợp lệ; hãy mở lại màn hình nhận hàng.");
+        if (moHinh.NgayNhap.Date > DAChuyenNganh.Services.QuyUoc.HomNay)
         {
             ModelState.AddModelError(nameof(moHinh.NgayNhap), "Ngày nhập không được ở tương lai.");
         }
@@ -67,6 +71,17 @@ public class NhapHangController : Controller
         }
 
         await using var giaoDich = await _coSoDuLieu.Database.BeginTransactionAsync(IsolationLevel.Serializable);
+        await DAChuyenNganh.Goc.Services.GiaoDichNghiepVu.KhoaDonAsync(_coSoDuLieu, moHinh.DonDatHangId);
+        var bienNhan = await _coSoDuLieu.LichSuThaoTac.AsNoTracking().SingleOrDefaultAsync(x =>
+            x.NghiepVu == "NhapHang" && x.HanhDong == "BienNhanBieuMau" && x.MaChungTu == $"PN-{moHinh.DonDatHangId}-{moHinh.MaYeuCau}");
+        if (bienNhan is not null)
+        {
+            var saved = System.Text.Json.JsonSerializer.Deserialize<BienNhanNhapHang>(bienNhan.ChiTiet!);
+            if (bienNhan.NguoiDungId != nguoiDungId || saved?.DonId != moHinh.DonDatHangId)
+                return Conflict("Mã biểu mẫu đã được sử dụng cho chứng từ khác.");
+            TempData["ThongBao"] = "Phiếu nhận hàng đã được lưu trước đó; không ghi nhận trùng.";
+            return RedirectToAction(nameof(ChiTiet), new { id = saved.PhieuId });
+        }
         var donDatHang = await _coSoDuLieu.DonDatHang.Include(x => x.ChiTiet)
             .SingleOrDefaultAsync(x => x.Id == moHinh.DonDatHangId);
         if (donDatHang is null)
@@ -79,6 +94,9 @@ public class NhapHangController : Controller
             return Conflict("Chỉ đơn đã duyệt và còn hàng cần nhận mới được nhập kho.");
         }
 
+        if (moHinh.NgayNhap.Date < DAChuyenNganh.Services.QuyUoc.GioVietNam(donDatHang.NgayLap).Date)
+            ModelState.AddModelError(nameof(moHinh.NgayNhap), "Ngày nhập không được trước ngày lập đơn đặt hàng.");
+
         var chiTietDonIds = donDatHang.ChiTiet.Select(x => x.Id).ToHashSet();
         if (moHinh.ChiTiet.Any(x => !chiTietDonIds.Contains(x.ChiTietDonDatHangId)))
         {
@@ -90,6 +108,8 @@ public class NhapHangController : Controller
             .GroupBy(x => x.ChiTietDonDatHangId)
             .Select(x => new { Id = x.Key, SoLuong = x.Sum(y => y.SoLuongThucNhan), HangTot = x.Sum(y => y.SoLuongThucNhan - y.SoLuongHong) })
             .ToDictionaryAsync(x => x.Id);
+        var hoSoDaGiaoBu = await HoSoGiaoBu.DocAsync(_coSoDuLieu, donDatHang.Id);
+        var hoSoMoi = new List<HoSoGiaoBu>();
         foreach (var dong in moHinh.ChiTiet)
         {
             var dongDon = donDatHang.ChiTiet.Single(x => x.Id == dong.ChiTietDonDatHangId);
@@ -101,8 +121,19 @@ public class NhapHangController : Controller
                 ModelState.AddModelError(nameof(moHinh.ChiTiet),
                     $"Số lượng nhận/hỏng vượt giới hạn của dòng {dong.TenVatTu}.");
             }
-            if ((daNhanDong?.SoLuong ?? 0) + dong.SoLuongThucNhan > dongDon.SoLuong && string.IsNullOrWhiteSpace(moHinh.GhiChu))
-                ModelState.AddModelError(nameof(moHinh.GhiChu), "Giao bù hàng hỏng phải ghi rõ lý do và thông tin xác nhận với nhà cung cấp.");
+            var luongGiaoBu = Math.Min(dong.SoLuongThucNhan, Math.Max(0, (daNhanDong?.SoLuong ?? 0) + dong.SoLuongThucNhan - dongDon.SoLuong));
+            if (luongGiaoBu > 0)
+            {
+                if (string.IsNullOrWhiteSpace(moHinh.GhiChu) || moHinh.GhiChu.Length > 300 || string.IsNullOrWhiteSpace(moHinh.XacNhanNhaCungCap))
+                    ModelState.AddModelError(nameof(moHinh.GhiChu), "Giao bù hàng hỏng cần lý do tối đa 300 ký tự và thông tin nhà cung cấp xác nhận.");
+                var goc = await _coSoDuLieu.ChiTietPhieuNhap.AsNoTracking().Include(x => x.PhieuNhapHang)
+                    .SingleOrDefaultAsync(x => x.Id == dong.ChiTietPhieuNhapGocId && x.ChiTietDonDatHangId == dong.ChiTietDonDatHangId && x.PhieuNhapHang!.DonDatHangId == donDatHang.Id);
+                var daBu = hoSoDaGiaoBu.Where(x => x.DongPhieuGocId == dong.ChiTietPhieuNhapGocId).Sum(x => x.SoLuong);
+                if (goc is null || goc.SoLuongHong - daBu < luongGiaoBu || moHinh.NgayNhap.Date < goc.PhieuNhapHang!.NgayNhap.Date)
+                    ModelState.AddModelError(nameof(moHinh.ChiTiet), "Phải chọn phiếu hỏng thuộc đúng dòng đơn, còn đủ lượng chưa giao bù và ngày không sau phiếu mới.");
+                else hoSoMoi.Add(new HoSoGiaoBu(donDatHang.Id, goc.Id, goc.PhieuNhapHangId, goc.PhieuNhapHang.SoPhieuNhap,
+                    luongGiaoBu, moHinh.GhiChu?.Trim() ?? "", moHinh.XacNhanNhaCungCap?.Trim() ?? ""));
+            }
         }
 
         if (!ModelState.IsValid || moHinh.ChiTiet.All(x => x.SoLuongThucNhan == 0))
@@ -116,6 +147,9 @@ public class NhapHangController : Controller
             var moHinhMoi = await TaoMoHinhPhieuNhapAsync(moHinh.DonDatHangId, moHinh.ChiTiet, moHinh.GhiChu);
             return moHinhMoi is null ? NotFound() : View(moHinhMoi);
         }
+
+        if (hoSoMoi.Any(x => x.ToJson().Length > 1000))
+            return BadRequest("Thông tin xác nhận quá dài. Hãy rút gọn lý do và nội dung nhà cung cấp xác nhận.");
 
         var phieuNhap = new PhieuNhapHang
         {
@@ -133,6 +167,8 @@ public class NhapHangController : Controller
             }).ToList()
         };
         _coSoDuLieu.PhieuNhapHang.Add(phieuNhap);
+        foreach (var hoSo in hoSoMoi)
+            _coSoDuLieu.LichSuThaoTac.Add(new LichSuThaoTac { NguoiDungId = nguoiDungId, NghiepVu = "NhapHang", HanhDong = "GiaoBuHangHong", MaChungTu = phieuNhap.SoPhieuNhap, ChiTiet = hoSo.ToJson() });
 
         // Hạn mức theo hàng tốt còn thiếu. Phần vật lý vượt lượng đặt chỉ bù được lượng hỏng đã có và phải ghi lý do.
         var daNhanTot=await _coSoDuLieu.ChiTietPhieuNhap
@@ -143,7 +179,8 @@ public class NhapHangController : Controller
         var soLuongDuSauPhieu = donDatHang.ChiTiet.All(x =>
             daNhanTot.GetValueOrDefault(x.Id) +
             moHinh.ChiTiet.Where(y => y.ChiTietDonDatHangId == x.Id).Sum(y => y.SoLuongThucNhan-y.SoLuongHong) >= x.SoLuong);
-        donDatHang.TrangThai = soLuongDuSauPhieu ? "DaGiaoDu" : "DaGiaoMotPhan";
+        var tongHangTot = daNhanTot.Values.Sum() + moHinh.ChiTiet.Sum(x => x.SoLuongThucNhan - x.SoLuongHong);
+        donDatHang.TrangThai = soLuongDuSauPhieu ? "DaGiaoDu" : tongHangTot > 0 ? "DaGiaoMotPhan" : "DaPheDuyet";
         _coSoDuLieu.LichSuThaoTac.Add(new LichSuThaoTac
         {
             NguoiDungId = nguoiDungId,
@@ -155,6 +192,9 @@ public class NhapHangController : Controller
 
         try
         {
+            await _coSoDuLieu.SaveChangesAsync();
+            HttpContext.RequestServices.GetRequiredService<DAChuyenNganh.Services.DiemKiemThu>().SauKhiLuu("Goc.SauNhapHang");
+            _coSoDuLieu.LichSuThaoTac.Add(new LichSuThaoTac { NguoiDungId = nguoiDungId, NghiepVu = "NhapHang", HanhDong = "BienNhanBieuMau", MaChungTu = $"PN-{donDatHang.Id}-{moHinh.MaYeuCau}", ChiTiet = System.Text.Json.JsonSerializer.Serialize(new BienNhanNhapHang(donDatHang.Id, phieuNhap.Id)) });
             await _coSoDuLieu.SaveChangesAsync();
             await giaoDich.CommitAsync();
         }
@@ -175,7 +215,10 @@ public class NhapHangController : Controller
             .Include(x => x.DonDatHang).Include(x => x.ChiTiet)
             .ThenInclude(x => x.ChiTietDonDatHang).ThenInclude(x => x!.VatTu)
             .SingleOrDefaultAsync(x => x.Id == id);
-        return phieuNhap is null ? NotFound() : View(new ChiTietPhieuNhapViewModel { PhieuNhap = phieuNhap });
+        if (phieuNhap is null) return NotFound();
+        var hoSo = await HoSoGiaoBu.DocAsync(_coSoDuLieu, phieuNhap.DonDatHangId);
+        var audit = await _coSoDuLieu.LichSuThaoTac.AsNoTracking().Where(x => x.MaChungTu == phieuNhap.SoPhieuNhap && x.HanhDong == "GiaoBuHangHong").Select(x => x.ChiTiet!).ToListAsync();
+        return View(new ChiTietPhieuNhapViewModel { PhieuNhap = phieuNhap, HoSoGiaoBu = hoSo.Where(x => audit.Contains(x.ToJson())).ToList() });
     }
 
     private async Task<PhieuNhapFormViewModel?> TaoMoHinhPhieuNhapAsync(
@@ -201,7 +244,7 @@ public class NhapHangController : Controller
             .Where(x => x.SoLuong > daNhan.GetValueOrDefault(x.Id))
             .Select(x =>
             {
-                var giaTri = giaTriNhap?.SingleOrDefault(y => y.ChiTietDonDatHangId == x.Id);
+                var giaTri = giaTriNhap?.FirstOrDefault(y => y.ChiTietDonDatHangId == x.Id);
                 return new ChiTietPhieuNhapInputViewModel
                 {
                     ChiTietDonDatHangId = x.Id,
@@ -211,15 +254,25 @@ public class NhapHangController : Controller
                     SoLuongThucNhan = giaTri?.SoLuongThucNhan ?? 0,
                     SoLuongHong = giaTri?.SoLuongHong ?? 0,
                     TinhTrang = giaTri?.TinhTrang
+                    ,ChiTietPhieuNhapGocId = giaTri?.ChiTietPhieuNhapGocId
                 };
             }).ToList();
+        var hoSoBu = await HoSoGiaoBu.DocAsync(_coSoDuLieu, donDatHang.Id);
+        var phieuHong = await _coSoDuLieu.ChiTietPhieuNhap.AsNoTracking().Include(x => x.PhieuNhapHang)
+            .Where(x => x.PhieuNhapHang!.DonDatHangId == donDatHang.Id && x.SoLuongHong > 0).ToListAsync();
+        foreach (var dong in dongNhap)
+            dong.PhieuHong = phieuHong.Where(x => x.ChiTietDonDatHangId == dong.ChiTietDonDatHangId && x.SoLuongHong > hoSoBu.Where(y => y.DongPhieuGocId == x.Id).Sum(y => y.SoLuong))
+                .Select(x => new SelectListItem($"{x.PhieuNhapHang!.SoPhieuNhap} · hỏng chưa bù {x.SoLuongHong - hoSoBu.Where(y => y.DongPhieuGocId == x.Id).Sum(y => y.SoLuong):0.###}", x.Id.ToString(), dong.ChiTietPhieuNhapGocId == x.Id)).ToList();
 
         return new PhieuNhapFormViewModel
         {
+            MaYeuCau = Guid.NewGuid().ToString("N"),
             DonDatHangId = donDatHang.Id,
             SoDonDatHang = donDatHang.SoDonDatHang,
             GhiChu = ghiChu,
             ChiTiet = dongNhap
         };
     }
+
+    private record BienNhanNhapHang(int DonId, int PhieuId);
 }

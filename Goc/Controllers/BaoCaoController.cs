@@ -20,7 +20,7 @@ public class BaoCaoController : Controller
     [HttpGet]
     public async Task<IActionResult> DanhSach(DateTime? tuNgay, DateTime? denNgay, int? boPhanId=null, int? nhaCungCapId=null, int? nhomId=null)
     {
-        var ngayKetThuc = denNgay?.Date ?? DateTime.Today;
+        var ngayKetThuc = denNgay?.Date ?? DAChuyenNganh.Services.QuyUoc.HomNay;
         var dauThang = new DateTime(ngayKetThuc.Year, ngayKetThuc.Month, 1);
         var ngayBatDau = tuNgay?.Date ?? dauThang.AddMonths(-Math.Min(11, (dauThang.Year - 1) * 12 + dauThang.Month - 1));
         if (ngayBatDau > ngayKetThuc)
@@ -34,8 +34,8 @@ public class BaoCaoController : Controller
 
         if (!ModelState.IsValid)
         {
-            ngayBatDau = new DateTime(DateTime.Today.Year, DateTime.Today.Month, 1).AddMonths(-11);
-            ngayKetThuc = DateTime.Today;
+            ngayBatDau = new DateTime(DAChuyenNganh.Services.QuyUoc.HomNay.Year, DAChuyenNganh.Services.QuyUoc.HomNay.Month, 1).AddMonths(-11);
+            ngayKetThuc = DAChuyenNganh.Services.QuyUoc.HomNay;
         }
 
         var moHinh = await _baoCaoService.LayBaoCaoAsync(ngayBatDau, ngayKetThuc, boPhanId, nhaCungCapId, nhomId);

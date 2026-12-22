@@ -36,7 +36,7 @@
                     <td class="fw-semibold">@don.SoDonDatHang</td>
                     <td>@don.YeuCauMua?.SoYeuCau</td>
                     <td>@don.NhaCungCap?.TenNhaCungCap</td>
-                    <td>@don.NgayLap.ToLocalTime().ToString("dd/MM/yyyy")</td>
+                    <td>@DAChuyenNganh.Services.QuyUoc.GioVietNam(don.NgayLap).ToString("dd/MM/yyyy")</td>
                     <td class="text-end">@don.TongTien.ToString("N0",HienThi.VanHoa) ₫</td>
                     <td><span class="badge text-bg-light">@tenTrangThai</span></td>
                     <td class="text-end"><a asp-action="ChiTiet" asp-route-id="@don.Id" class="btn btn-sm btn-outline-primary">Chi tiết</a>

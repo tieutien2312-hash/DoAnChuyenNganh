@@ -1,10 +1,12 @@
 @model DAChuyenNganh.Goc.Models.ViewModels.HoaDonFormViewModel
 @{
-    ViewData["Title"] = "Ghi nhận hóa đơn";
+    var ten = Model.HoaDonGocId.HasValue ? Model.LaThayThe ? "Thay thế hóa đơn" : "Sửa hóa đơn chưa ghi nợ" : "Ghi nhận hóa đơn";
+    ViewData["Title"] = ten;
 }
-<div class="page-heading"><div><p class="eyebrow">KẾ TOÁN</p><h1>Ghi nhận hóa đơn mua hàng</h1><p class="text-secondary mb-0">Đơn @Model.SoDonDatHang</p></div></div>
-<form asp-action="ThemMoi" method="post">
+<div class="page-heading"><div><p class="eyebrow">KẾ TOÁN</p><h1>@ten</h1><p class="text-secondary mb-0">Đơn @Model.SoDonDatHang</p></div></div>
+<form asp-action="@(Model.HoaDonGocId.HasValue ? Model.LaThayThe ? "ThayThe" : "Sua" : "ThemMoi")" asp-route-id="@Model.HoaDonGocId" method="post">
     <input asp-for="DonDatHangId" type="hidden" />
+    <input asp-for="RowVersion" type="hidden" />
     <div asp-validation-summary="All" class="alert alert-danger"></div>
     <section class="content-card mb-3">
         <div class="row g-3">
@@ -24,6 +26,11 @@
                 <span asp-validation-for="HanThanhToan" class="text-danger"></span>
             </div>
         </div>
+        <div class="mt-3"><label asp-for="TongTienKeKhai" class="form-label">Tổng tiền trên hóa đơn nhà cung cấp (₫)</label><input asp-for="TongTienKeKhai" type="number" min="0" step="0.01" class="form-control" /><span asp-validation-for="TongTienKeKhai" class="text-danger"></span><p class="form-note">Nhập đúng số tiền được nhà cung cấp kê khai để đối chiếu với chi tiết. Bỏ trống để tính từ các dòng. Phạm vi chưa gồm thuế và phụ phí.</p></div>
+        @if (Model.HoaDonGocId.HasValue)
+        {
+            <div class="mt-3"><label asp-for="LyDo" class="form-label">Lý do điều chỉnh / thay thế *</label><textarea asp-for="LyDo" maxlength="300" required class="form-control"></textarea><span asp-validation-for="LyDo" class="text-danger"></span><p class="form-note">Lưu lại nội dung trước và sau, người thực hiện và thời điểm. Hóa đơn thay thế dùng số mới; bản cũ được hủy và giữ nguyên để tra cứu.</p></div>
+        }
     </section>
     <section class="content-card">
         <h2 class="h5 mb-3">Chi tiết hóa đơn</h2>
@@ -34,7 +41,7 @@
         }
         <div class="table-responsive">
             <table class="table align-middle">
-                <thead><tr><th>Vật tư</th><th class="text-end">Đã nhận</th><th>Số lượng trên hóa đơn</th><th>Đơn giá trên hóa đơn (₫)</th></tr></thead>
+                <thead><tr><th>Vật tư</th><th class="text-end">Hàng tốt chưa dùng</th><th>Số lượng trên hóa đơn</th><th>Đơn giá trên hóa đơn (₫)</th></tr></thead>
                 <tbody>
                 @for (var chiSo = 0; chiSo < Model.ChiTiet.Count; chiSo++)
                 {
@@ -49,7 +56,7 @@
                             <input type="hidden" name="ChiTiet[@chiSo].SoLuongDaNhan" value="@Model.ChiTiet[chiSo].SoLuongDaNhan" />
                         </td>
                         <td>
-                            <input name="ChiTiet[@chiSo].SoLuong" value="@Model.ChiTiet[chiSo].SoLuong" type="number" min="0.001" step="0.001" max="@Model.ChiTiet[chiSo].SoLuongDaNhan" class="form-control" required />
+                            <input name="ChiTiet[@chiSo].SoLuong" value="@Model.ChiTiet[chiSo].SoLuong" type="number" min="0.001" step="0.001" class="form-control" required />
                         </td>
                         <td>
                             <input name="ChiTiet[@chiSo].DonGia" value="@Model.ChiTiet[chiSo].DonGia" type="number" min="0" step="0.01" class="form-control" required />
@@ -59,7 +66,7 @@
                 </tbody>
             </table>
         </div>
-        <p class="text-secondary small">Tổng tiền được tính phía máy chủ. Hóa đơn sẽ được xác nhận và công nợ tạo ra chỉ sau khi đối chiếu đủ điều kiện.</p>
+        <p class="text-secondary small">Nhập đúng lượng và giá trên chứng từ nhà cung cấp, kể cả khi có sai lệch. Công nợ chỉ phát sinh sau khi đối chiếu đạt: đúng đơn, nhà cung cấp, lượng hàng tốt còn khả dụng, đơn giá và tổng kê khai.</p>
         <div class="d-flex gap-2">
             <button type="submit" class="btn btn-primary" disabled="@(Model.ChiTiet.Count == 0)">Lưu hóa đơn</button>
             <a asp-controller="DonDatHang" asp-action="ChiTiet" asp-route-id="@Model.DonDatHangId" class="btn btn-light">Hủy</a>

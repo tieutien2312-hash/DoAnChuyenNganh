@@ -15,7 +15,7 @@ public class BaoGiaFormViewModel
     public string SoBaoGia { get; set; } = string.Empty;
 
     [DataType(DataType.Date)]
-    public DateTime NgayBaoGia { get; set; } = DateTime.Today;
+    public DateTime NgayBaoGia { get; set; } = DAChuyenNganh.Services.QuyUoc.HomNay;
 
     [DataType(DataType.Date)]
     public DateTime? NgayHetHan { get; set; }

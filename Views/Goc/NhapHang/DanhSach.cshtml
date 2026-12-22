@@ -21,7 +21,7 @@
                 <tr>
                     <td class="fw-semibold">@phieu.SoPhieuNhap</td>
                     <td>@phieu.DonDatHang?.SoDonDatHang</td>
-                    <td>@phieu.NgayNhap.ToLocalTime().ToString("dd/MM/yyyy")</td>
+                    <td>@phieu.NgayNhap.ToString("dd/MM/yyyy")</td>
                     <td class="text-end"><a asp-action="ChiTiet" asp-route-id="@phieu.Id" class="btn btn-sm btn-outline-primary">Chi tiết</a></td>
                 </tr>
             }

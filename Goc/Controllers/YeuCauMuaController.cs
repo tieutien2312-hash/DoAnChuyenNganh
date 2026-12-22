@@ -292,7 +292,7 @@ public class YeuCauMuaController : Controller
 
     private async Task KiemTraYeuCauAsync(YeuCauMuaFormViewModel moHinh)
     {
-        if (moHinh.NgayCanHang.Date < DateTime.Today)
+        if (moHinh.NgayCanHang.Date < DAChuyenNganh.Services.QuyUoc.HomNay)
         {
             ModelState.AddModelError(nameof(moHinh.NgayCanHang), "Ngày cần hàng không được ở quá khứ.");
         }

@@ -5,7 +5,8 @@
 <div class="page-heading"><div><p class="eyebrow">KHO VẬN</p><h1>@Model.PhieuNhap.SoPhieuNhap</h1></div></div>
 <section class="content-card">
     <p>Đơn đặt hàng: <a asp-controller="DonDatHang" asp-action="ChiTiet" asp-route-id="@Model.PhieuNhap.DonDatHangId">@Model.PhieuNhap.DonDatHang?.SoDonDatHang</a></p>
-    <p>Ngày nhập: @Model.PhieuNhap.NgayNhap.ToLocalTime().ToString("dd/MM/yyyy")</p>
+    <p>Ngày nhập: @Model.PhieuNhap.NgayNhap.ToString("dd/MM/yyyy")</p>
+    <p>Ghi chú: @Model.PhieuNhap.GhiChu</p>
     <div class="table-responsive">
         <table class="table align-middle mb-0">
             <thead><tr><th>Vật tư</th><th class="text-end">Thực nhận</th><th class="text-end">Hỏng</th><th>Tình trạng</th></tr></thead>
@@ -23,3 +24,7 @@
         </table>
     </div>
 </section>
+@if (Model.HoSoGiaoBu.Count > 0)
+{
+    <section class="content-card mt-3"><h2 class="h5">Hồ sơ giao bù hàng hỏng</h2>@foreach (var hoSo in Model.HoSoGiaoBu) { <div class="mb-3"><a asp-action="ChiTiet" asp-route-id="@hoSo.PhieuGocId">Phiếu gốc @hoSo.SoPhieuGoc</a><p class="mb-1">Lượng giao bù: @hoSo.SoLuong.ToString("0.###",HienThi.VanHoa) · @hoSo.LyDo</p><p class="mb-0 text-secondary">Xác nhận nhà cung cấp: @hoSo.XacNhan</p></div> }</section>
+}

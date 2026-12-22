@@ -35,7 +35,7 @@
                     <td>@muc.CongNo.HoaDonMuaHang?.SoHoaDon</td>
                     <td>
                         @muc.CongNo.HanThanhToan.ToString("dd/MM/yyyy")
-                        @if (muc.ConNo > 0 && muc.CongNo.HanThanhToan.Date < DateTime.Today)
+                        @if (muc.ConNo > 0 && muc.CongNo.HanThanhToan.Date < DAChuyenNganh.Services.QuyUoc.HomNay)
                         {
                             <span class="badge text-bg-danger">Quá hạn</span>
                         }

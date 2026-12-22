@@ -24,7 +24,7 @@ public class DoiChieuChungTuController : Controller
     {
         var hoaDon = await _coSoDuLieu.HoaDonMuaHang.AsNoTracking()
             .Include(x => x.DonDatHang).Include(x => x.NhaCungCap)
-            .Where(x => x.TrangThai != "HopLe")
+            .Where(x => x.TrangThai == "ChoDoiChieu" || x.TrangThai == "KhongHopLe")
             .OrderBy(x => x.NgayHoaDon).ToListAsync();
         return View(new DanhSachHoaDonViewModel { HoaDon = hoaDon });
     }
@@ -39,7 +39,11 @@ public class DoiChieuChungTuController : Controller
             return Forbid();
         }
 
+        var donId = await _coSoDuLieu.HoaDonMuaHang.AsNoTracking().Where(x => x.Id == id)
+            .Select(x => (int?)x.DonDatHangId).SingleOrDefaultAsync();
+        if (donId is null) return NotFound();
         await using var giaoDich = await _coSoDuLieu.Database.BeginTransactionAsync(IsolationLevel.Serializable);
+        await DAChuyenNganh.Goc.Services.GiaoDichNghiepVu.KhoaDonAsync(_coSoDuLieu, donId.Value);
         var hoaDon = await _coSoDuLieu.HoaDonMuaHang
             .Include(x => x.DonDatHang).Include(x => x.ChiTiet)
             .SingleOrDefaultAsync(x => x.Id == id);
@@ -48,9 +52,9 @@ public class DoiChieuChungTuController : Controller
             return NotFound();
         }
 
-        if (hoaDon.TrangThai == "HopLe")
+        if (hoaDon.TrangThai is not ("ChoDoiChieu" or "KhongHopLe"))
         {
-            return Conflict("Hóa đơn đã được đối chiếu hợp lệ.");
+            return Conflict("Hóa đơn đã hợp lệ hoặc đã hủy; không thể đối chiếu lại.");
         }
 
         var dongDonIds = hoaDon.ChiTiet.Select(x => x.ChiTietDonDatHangId).Distinct().ToList();
@@ -76,7 +80,7 @@ public class DoiChieuChungTuController : Controller
         decimal chenhLechSoLuong = 0;
         decimal chenhLechDonGia = 0;
         var donGiaHopLe = true;
-        var dongHopLe = true;
+        var dongHopLe = hoaDon.ChiTiet.Count > 0 && donHang?.TrangThai is "DaPheDuyet" or "DaGiaoMotPhan" or "DaGiaoDu";
         foreach (var dong in hoaDon.ChiTiet)
         {
             if (!dongDon.TryGetValue(dong.ChiTietDonDatHangId, out var dongDatHang))
@@ -104,7 +108,7 @@ public class DoiChieuChungTuController : Controller
         var hopLe = chenhLechSoLuong == 0 && donGiaHopLe && tongTienHopLe && nhaCungCapHopLe && dongHopLe;
         var ghiChu = hopLe
             ? "Đơn đặt hàng, số lượng đã nhận và hóa đơn khớp."
-            : $"Không khớp: số lượng vượt khả dụng {chenhLechSoLuong:N3}; chênh lệch đơn giá {chenhLechDonGia:N2}; nhà cung cấp khớp: {nhaCungCapHopLe}.";
+            : $"Không khớp: số lượng vượt khả dụng {chenhLechSoLuong:N3}; chênh lệch đơn giá {chenhLechDonGia:N2}; nhà cung cấp khớp: {nhaCungCapHopLe}; tổng kê khai khớp chi tiết: {tongTienHopLe}.";
 
         _coSoDuLieu.KetQuaDoiChieu.Add(new KetQuaDoiChieu
         {
@@ -146,6 +150,7 @@ public class DoiChieuChungTuController : Controller
         try
         {
             await _coSoDuLieu.SaveChangesAsync();
+            HttpContext.RequestServices.GetRequiredService<DAChuyenNganh.Services.DiemKiemThu>().SauKhiLuu("Goc.SauDoiChieu");
             await giaoDich.CommitAsync();
         }
         catch (DbUpdateConcurrencyException)

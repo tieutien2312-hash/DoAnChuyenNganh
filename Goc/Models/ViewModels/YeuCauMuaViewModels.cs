@@ -13,7 +13,7 @@ public class YeuCauMuaFormViewModel
 
     [Required(ErrorMessage = "Vui lòng chọn ngày cần hàng.")]
     [DataType(DataType.Date)]
-    public DateTime NgayCanHang { get; set; } = DateTime.Today.AddDays(7);
+    public DateTime NgayCanHang { get; set; } = DAChuyenNganh.Services.QuyUoc.HomNay.AddDays(7);
 
     [StringLength(500)]
     public string? GhiChu { get; set; }

@@ -102,10 +102,9 @@ public class BaoGiaController : Controller
             ModelState.AddModelError(nameof(moHinh.NhaCungCapId), "Nhà cung cấp không tồn tại hoặc đã ngừng hoạt động.");
         }
 
-        if (await _coSoDuLieu.BaoGia.AnyAsync(x => x.NhaCungCapId == moHinh.NhaCungCapId &&
-                                                   x.SoBaoGia == moHinh.SoBaoGia.Trim()))
+        if (await _coSoDuLieu.BaoGia.AnyAsync(x => x.SoBaoGia == (moHinh.SoBaoGia ?? string.Empty).Trim()))
         {
-            ModelState.AddModelError(nameof(moHinh.SoBaoGia), "Số báo giá này đã được ghi nhận cho nhà cung cấp.");
+            ModelState.AddModelError(nameof(moHinh.SoBaoGia), "Số báo giá đã tồn tại. Dùng mã phân biệt nhà cung cấp theo quy ước của nhóm.");
         }
 
         if (!ModelState.IsValid)
@@ -123,7 +122,7 @@ public class BaoGiaController : Controller
         await using var giaoDich = await _coSoDuLieu.Database.BeginTransactionAsync();
         var baoGia = new BaoGia
         {
-            SoBaoGia = moHinh.SoBaoGia.Trim(),
+            SoBaoGia = (moHinh.SoBaoGia ?? string.Empty).Trim(),
             YeuCauMuaId = yeuCau.Id,
             NhaCungCapId = moHinh.NhaCungCapId,
             NgayBaoGia = moHinh.NgayBaoGia.Date,
@@ -179,10 +178,16 @@ public class BaoGiaController : Controller
         }
 
         await using var giaoDich = await _coSoDuLieu.Database.BeginTransactionAsync(IsolationLevel.Serializable);
+        await DAChuyenNganh.Goc.Services.GiaoDichNghiepVu.KhoaYeuCauAsync(_coSoDuLieu, baoGia.YeuCauMuaId);
+        await _coSoDuLieu.Entry(baoGia).ReloadAsync();
         if (await _coSoDuLieu.DonDatHang.AnyAsync(x => x.YeuCauMuaId == baoGia.YeuCauMuaId))
             return Conflict("Yêu cầu đã có đơn đặt hàng; không thể thay đổi báo giá nguồn.");
-        if (baoGia.NgayHetHan.HasValue && baoGia.NgayHetHan.Value.Date < DateTime.Today)
+        if (baoGia.NgayHetHan.HasValue && baoGia.NgayHetHan.Value.Date < DAChuyenNganh.Services.QuyUoc.HomNay)
             return Conflict("Báo giá đã hết hiệu lực; cần ghi nhận báo giá mới trước khi lựa chọn.");
+        if (baoGia.NgayBaoGia.Date > DAChuyenNganh.Services.QuyUoc.HomNay)
+            return Conflict("Báo giá chưa có hiệu lực vào ngày lựa chọn.");
+        if (!await _coSoDuLieu.NhaCungCap.AnyAsync(x => x.Id == baoGia.NhaCungCapId && x.DangHoatDong))
+            return Conflict("Nhà cung cấp đã ngừng hoạt động; không thể lựa chọn báo giá.");
         var baoGiaCungYeuCau = await _coSoDuLieu.BaoGia
             .Where(x => x.YeuCauMuaId == baoGia.YeuCauMuaId).ToListAsync();
         foreach (var muc in baoGiaCungYeuCau)
@@ -196,14 +201,14 @@ public class BaoGiaController : Controller
 
         await _coSoDuLieu.SaveChangesAsync();
         baoGia.DuocChon = true;
-        baoGia.LyDoLuaChon = moHinh.LyDoLuaChon.Trim();
+        baoGia.LyDoLuaChon = (moHinh.LyDoLuaChon ?? string.Empty).Trim();
         _coSoDuLieu.LichSuThaoTac.Add(new LichSuThaoTac
         {
             NguoiDungId = nguoiDungId,
             NghiepVu = "BaoGia",
             HanhDong = "LuaChonNhaCungCap",
             MaChungTu = baoGia.SoBaoGia,
-            ChiTiet = moHinh.LyDoLuaChon.Trim(),
+            ChiTiet = (moHinh.LyDoLuaChon ?? string.Empty).Trim(),
             ThoiDiem = DateTime.UtcNow
         });
         await _coSoDuLieu.SaveChangesAsync();

@@ -32,7 +32,7 @@
                 };
                 <tr>
                     <td class="fw-semibold">@yeuCau.SoYeuCau</td>
-                    <td>@yeuCau.NgayTao.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>@DAChuyenNganh.Services.QuyUoc.GioVietNam(yeuCau.NgayTao).ToString("dd/MM/yyyy HH:mm")</td>
                     <td>@yeuCau.NgayCanHang.ToString("dd/MM/yyyy")</td>
                     <td>@yeuCau.BoPhan?.TenBoPhan</td>
                     <td><span class="badge text-bg-light">@tenTrangThai</span></td>

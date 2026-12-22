@@ -31,7 +31,7 @@ public class DanhMucVatTuController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> ThemMoi(DanhMucVatTuViewModel moHinh)
     {
-        var maDanhMuc = moHinh.MaDanhMuc.Trim();
+        var maDanhMuc = (moHinh.MaDanhMuc ?? string.Empty).Trim();
         if (await _coSoDuLieu.DanhMucVatTu.AnyAsync(x => x.MaDanhMuc == maDanhMuc))
         {
             ModelState.AddModelError(nameof(moHinh.MaDanhMuc), "Mã danh mục đã tồn tại.");
@@ -47,7 +47,7 @@ public class DanhMucVatTuController : Controller
         _coSoDuLieu.DanhMucVatTu.Add(new DanhMucVatTu
         {
             MaDanhMuc = maDanhMuc,
-            TenDanhMuc = moHinh.TenDanhMuc.Trim()
+            TenDanhMuc = (moHinh.TenDanhMuc ?? string.Empty).Trim()
         });
         await _coSoDuLieu.SaveChangesAsync();
         TempData["ThongBao"] = "Đã thêm danh mục vật tư.";

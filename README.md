@@ -44,9 +44,11 @@ Lệnh thêm mẫu chỉ chèn các mã MAU26, không tạo database, không đ�
 
 **Có.** Bản tương thích gốc dùng `Goc/Controllers` → `Goc/Models` / `Goc/Data/CoSoDuLieuGoc.cs` → `Views/Goc`. EF Core kết nối SQL Server, Services chứa nghiệp vụ. Đây vẫn là ASP.NET Core MVC, không phải framework hoặc mô hình AI khác.
 
-Khởi động chỉ SELECT để nhận diện cấu trúc. Với schema gốc, dùng ánh xạ từ master `419fec5`, không yêu cầu các cột `BoPhanId` trong tài khoản, `NgayDuKienGiao`, nonce hoặc bảng `BienBanGiaoBu`/`ThietBiXacThuc`. Phê duyệt vẫn giữ bước OTP và chặn tự duyệt. Nhận hàng xét hàng tốt; báo cáo dùng mã NCC và tách phát sinh kỳ với dư nợ hiện tại.
+Khởi động chỉ SELECT để nhận diện cấu trúc. Với schema gốc, dùng ánh xạ từ master `419fec5`, không yêu cầu các cột `BoPhanId` trong tài khoản, `NgayDuKienGiao`, nonce hoặc bảng `BienBanGiaoBu`/`ThietBiXacThuc`. Phê duyệt yêu cầu xác thực passkey hoặc OTP và chặn tự duyệt. Nhận hàng xét hàng tốt; báo cáo dùng mã NCC và tách phát sinh kỳ với dư nợ hiện tại.
 
-Code bản mở rộng vẫn được giữ để tham khảo; chỉ dùng nếu DB được cấu hình đã có cấu trúc mở rộng. Ứng dụng không tự nâng cấp DB gốc. Passkey và biên bản giao bù có cấu trúc riêng không được giả là đã có trên schema gốc. Hồ sơ 153 ca mô tả mốc mở rộng trước đây, không chứng minh toàn bộ tính năng đó có trên DB gốc.
+Code bản mở rộng vẫn được giữ để tham khảo; chỉ dùng nếu DB được cấu hình đã có cấu trúc mở rộng. Ứng dụng không tự nâng cấp DB gốc. Bản gốc hiện lưu khóa công khai passkey trong `AspNetUserTokens` và chứng cứ giao bù trong `LichSuThaoTac` đã có. Không có bảng biên bản trả hàng độc lập trên schema gốc. Hồ sơ 153 ca mô tả mốc mở rộng trước đây, không chứng minh toàn bộ tính năng đó có trên DB gốc.
+
+Bản sửa theo nhận xét thầy: [phạm vi, các lỗi đã sửa và cách kiểm thử](docs/SuaMaNguonTheoNhanXetThay.md). Chốt một yêu cầu tối đa một đơn theo hướng xử lý trong báo cáo Word tuần 8; ERD/UML bản còn vẽ nhiều đơn cần được nhóm đồng bộ lại.
 
 ## Kiểm chứng và database
 

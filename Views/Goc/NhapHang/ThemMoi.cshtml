@@ -4,6 +4,7 @@
 }
 <div class="page-heading"><div><p class="eyebrow">KHO VẬN</p><h1>Tiếp nhận vật tư</h1><p class="text-secondary mb-0">Đơn @Model.SoDonDatHang</p></div></div>
 <form asp-action="ThemMoi" method="post">
+    <input asp-for="MaYeuCau" type="hidden" />
     <input asp-for="DonDatHangId" type="hidden" />
     <div asp-validation-summary="All" class="alert alert-danger"></div>
     <section class="content-card">
@@ -37,13 +38,20 @@
                             <input name="ChiTiet[@chiSo].SoLuongThucNhan" value="@Model.ChiTiet[chiSo].SoLuongThucNhan" type="number" min="0" step="0.001" max="@(Model.ChiTiet[chiSo].SoLuongDat - Model.ChiTiet[chiSo].SoLuongDaNhan)" class="form-control" />
                         </td>
                         <td><input name="ChiTiet[@chiSo].SoLuongHong" value="@Model.ChiTiet[chiSo].SoLuongHong" type="number" min="0" step="0.001" class="form-control" /></td>
-                        <td><input name="ChiTiet[@chiSo].TinhTrang" value="@Model.ChiTiet[chiSo].TinhTrang" maxlength="300" class="form-control" placeholder="Đạt, hỏng..." /></td>
+                        <td><input name="ChiTiet[@chiSo].TinhTrang" value="@Model.ChiTiet[chiSo].TinhTrang" maxlength="300" class="form-control" placeholder="Đạt, hỏng..." />
+                            @if (Model.ChiTiet[chiSo].PhieuHong.Count > 0)
+                            {
+                                <label class="form-label small mt-2" for="phieu-goc-@chiSo">Phiếu hỏng cần giao bù</label>
+                                <select id="phieu-goc-@chiSo" name="ChiTiet[@chiSo].ChiTietPhieuNhapGocId" class="form-select"><option value="">-- Chọn khi giao bù --</option>@foreach (var item in Model.ChiTiet[chiSo].PhieuHong) { <option value="@item.Value" selected="@item.Selected">@item.Text</option> }</select>
+                            }
+                        </td>
                     </tr>
                 }
                 </tbody>
             </table>
         </div>
         <div class="mt-3"><label asp-for="GhiChu" class="form-label">Ghi chú / lý do giao bù hàng hỏng</label><textarea asp-for="GhiChu" class="form-control" rows="2" maxlength="500" placeholder="Nếu giao bù: ghi rõ lượng hàng thay thế và thông tin xác nhận với nhà cung cấp."></textarea><span asp-validation-for="GhiChu" class="text-danger"></span><p class="form-note">Hàng tốt = thực nhận − hàng hỏng. Tổng hàng tốt không vượt số lượng đặt; phần giao bù phải có lý do.</p></div>
+        <div class="mt-3"><label asp-for="XacNhanNhaCungCap" class="form-label">Nhà cung cấp xác nhận giao bù</label><input asp-for="XacNhanNhaCungCap" maxlength="150" class="form-control" placeholder="Tên người xác nhận, ngày, số văn bản/email..." /><p class="form-note">Giao bù: chọn phiếu hỏng ở từng dòng, lý do tối đa 300 ký tự và nội dung xác nhận. Mỗi dòng chọn một phiếu gốc; nếu bù nhiều phiếu, ghi nhận thành các đợt riêng.</p></div>
         <div class="d-flex gap-2 mt-3">
             <button type="submit" class="btn btn-primary">Lưu phiếu nhập</button>
             <a asp-controller="DonDatHang" asp-action="ChiTiet" asp-route-id="@Model.DonDatHangId" class="btn btn-light">Hủy</a>
