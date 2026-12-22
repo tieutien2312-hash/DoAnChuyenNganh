@@ -20,6 +20,7 @@ ASP.NET Core MVC: `Goc/Controllers`, `Goc/Models`, `Goc/Services`, `Views/Goc`; 
 | Lỗi lưu | Phiếu, trạng thái, kết quả đối chiếu, công nợ, tiền và nhật ký được lưu nguyên tử. Có điểm gây lỗi chỉ thay qua DI của TestServer để kiểm tra rollback; không có công tắc gây lỗi từ web. |
 | Báo cáo | Nhóm NCC theo định danh và mã, tách chờ đối chiếu khỏi không hợp lệ/hủy; chi phí theo ngày hóa đơn, thanh toán theo ngày giao dịch, công nợ là số dư hiện tại tất cả kỳ. Ngày yêu cầu và đơn lọc/hiển thị theo Việt Nam. Excel/PDF/CSV dùng cùng bộ tổng hợp. |
 | Phân quyền và xác thực | Giữ 7 vai trò, CSRF, trạng thái tài khoản và cấm tự duyệt. Passkey dùng Fido2.Net 4.0 và bảng Identity có sẵn; yêu cầu xác minh người dùng trên thiết bị, kiểm tra origin/challenge và gắn bằng chứng với đúng chứng từ/phiên/người. Có đăng ký bằng mật khẩu web và gỡ khóa. Không lưu ảnh mặt hoặc vân tay. |
+| Laptop không có PIN/vân tay | Người duyệt chọn nhập lại mật khẩu website để xác nhận chứng từ. Identity kiểm tra mật khẩu thật, khóa sau 5 lần sai; bằng chứng có hiệu lực 2 phút, đúng phiên/người/phiên bản chứng từ và dùng một lần. Lịch sử ghi rõ xác nhận lại mật khẩu, không gọi đây là xác thực hai lớp. Không tự động bỏ qua khi passkey không hỗ trợ. |
 
 Hồ sơ giao bù và mã biểu mẫu nằm ở nhật ký ứng dụng hiện có, không thêm cột hay giả định có bảng mở rộng. Các kiểm tra nghiệp vụ nhiều chứng từ được thực hiện trong transaction của ứng dụng, cùng FK, unique, check và rowversion sẵn có trong SQL Server; không khẳng định SQL tự chặn được mọi thao tác sửa tay ngoài ứng dụng.
 
@@ -30,6 +31,8 @@ Hồ sơ giao bù và mã biểu mẫu nằm ở nhật ký ứng dụng hiện 
 `NhanXetThayGocTests`: các nhánh R16/R18/R20/R24/R32; sai tổng kê khai; lý do/phiên bản sửa hóa đơn; hủy/thay thế; giữ lịch sử; giao bù sai phiếu; ngày thanh toán; nhận/lập đơn/đối chiếu/thanh toán đồng thời; gửi lại cùng biểu mẫu; rollback sau SaveChanges; báo cáo so SQL, trùng tên NCC và múi giờ; đăng ký, xác thực, dùng một lần và gỡ passkey.
 
 Kiểm thử passkey dùng thiết bị giả lập có chữ ký được thư viện FIDO2 thật xác minh. Đây **không phải** kết quả thử Face ID/vân tay trên điện thoại/laptop vật lý. OTP dùng hộp thư thay thế trong TestServer; chưa phải bằng chứng gửi Gmail thật.
+
+`XacNhanMatKhauGocTests` bổ sung duyệt yêu cầu/đơn bằng mật khẩu thật, giữ cách ghi lịch sử, chặn sai vai trò/CSRF/tự duyệt, khóa tài khoản sau 5 lần sai, tài khoản tắt và bằng chứng sai phiên/chứng từ/phiên bản/hết hạn. Tài khoản dùng thử khóa chỉ tạo riêng cho ca test rồi xóa; không khóa hay đổi mật khẩu bảy tài khoản demo đang dùng.
 
 Chủ động chạy trên các chứng từ KT riêng trong bản dữ liệu học tập, sau khi cấu hình SQL Server của nhóm và đặt `THUMUA_MATKHAU_TEST` trong phiên terminal riêng:
 

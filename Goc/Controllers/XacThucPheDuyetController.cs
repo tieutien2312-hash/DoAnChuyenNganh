@@ -35,6 +35,30 @@ public partial class XacThucPheDuyetController(UserManager<NguoiDung> users, Chu
     }
 
     [HttpPost]
+    public async Task<IActionResult> XacNhanMatKhau([FromBody] XacThucMatKhauInput input)
+    {
+        if (!ModelState.IsValid) return BadRequest(new { loi = "Vui lòng nhập mật khẩu tài khoản website." });
+        var doc = await documents.LayAsync(input.Loai, input.Id);
+        if (doc is null) return Conflict(new { loi = "Chứng từ không tồn tại, do bạn tự lập hoặc không còn chờ duyệt." });
+        var user = await users.GetUserAsync(User);
+        if (user is not { DangHoatDong: true }) return Forbid();
+        var context = await documents.NguCanhAsync(doc.DauVanTay);
+        if (context is null) return Forbid();
+
+        var result = await signIn.CheckPasswordSignInAsync(user, input.MatKhau, lockoutOnFailure: true);
+        if (result.IsLockedOut)
+            return StatusCode(423, new { loi = "Tài khoản tạm thời bị khóa. Hãy đăng nhập lại sau thời gian khóa." });
+        if (!result.Succeeded)
+            return BadRequest(new { loi = "Mật khẩu không đúng hoặc tài khoản không được phép xác nhận." });
+
+        var hienTai = await documents.LayAsync(input.Loai, input.Id);
+        if (hienTai?.DauVanTay != doc.DauVanTay)
+            return Conflict(new { loi = "Nội dung chứng từ vừa thay đổi. Hãy mở lại để kiểm tra trước khi duyệt." });
+        var phien = store.TaoSauKhiKiemTraMatKhau(context);
+        return Json(new { phienId = phien.Id, thanhCong = true, phuongThuc = "MatKhau" });
+    }
+
+    [HttpPost]
     public async Task<IActionResult> GuiEmail([FromBody] BatDauXacThucInput input)
     {
         if(!ModelState.IsValid)return BadRequest(new {loi="Chứng từ không hợp lệ."});

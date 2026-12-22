@@ -20,9 +20,16 @@
     </section>
     <section class="content-card verification-panel">
         <div class="verification-icon" aria-hidden="true">✓</div><h2>Xác thực phê duyệt</h2>
-        <p class="text-secondary">Dùng passkey của thiết bị hoặc mã email cho chứng từ này.</p>
+        <p class="text-secondary">Chọn cách xác nhận phù hợp để duyệt chứng từ này.</p>
         <div id="verification-message" class="alert d-none" role="status" aria-live="polite"></div>
-        <button type="button" class="btn btn-primary w-100" id="verify-passkey">Vân tay / Face ID / Passkey</button>
+        <form id="password-verification" method="post">
+            <label class="form-label" for="approval-password">Mật khẩu tài khoản website</label>
+            <input id="approval-password" name="MatKhau" type="password" class="form-control" autocomplete="current-password" maxlength="128" required />
+            <p class="form-note mt-2">Dùng mật khẩu đăng nhập web. Cách này không cần cài PIN, vân tay hay Face ID trên máy.</p>
+            <button type="submit" class="btn btn-primary w-100" id="verify-password">Xác nhận mật khẩu &amp; phê duyệt</button>
+        </form>
+        <div class="auth-divider"><span>hoặc dùng passkey</span></div>
+        <button type="button" class="btn btn-outline-primary w-100" id="verify-passkey">Vân tay / Face ID / Passkey</button>
         <p class="form-note" id="device-note">Thiết bị xác nhận bằng vân tay, Face ID hoặc mã mở khóa. Website không chụp và lưu khuôn mặt hay vân tay.</p>
         <details class="device-enrollment" id="device-enrollment">
             <summary>Đăng ký thiết bị xác thực cho tài khoản</summary>

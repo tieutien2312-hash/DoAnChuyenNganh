@@ -54,6 +54,19 @@ public sealed class PhienXacThucStore(IMemoryCache cache, TimeProvider clock)
         }
     }
 
+    // Chỉ gọi sau khi Identity kiểm tra đúng mật khẩu của tài khoản đang đăng nhập.
+    // Giữ cùng ràng buộc người dùng, phiên, security stamp và phiên bản chứng từ.
+    public PhienXacThuc TaoSauKhiKiemTraMatKhau(NguCanhXacThuc context)
+    {
+        var phien = Tao(context, "MatKhau", "");
+        lock (phien.Sync)
+        {
+            phien.DaXacThuc = true;
+            phien.HetHan = clock.GetUtcNow().AddMinutes(2);
+        }
+        return phien;
+    }
+
     public bool KiemTraOtp(string id, NguCanhXacThuc context, string otp)
     {
         var p = Lay(id);
@@ -99,7 +112,7 @@ public sealed class PhienXacThucStore(IMemoryCache cache, TimeProvider clock)
         if (p is null) return null;
         lock (p.Sync)
         {
-            if (!HopLe(p, context) || !p.DaXacThuc || p.Loai is not ("Email" or "Passkey")) return null;
+            if (!HopLe(p, context) || !p.DaXacThuc || p.Loai is not ("Email" or "Passkey" or "MatKhau")) return null;
             p.DaDung = true;
             return p.Loai;
         }

@@ -92,4 +92,40 @@ public class PhienXacThucTests
         Assert.True(_store.KiemTraOtp(p.Id,_ctx,"123456"));_clock.Tien(TimeSpan.FromMinutes(1.9));
         Assert.Equal("Email",_store.DungMotLan(p.Id,_ctx));
     }
+
+    [Fact] public void Mat_khau_chua_duoc_kiem_tra_khong_tao_bang_chung_duyet()
+    {
+        var raw = _store.Tao(_ctx,"MatKhau","");
+        Assert.Null(_store.DungMotLan(raw.Id,_ctx));
+    }
+
+    [Theory]
+    [InlineData("u2","session1","stamp1","YeuCau-1-v1")]
+    [InlineData("u1","session2","stamp1","YeuCau-1-v1")]
+    [InlineData("u1","session1","stamp2","YeuCau-1-v1")]
+    [InlineData("u1","session1","stamp1","DonHang-1-v1")]
+    [InlineData("u1","session1","stamp1","YeuCau-1-v2")]
+    public void Mat_khau_da_kiem_tra_chi_dung_dung_nguoi_phien_va_phien_ban(string user,string session,string stamp,string document)
+    {
+        var proof = _store.TaoSauKhiKiemTraMatKhau(_ctx);
+        Assert.Null(_store.DungMotLan(proof.Id,new(user,session,stamp,document)));
+        Assert.Equal("MatKhau",_store.DungMotLan(proof.Id,_ctx));
+        Assert.Null(_store.DungMotLan(proof.Id,_ctx));
+    }
+
+    [Fact] public void Mat_khau_da_kiem_tra_het_han_sau_hai_phut_va_khong_khoi_phuc_bang_ma_cu()
+    {
+        var old = _store.TaoSauKhiKiemTraMatKhau(_ctx);
+        var latest = _store.TaoSauKhiKiemTraMatKhau(_ctx);
+        Assert.Null(_store.DungMotLan(old.Id,_ctx));
+        _clock.Tien(TimeSpan.FromMinutes(2));
+        Assert.Null(_store.DungMotLan(latest.Id,_ctx));
+    }
+
+    [Fact] public async Task Mat_khau_da_kiem_tra_duyet_dong_thoi_chi_dung_mot_lan()
+    {
+        var proof = _store.TaoSauKhiKiemTraMatKhau(_ctx);
+        var results = await Task.WhenAll(Enumerable.Range(0,10).Select(_=>Task.Run(()=>_store.DungMotLan(proof.Id,_ctx))));
+        Assert.Single(results,x=>x=="MatKhau");
+    }
 }

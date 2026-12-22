@@ -44,7 +44,7 @@ Lệnh thêm mẫu chỉ chèn các mã MAU26, không tạo database, không đ�
 
 **Có.** Bản tương thích gốc dùng `Goc/Controllers` → `Goc/Models` / `Goc/Data/CoSoDuLieuGoc.cs` → `Views/Goc`. EF Core kết nối SQL Server, Services chứa nghiệp vụ. Đây vẫn là ASP.NET Core MVC, không phải framework hoặc mô hình AI khác.
 
-Khởi động chỉ SELECT để nhận diện cấu trúc. Với schema gốc, dùng ánh xạ từ master `419fec5`, không yêu cầu các cột `BoPhanId` trong tài khoản, `NgayDuKienGiao`, nonce hoặc bảng `BienBanGiaoBu`/`ThietBiXacThuc`. Phê duyệt yêu cầu xác thực passkey hoặc OTP và chặn tự duyệt. Nhận hàng xét hàng tốt; báo cáo dùng mã NCC và tách phát sinh kỳ với dư nợ hiện tại.
+Khởi động chỉ SELECT để nhận diện cấu trúc. Với schema gốc, dùng ánh xạ từ master `419fec5`, không yêu cầu các cột `BoPhanId` trong tài khoản, `NgayDuKienGiao`, nonce hoặc bảng `BienBanGiaoBu`/`ThietBiXacThuc`. Phê duyệt yêu cầu xác nhận lại mật khẩu website, passkey hoặc OTP và chặn tự duyệt. Nhập lại mật khẩu là xác nhận bằng cùng yếu tố đăng nhập, không phải xác thực hai lớp. Nhận hàng xét hàng tốt; báo cáo dùng mã NCC và tách phát sinh kỳ với dư nợ hiện tại.
 
 Code bản mở rộng vẫn được giữ để tham khảo; chỉ dùng nếu DB được cấu hình đã có cấu trúc mở rộng. Ứng dụng không tự nâng cấp DB gốc. Bản gốc hiện lưu khóa công khai passkey trong `AspNetUserTokens` và chứng cứ giao bù trong `LichSuThaoTac` đã có. Không có bảng biên bản trả hàng độc lập trên schema gốc. Hồ sơ 153 ca mô tả mốc mở rộng trước đây, không chứng minh toàn bộ tính năng đó có trên DB gốc.
 

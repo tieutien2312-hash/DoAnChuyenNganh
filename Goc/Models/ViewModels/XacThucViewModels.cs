@@ -28,6 +28,11 @@ public class KiemTraOtpInput : BatDauXacThucInput
     [Required] public string PhienId { get; set; } = "";
     [Required, RegularExpression("^[0-9]{6}$")] public string Ma { get; set; } = "";
 }
+public class XacThucMatKhauInput : BatDauXacThucInput
+{
+    [Required, StringLength(128), DataType(DataType.Password)]
+    public string MatKhau { get; set; } = "";
+}
 public class DangKyThietBiInput
 {
     [Required, DataType(DataType.Password)] public string MatKhau { get; set; } = "";

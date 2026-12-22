@@ -66,7 +66,7 @@ public class PheDuyetDonHangController : Controller
             DonDatHangId = donDatHang.Id,
             NguoiThucHienId = nguoiDungId,
             HanhDong = "PheDuyet",
-            LyDo = "Đã xác thực bằng " + (phuongThuc == "Passkey" ? "Windows Hello/passkey." : "mã email."),
+            LyDo = "Đã xác thực bằng " + ChungTuXacThucService.MoTaPhuongThuc(phuongThuc),
             ThoiDiem = DateTime.UtcNow
         });
         try

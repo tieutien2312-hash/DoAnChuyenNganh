@@ -46,6 +46,6 @@ Khi có Power BI Service, publish vào workspace được cấp quyền và lưu
 
 Các ca kiểm thử không tạo database hoặc chạy migration. Phép đọc các màn hình kiểm tra ánh xạ và giữ nguyên số bảng/migration; ca nghiệp vụ thêm hồ sơ KT26 riêng vào database hiện có. Minh chứng chứa dữ liệu SQL và kết quả kiểm thử được lưu cục bộ trong TestResults, không đưa Git. Không kết luận đã kiểm hết mọi tổ hợp thao tác hoặc đã nghiệm thu vận hành khách sạn thật.
 
-Sinh trắc học/quét mặt chưa có trên bản database gốc và không được ghi là đã triển khai. Tính năng đang bổ sung là OTP Gmail và khả năng kết nối Power BI.
+Bản database gốc đã có passkey qua FIDO2, dùng khóa công khai trong bảng Identity hiện có; cần người dùng đăng ký trên thiết bị hỗ trợ để thử Face ID/vân tay thực tế. Laptop chưa thiết lập khóa màn hình có thể xác nhận lại mật khẩu website để duyệt. Xác nhận lại mật khẩu không phải xác thực hai lớp. Gmail thật vẫn cần cấu hình SMTP và xác nhận nhận thư riêng.
 
 Tài liệu chính thức: [Google app passwords](https://support.google.com/mail/answer/185833), [Microsoft PBIP](https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-overview), [secure embed](https://learn.microsoft.com/en-us/power-bi/collaborate-share/service-embed-secure).

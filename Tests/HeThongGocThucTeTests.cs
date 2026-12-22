@@ -38,10 +38,10 @@ public sealed class AppHeThongGoc : WebApplicationFactory<Program>
     public async Task<T> Db<T>(Func<CoSoDuLieuGoc, Task<T>> action)
     { using var scope=Services.CreateScope(); return await action(scope.ServiceProvider.GetRequiredService<CoSoDuLieuGoc>()); }
     public HttpClient Client() => CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect=false, BaseAddress=new Uri("http://localhost:5188") });
-    public async Task<PhienHttp> Login(string email)
+    public async Task<PhienHttp> Login(string email, string? matKhau = null)
     {
         var c=Client(); var token=WebFixture.Token(await c.GetStringAsync("/TaiKhoan/DangNhap"));
-        var response=await c.PostAsync("/TaiKhoan/DangNhap",new FormUrlEncodedContent(new Dictionary<string,string>{{"Email",email},{"MatKhau",Environment.GetEnvironmentVariable("THUMUA_MATKHAU_TEST")??throw new InvalidOperationException("Thiếu mật khẩu test trong biến môi trường.")},{"__RequestVerificationToken",token}}));
+        var response=await c.PostAsync("/TaiKhoan/DangNhap",new FormUrlEncodedContent(new Dictionary<string,string>{{"Email",email},{"MatKhau",matKhau??Environment.GetEnvironmentVariable("THUMUA_MATKHAU_TEST")??throw new InvalidOperationException("Thiếu mật khẩu test trong biến môi trường.")},{"__RequestVerificationToken",token}}));
         Assert.Equal(HttpStatusCode.Redirect,response.StatusCode);
         return new(c,WebFixture.Token(await c.GetStringAsync("/TrangChu/DanhSach")));
     }

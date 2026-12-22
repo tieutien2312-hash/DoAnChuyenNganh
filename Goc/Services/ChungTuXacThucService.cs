@@ -13,6 +13,13 @@ namespace DAChuyenNganh.Goc.Services;
 public sealed class ChungTuXacThucService(CoSoDuLieuGoc db,
     UserManager<NguoiDung> users, IHttpContextAccessor accessor, PhienXacThucStore store)
 {
+    public static string MoTaPhuongThuc(string phuongThuc) => phuongThuc switch
+    {
+        "Passkey" => "Windows Hello/passkey.",
+        "Email" => "mã email.",
+        "MatKhau" => "mật khẩu tài khoản web (xác nhận lại).",
+        _ => throw new InvalidOperationException("Phương thức xác thực không được hỗ trợ.")
+    };
     public async Task<XacNhanPheDuyetViewModel?> LayAsync(string loai, int id)
     {
         var vm = new XacNhanPheDuyetViewModel { Loai = loai, Id = id };

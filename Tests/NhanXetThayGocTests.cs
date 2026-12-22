@@ -12,7 +12,7 @@ namespace ThuMua.Tests;
 
 // Chỉ tạo chứng từ KT-NX riêng trong schema đang có; không tạo DB hoặc migration.
 [Collection("DatabaseGocSerial")]
-public class NhanXetThayGocTests
+public partial class NhanXetThayGocTests
 {
     private static async Task<JsonElement> JsonOkAsync(HttpResponseMessage response)
     { Assert.Equal(HttpStatusCode.OK, response.StatusCode); return (await response.Content.ReadFromJsonAsync<JsonElement>()).Clone(); }

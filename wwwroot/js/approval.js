@@ -25,7 +25,7 @@
         button.disabled = true;
         try { await work(); }
         catch (error) {
-            message(error.name === "NotAllowedError" ? "Bạn đã hủy hoặc thiết bị chưa sẵn sàng. Bạn có thể thử lại hoặc dùng mã email." : error.message, true);
+            message(error.name === "NotAllowedError" ? "Bạn đã hủy hoặc thiết bị chưa sẵn sàng. Bạn có thể xác nhận bằng mật khẩu website hoặc dùng mã email." : error.message, true);
         } finally { button.disabled = false; }
     }
     function decode(value) {
@@ -52,8 +52,19 @@
         el("approval-proof").value = id;
         el("complete-approval").requestSubmit();
     }
+    el("password-verification")?.addEventListener("submit", event => {
+        event.preventDefault();
+        run(el("verify-password"), async () => {
+            const password = el("approval-password").value;
+            try {
+                if (!password) throw new Error("Vui lòng nhập mật khẩu tài khoản website.");
+                const result = await post("XacNhanMatKhau", { ...documentId, matKhau: password });
+                complete(result.phienId);
+            } finally { el("approval-password").value = ""; }
+        });
+    });
     el("register-passkey").addEventListener("click", event => run(event.currentTarget, async () => {
-        if (!window.PublicKeyCredential || !window.isSecureContext) throw new Error("Trình duyệt hoặc địa chỉ hiện tại chưa hỗ trợ passkey. Hãy dùng mã email.");
+        if (!window.PublicKeyCredential || !window.isSecureContext) throw new Error("Trình duyệt hoặc địa chỉ hiện tại chưa hỗ trợ passkey. Hãy dùng mật khẩu website hoặc mã email.");
         const password = el("device-password").value;
         try {
             const start = await post("DangKyTuyChon", { matKhau: password });
@@ -72,7 +83,7 @@
         if (root.dataset.hasPasskey !== "true") {
             el("device-enrollment").open = true;
             el("device-password").focus();
-            throw new Error("Hãy đăng ký thiết bị cho tài khoản này trước, hoặc dùng mã email.");
+            throw new Error("Hãy đăng ký thiết bị trước, hoặc dùng mật khẩu website hay mã email để duyệt.");
         }
         const start = await post("TuyChonPasskey", documentId);
         const options = start.options;
@@ -106,8 +117,8 @@
     (async () => {
         if (!window.isSecureContext || !window.PublicKeyCredential) {
             el("device-note").textContent = !window.isSecureContext
-                ? "Sinh trắc/passkey cần địa chỉ HTTPS khi mở trên điện thoại. Địa chỉ HTTP mạng nội bộ chỉ dùng để thử giao diện và OTP."
-                : "Trình duyệt này chưa hỗ trợ passkey. Hãy thử Chrome, Edge hoặc Safari phù hợp, hoặc dùng mã email.";
+                ? "Passkey cần HTTPS khi mở trên điện thoại. Bạn vẫn có thể xác nhận bằng mật khẩu website hoặc mã email."
+                : "Trình duyệt này chưa hỗ trợ passkey. Bạn có thể dùng mật khẩu website hoặc mã email.";
             el("verify-passkey").disabled = true;
             el("register-passkey").disabled = true;
             return;
