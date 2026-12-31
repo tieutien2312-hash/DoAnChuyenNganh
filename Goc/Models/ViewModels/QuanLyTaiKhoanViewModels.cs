@@ -23,7 +23,19 @@ public class TaoTaiKhoanViewModel
 
 public class QuanLyTaiKhoanViewModel
 {
+    public string? TaiKhoanHienTaiId { get; set; }
     public List<NguoiDungVaiTroViewModel> NguoiDung { get; set; } = [];
+}
+
+public class TrangThaiTaiKhoanViewModel
+{
+    public string Id { get; set; } = string.Empty;
+    public string? HoTen { get; set; }
+    public string? Email { get; set; }
+    [Required]
+    public string PhienBan { get; set; } = string.Empty;
+    [Required]
+    public bool? KichHoat { get; set; }
 }
 
 public class NguoiDungVaiTroViewModel

@@ -1,0 +1,33 @@
+@model DAChuyenNganh.Goc.Models.ViewModels.TrangThaiTaiKhoanViewModel
+@{
+    ViewData["Title"] = Model.KichHoat == true ? "Kích hoạt tài khoản" : "Vô hiệu hóa tài khoản";
+}
+<div class="page-heading">
+    <div><p class="eyebrow">QUẢN TRỊ HỆ THỐNG</p><h1>@ViewData["Title"]</h1></div>
+    <a asp-action="QuanLy" class="btn btn-outline-secondary">Quay lại danh sách</a>
+</div>
+<section class="content-card">
+    <h2>@Model.HoTen</h2>
+    <p>@Model.Email</p>
+    @if (Model.KichHoat == true)
+    {
+        <p>Tài khoản sẽ được phép đăng nhập lại bằng mật khẩu và vai trò hiện có.</p>
+    }
+    else
+    {
+        <div class="alert alert-warning" role="note">
+            Tài khoản sẽ không thể đăng nhập hoặc tiếp tục thao tác. Phiên đang mở sẽ kết thúc ở yêu cầu tiếp theo.
+            Các chứng từ và lịch sử của người dùng vẫn được giữ nguyên.
+        </div>
+    }
+    <form asp-action="ThayDoiTrangThai" asp-route-id="@Model.Id" method="post">
+        <input type="hidden" asp-for="PhienBan" />
+        <input type="hidden" name="KichHoat" value="@(Model.KichHoat == true ? "true" : "false")" />
+        <div class="d-flex flex-wrap gap-2">
+            <button type="submit" class="btn @(Model.KichHoat == true ? "btn-primary" : "btn-danger")">
+                @(Model.KichHoat == true ? "Xác nhận kích hoạt lại" : "Xác nhận vô hiệu hóa")
+            </button>
+            <a asp-action="QuanLy" class="btn btn-outline-secondary">Hủy bỏ</a>
+        </div>
+    </form>
+</section>

@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using System.Data;
 
 namespace DAChuyenNganh.Goc.Controllers;
 
@@ -12,13 +13,16 @@ public class TaiKhoanController : Controller
 {
     private readonly SignInManager<NguoiDung> _quanLyDangNhap;
     private readonly UserManager<NguoiDung> _quanLyNguoiDung;
+    private readonly CoSoDuLieuGoc _coSoDuLieu;
 
     public TaiKhoanController(
         SignInManager<NguoiDung> quanLyDangNhap,
-        UserManager<NguoiDung> quanLyNguoiDung)
+        UserManager<NguoiDung> quanLyNguoiDung,
+        CoSoDuLieuGoc coSoDuLieu)
     {
         _quanLyDangNhap = quanLyDangNhap;
         _quanLyNguoiDung = quanLyNguoiDung;
+        _coSoDuLieu = coSoDuLieu;
     }
 
     [AllowAnonymous]
@@ -87,7 +91,7 @@ public class TaiKhoanController : Controller
     public async Task<IActionResult> QuanLy()
     {
         var danhSach = await _quanLyNguoiDung.Users.AsNoTracking().OrderBy(x => x.Email).ToListAsync();
-        var moHinh = new QuanLyTaiKhoanViewModel();
+        var moHinh = new QuanLyTaiKhoanViewModel { TaiKhoanHienTaiId = _quanLyNguoiDung.GetUserId(User) };
         foreach (var nguoiDung in danhSach)
         {
             moHinh.NguoiDung.Add(new NguoiDungVaiTroViewModel
@@ -99,6 +103,71 @@ public class TaiKhoanController : Controller
         }
 
         return View(moHinh);
+    }
+
+    [Authorize(Roles = VaiTroHeThong.QuanTriVien)]
+    [HttpGet]
+    public async Task<IActionResult> ThayDoiTrangThai(string id)
+    {
+        if (string.IsNullOrWhiteSpace(id)) return NotFound();
+        var nguoiDung = await _quanLyNguoiDung.FindByIdAsync(id);
+        if (nguoiDung is null) return NotFound();
+        if (id == _quanLyNguoiDung.GetUserId(User))
+            return BadRequest("Bạn không thể vô hiệu hóa tài khoản đang đăng nhập của chính mình.");
+        return View(new TrangThaiTaiKhoanViewModel
+        {
+            Id = id, HoTen = nguoiDung.HoTen, Email = nguoiDung.Email,
+            PhienBan = nguoiDung.ConcurrencyStamp!, KichHoat = !nguoiDung.DangHoatDong
+        });
+    }
+
+    [Authorize(Roles = VaiTroHeThong.QuanTriVien)]
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> ThayDoiTrangThai(string id, TrangThaiTaiKhoanViewModel moHinh)
+    {
+        if (string.IsNullOrWhiteSpace(id)) return NotFound();
+        if (id == _quanLyNguoiDung.GetUserId(User))
+            return BadRequest("Bạn không thể vô hiệu hóa tài khoản đang đăng nhập của chính mình.");
+        if (!ModelState.IsValid) return BadRequest("Thiếu trạng thái hoặc phiên bản tài khoản. Hãy mở lại biểu mẫu.");
+
+        await using var giaoDich = await _coSoDuLieu.Database.BeginTransactionAsync(IsolationLevel.Serializable);
+        // Các thao tác đổi trạng thái cùng khóa hàng vai trò quản trị, tránh hai
+        // quản trị viên đồng thời vô hiệu hóa người quản trị cuối cùng.
+        await _coSoDuLieu.Database.ExecuteSqlInterpolatedAsync(
+            $"SELECT Id FROM dbo.AspNetRoles WITH (UPDLOCK,HOLDLOCK) WHERE Name={VaiTroHeThong.QuanTriVien}");
+        var nguoiDung = await _quanLyNguoiDung.FindByIdAsync(id);
+        if (nguoiDung is null) return NotFound();
+        if (nguoiDung.ConcurrencyStamp != moHinh.PhienBan)
+            return Conflict("Tài khoản vừa được cập nhật. Hãy mở lại biểu mẫu để kiểm tra trạng thái hiện tại.");
+        var kichHoat = moHinh.KichHoat!.Value;
+        if (nguoiDung.DangHoatDong == kichHoat)
+        {
+            TempData["ThongBao"] = "Trạng thái tài khoản không thay đổi.";
+            return RedirectToAction(nameof(QuanLy));
+        }
+        if (!kichHoat && await _quanLyNguoiDung.IsInRoleAsync(nguoiDung, VaiTroHeThong.QuanTriVien) &&
+            !(await _quanLyNguoiDung.GetUsersInRoleAsync(VaiTroHeThong.QuanTriVien))
+                .Any(x => x.Id != id && x.DangHoatDong))
+            return Conflict("Hệ thống cần ít nhất một quản trị viên đang hoạt động.");
+
+        nguoiDung.DangHoatDong = kichHoat;
+        var ketQua = await _quanLyNguoiDung.UpdateSecurityStampAsync(nguoiDung);
+        if (!ketQua.Succeeded)
+            return Conflict("Không thể cập nhật tài khoản. Hãy tải lại danh sách rồi thử lại.");
+        _coSoDuLieu.LichSuThaoTac.Add(new LichSuThaoTac
+        {
+            NguoiDungId = _quanLyNguoiDung.GetUserId(User)!, NghiepVu = "TaiKhoan",
+            HanhDong = kichHoat ? "KichHoatTaiKhoan" : "VoHieuHoaTaiKhoan", MaChungTu = id,
+            ChiTiet = kichHoat
+                ? "Kích hoạt lại tài khoản; giữ nguyên mật khẩu và vai trò, yêu cầu đăng nhập lại."
+                : "Vô hiệu hóa tài khoản; kết thúc phiên ở yêu cầu tiếp theo, giữ nguyên chứng từ đã tạo."
+        });
+        await _coSoDuLieu.SaveChangesAsync();
+        await giaoDich.CommitAsync();
+        TempData["ThongBao"] = kichHoat ? "Đã kích hoạt lại tài khoản. Người dùng cần đăng nhập lại."
+            : "Đã vô hiệu hóa tài khoản. Phiên đăng nhập cũ sẽ kết thúc ở yêu cầu tiếp theo.";
+        return RedirectToAction(nameof(QuanLy));
     }
 
     [Authorize(Roles = VaiTroHeThong.QuanTriVien)]

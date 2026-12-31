@@ -1,5 +1,9 @@
 # Tiên Quý — ASP.NET Core MVC, dùng database của nhóm
 
+Hồ sơ nộp phần **02_SOURCE_CODE / 03_DATABASE**: xem [hướng dẫn bàn giao Nhóm 06](docs/NopBaiNhom06.md). Gói SQL nộp dùng database độc lập `HotelProcurement_Nhom06`; không phải lệnh nâng cấp/ghi đè database gốc hoặc hosting.
+
+Admin đã có **Quản lý tài khoản → Vô hiệu hóa/Kích hoạt lại** với màn hình xác nhận. Tài khoản bị vô hiệu hóa không đăng nhập được, phiên cũ bị từ chối ở yêu cầu tiếp theo; kích hoạt lại giữ mật khẩu/vai trò và yêu cầu đăng nhập mới. Không cho tự vô hiệu hóa tài khoản đang đăng nhập.
+
 Bản sửa 19/12/2026 dùng được **`ThuMuaVatTuKhachSan` với cấu trúc dbo gốc**, không bắt đổi sang DB demo. Đã xóa 64 database thử/demo tạo trong đợt trước theo yêu cầu người dùng. Schema `Tuan4` và sáu migrations gốc được giữ nguyên.
 
 ## Tải về và chạy
